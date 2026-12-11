@@ -1314,8 +1314,10 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
+<script src="words-daily-business.js"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
+<script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
     const WORDS_PER_LEVEL = 20;
@@ -1399,10 +1401,17 @@
             parts: {
                 1: { id: 1, title: 'Part 1', desc: 'フレーズ 1〜1000', defaultWords: () => window.TOEIC_PHRASE_WORDS || [] }
             }
+        },
+        daily_business: {
+            id: 'daily_business', title: '日常〜仕事', icon: '💬', langs: ['en'],
+            parts: {
+                1: { id: 1, title: 'Part 1', desc: '日常・職場で使う短文 101', defaultWords: () => window.DAILY_BUSINESS_PHRASE_WORDS || [] }
+            }
         }
     };
 
     const SENTENCE_DECK_META = {
+        daily: { id: 'daily', title: '日常〜仕事', icon: '💬', source: () => window.DAILY_BUSINESS_SENTENCES || [] },
         interview: { id: 'interview', title: '面接編', icon: '💼', source: () => window.ENGLISH_DEMO_SENTENCES || [] },
         duo: { id: 'duo', title: 'DUO Select', icon: '📗', source: () => window.DUO_SELECT_SENTENCES || [] }
     };
@@ -2194,11 +2203,12 @@
         if (studyLang === 'en') {
             sentenceBtn?.classList.remove('hidden');
             if (sentenceImportRow) sentenceImportRow.style.display = '';
-            const pool = getSentenceDeckPool('interview').length + getSentenceDeckPool('duo').length;
+            const pool = getSentenceDeckPool('daily').length + getSentenceDeckPool('interview').length + getSentenceDeckPool('duo').length;
             const customN = customSentenceData.length;
+            const d = getSentenceDeckPool('daily').length;
             const totalLabel = customN > 0
-                ? `面接${getSentenceDeckPool('interview').length} + DUO${getSentenceDeckPool('duo').length} + 他${customN}`
-                : `面接${getSentenceDeckPool('interview').length} + DUO${getSentenceDeckPool('duo').length}`;
+                ? `日常${d} + 面接${getSentenceDeckPool('interview').length} + DUO${getSentenceDeckPool('duo').length} + 他${customN}`
+                : `日常${d} + 面接${getSentenceDeckPool('interview').length} + DUO${getSentenceDeckPool('duo').length}`;
             document.getElementById('sentence-btn-text').innerText =
                 pool + customN > 0 ? `📖 文章モード (${totalLabel})` : '📖 文章モード';
         } else {
@@ -3590,7 +3600,7 @@
         const container = document.getElementById('sentence-deck-tabs');
         if (!container) return;
         container.innerHTML = '';
-        const decks = ['interview', 'duo'];
+        const decks = ['daily', 'interview', 'duo'];
         if (customSentenceData.length > 0) decks.push('custom');
         decks.forEach(deckId => {
             const meta = getSentenceDeckMeta(deckId);
