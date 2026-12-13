@@ -4,6 +4,7 @@
  */
 import fs from "fs";
 import path from "path";
+import { execSync } from "child_process";
 import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -454,6 +455,11 @@ function main() {
   fs.writeFileSync(path.join(root, "sentences-daily-business.js"), sentJs);
   fs.writeFileSync(path.join(root, "words-daily-business.js"), wordJs);
   console.log(`Total in deck: ${sentences.length} sentences`);
+  try {
+    execSync("node scripts/build-english-quiz-deck.mjs", { cwd: root, stdio: "inherit" });
+  } catch (e) {
+    console.warn("Quiz deck rebuild skipped:", e.message);
+  }
 }
 
 main();
