@@ -1012,6 +1012,32 @@
         <div class="level-grid" id="level-grid"></div>
     </div>
 
+    <!-- 試験 出題範囲 -->
+    <div id="exam-start-modal" class="modal-overlay hidden">
+        <div class="modal-header">
+            <button type="button" class="back-btn" onclick="navigateBack()">← 戻る</button>
+            <div class="modal-title" id="exam-start-modal-title">試験の出題</div>
+            <button class="close-btn" onclick="navigateCloseAll()">✕</button>
+        </div>
+        <div class="modal-breadcrumb" id="exam-start-modal-desc">出題する語の範囲を選んでください</div>
+        <div class="category-list" style="padding:12px 14px 18px;gap:10px;">
+            <div class="category-card" id="exam-pool-btn-all" onclick="startPendingExam('all')">
+                <div>
+                    <div class="category-title">📋 全語出題</div>
+                    <div class="category-desc" id="exam-pool-desc-all">—</div>
+                </div>
+                <div style="font-size:1.4rem;color:#fbbf24;">▶</div>
+            </div>
+            <div class="category-card" id="exam-pool-btn-skip" onclick="startPendingExam('skip_mastered')">
+                <div>
+                    <div class="category-title">✨ 覚えた語を除く</div>
+                    <div class="category-desc" id="exam-pool-desc-skip">—</div>
+                </div>
+                <div style="font-size:1.4rem;color:#fbbf24;">▶</div>
+            </div>
+        </div>
+    </div>
+
     <!-- 文章モード -->
     <div id="sentence-modal" class="modal-overlay hidden">
         <div class="modal-header">
@@ -1443,7 +1469,7 @@
     let sessionReturnContext = null;
 
     const ALL_MODAL_IDS = [
-        'part-modal', 'level-modal', 'mastered-modal', 'today-stats-modal',
+        'part-modal', 'level-modal', 'exam-start-modal', 'mastered-modal', 'today-stats-modal',
         'review-modal', 'sentence-modal', 'supermemory-settings-modal'
     ];
 
@@ -1458,6 +1484,8 @@
     if (SPEED_PRESETS[speedPreset]) dropSpeed = SPEED_PRESETS[speedPreset];
     let currentSessionType = 'level';
     let currentSessionId = 1;
+    let currentExamPoolMode = localStorage.getItem('hamaru_exam_pool_mode') || 'all';
+    let pendingExam = null;
     let isPaused = false;
     let suddenDeath = false;
     let maxDamageAllowed = 100;
@@ -1669,6 +1697,7 @@
         const closing = modalNavStack[modalNavStack.length - 1];
         document.getElementById(modalNavStack.pop())?.classList.add('hidden');
         if (closing === 'supermemory-settings-modal') superMemoryPick = null;
+        if (closing === 'exam-start-modal') pendingExam = null;
         if (modalNavStack.length) {
             document.getElementById(modalNavStack[modalNavStack.length - 1])?.classList.remove('hidden');
             return;
@@ -1682,6 +1711,7 @@
         modalNavStack = [];
         levelPickerMode = 'game';
         superMemoryPick = null;
+        pendingExam = null;
     }
 
     function captureModalReturn() {
@@ -2421,13 +2451,82 @@
         }
     }
 
+    function getExamRawWordList(type, id) {
+        rebuildPartData(currentCategory, currentPart);
+        if (type === 'exam_range') {
+            let rawList = [];
+            const startLvl = (id - 1) * LEVELS_PER_EXAM + 1;
+            for (let l = startLvl; l < startLvl + LEVELS_PER_EXAM; l++) {
+                if (stagesData[l]) rawList = rawList.concat(stagesData[l]);
+            }
+            return rawList;
+        }
+        return masterPool.slice();
+    }
+
+    function applyExamPoolMode(rawList, mode) {
+        if (mode !== 'skip_mastered') return rawList.slice();
+        return rawList.filter(w => !isMastered(w.de));
+    }
+
+    function getExamStartTitle(type, id) {
+        if (type === 'exam_all') return '🔥 総合試験';
+        const startLvl = (id - 1) * LEVELS_PER_EXAM + 1;
+        const endLvl = startLvl + LEVELS_PER_EXAM - 1;
+        return `🏆 試験 Lv ${startLvl}–${endLvl}`;
+    }
+
+    function openExamStartModal(type, id) {
+        const rawList = getExamRawWordList(type, id);
+        if (!rawList.length) {
+            alert('単語データが読み込めていません。');
+            return;
+        }
+        const skipPool = applyExamPoolMode(rawList, 'skip_mastered');
+        const masteredSkip = rawList.length - skipPool.length;
+        pendingExam = { type, id };
+        document.getElementById('exam-start-modal-title').innerText = getExamStartTitle(type, id);
+        const rule = type === 'exam_all' ? '3ミスで終了' : '1ミスで終了';
+        document.getElementById('exam-start-modal-desc').innerText =
+            `${rawList.length}語が対象 · ${rule}`;
+        document.getElementById('exam-pool-desc-all').innerText =
+            `登録されている全${rawList.length}語を出題`;
+        document.getElementById('exam-pool-desc-skip').innerText = skipPool.length > 0
+            ? `✨覚えた${masteredSkip}語を除く · 残り${skipPool.length}語`
+            : `✨覚えた語だけです（${rawList.length}語）。このモードは使えません`;
+        const skipBtn = document.getElementById('exam-pool-btn-skip');
+        skipBtn.style.opacity = skipPool.length > 0 ? '1' : '0.45';
+        skipBtn.style.pointerEvents = skipPool.length > 0 ? 'auto' : 'none';
+        document.getElementById('exam-pool-btn-all').style.outline =
+            currentExamPoolMode === 'all' ? '2px solid #fbbf24' : '';
+        document.getElementById('exam-pool-btn-skip').style.outline =
+            currentExamPoolMode === 'skip_mastered' ? '2px solid #fbbf24' : '';
+        navigateToModal('exam-start-modal', true);
+    }
+
+    function startPendingExam(mode) {
+        if (!pendingExam) return;
+        const { type, id } = pendingExam;
+        const rawList = getExamRawWordList(type, id);
+        const pool = applyExamPoolMode(rawList, mode);
+        if (!pool.length) {
+            alert('出題できる語がありません。「全語出題」を選ぶか、✨覚えたの登録を見直してください。');
+            return;
+        }
+        currentExamPoolMode = mode;
+        localStorage.setItem('hamaru_exam_pool_mode', mode);
+        pendingExam = null;
+        captureModalReturn();
+        navigateCloseAll();
+        if (type === 'exam_range') startExamRangeStage(id, mode);
+        else startExamAllStage(mode);
+    }
+
     function onExamRangeCardClick(rangeIdx) {
         if (levelPickerMode === 'supermemory') {
             openSuperMemorySettings({ type: 'exam_range', id: rangeIdx });
         } else {
-            captureModalReturn();
-            navigateCloseAll();
-            startExamRangeStage(rangeIdx);
+            openExamStartModal('exam_range', rangeIdx);
         }
     }
 
@@ -2435,9 +2534,7 @@
         if (levelPickerMode === 'supermemory') {
             openSuperMemorySettings({ type: 'exam_all', id: 'all' });
         } else {
-            captureModalReturn();
-            navigateCloseAll();
-            startExamAllStage();
+            openExamStartModal('exam_all', 'all');
         }
     }
 
@@ -3054,30 +3151,37 @@
         initGame();
     }
 
-    function startExamRangeStage(rangeIdx) {
+    function startExamRangeStage(rangeIdx, poolMode = currentExamPoolMode) {
         currentSessionType = 'exam_range';
         currentSessionId = rangeIdx;
+        currentExamPoolMode = poolMode;
         isExamSession = true;
         suddenDeath = true;
         maxDamageAllowed = 100;
-        rebuildPartData(currentCategory, currentPart);
-        let rawList = [];
-        const startLvl = (rangeIdx - 1) * LEVELS_PER_EXAM + 1;
-        for (let l = startLvl; l < startLvl + LEVELS_PER_EXAM; l++) {
-            if (stagesData[l]) rawList = rawList.concat(stagesData[l]);
+        const rawList = getExamRawWordList('exam_range', rangeIdx);
+        const pool = applyExamPoolMode(rawList, poolMode);
+        if (!pool.length) {
+            alert('出題できる語がありません。');
+            return;
         }
-        initSessionWords(rawList, 1);
+        initSessionWords(pool, 1);
         initGame();
     }
 
-    function startExamAllStage() {
+    function startExamAllStage(poolMode = currentExamPoolMode) {
         currentSessionType = 'exam_all';
         currentSessionId = 'all';
+        currentExamPoolMode = poolMode;
         isExamSession = true;
         suddenDeath = false;
         maxDamageAllowed = 3;
-        rebuildPartData(currentCategory, currentPart);
-        initSessionWords(masterPool.slice(), 1);
+        const rawList = getExamRawWordList('exam_all', 'all');
+        const pool = applyExamPoolMode(rawList, poolMode);
+        if (!pool.length) {
+            alert('出題できる語がありません。');
+            return;
+        }
+        initSessionWords(pool, 1);
         initGame();
     }
 
@@ -3108,8 +3212,8 @@
 
     function repeatCurrentSession() {
         if (currentSessionType === 'level') startLevelStage(currentSessionId);
-        else if (currentSessionType === 'exam_range') startExamRangeStage(currentSessionId);
-        else if (currentSessionType === 'exam_all') startExamAllStage();
+        else if (currentSessionType === 'exam_range') startExamRangeStage(currentSessionId, currentExamPoolMode);
+        else if (currentSessionType === 'exam_all') startExamAllStage(currentExamPoolMode);
         else if (currentSessionType === 'review') startReviewStage();
         else if (currentSessionType === 'chunk') startChunkSession();
         else if (currentSessionType === 'flashcard') startFlashcardSession();
