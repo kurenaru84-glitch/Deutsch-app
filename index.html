@@ -955,7 +955,7 @@
             </div>
             <div class="setting-row">
                 <span>🎵 BGM音量:</span>
-                <input type="range" id="bgm-volume" min="0" max="1" step="0.05" value="0.3" oninput="updateVolume()">
+                <input type="range" id="bgm-volume" min="0" max="1" step="0.05" value="0.15" oninput="updateVolume()">
             </div>
             <div class="setting-row">
                 <span>🔔 SE音量:</span>
@@ -1429,7 +1429,7 @@
         german_b2c1: {
             id: 'german_b2c1', title: 'B2〜C1 単語', icon: '🎓', langs: ['de'],
             parts: {
-                1: { id: 1, title: 'Part 1', desc: 'B2〜C1 単語 158', defaultWords: () => window.GERMAN_B2C1_WORDS || [] }
+                1: { id: 1, title: 'Part 1', desc: 'B2〜C1 単語', defaultWords: () => window.GERMAN_B2C1_WORDS || [] }
             }
         },
         grammar: {
@@ -1528,7 +1528,7 @@
         }
     });
     customAudio.addEventListener('playing', () => { bgmStarted = true; stopSynthBGM(); });
-    let bgmVol = 0.3, seVol = 0.5;
+    let bgmVol = 0.15, seVol = 0.5;
     let jpTtsEnabled = localStorage.getItem('hamaru_jp_tts_enabled') !== 'false';
     let bgmStarted = false;
     let useUploadedBgm = false;
