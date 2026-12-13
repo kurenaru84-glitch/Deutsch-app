@@ -688,22 +688,30 @@
         }
 
         .falling-word {
-            position: absolute; width: 46%; padding: 10px 6px;
+            position: absolute; width: 46%; padding: 8px 5px;
             background: #ffffff;
             border: 3px solid #78350f;
             border-radius: 12px; text-align: center;
-            font-size: clamp(0.78rem, 3.2vw, 1.15rem); font-weight: 900; color: #000000;
+            font-size: clamp(0.72rem, 2.9vw, 1.05rem); font-weight: 900; color: #000000;
             box-shadow: 0 4px 0 #78350f, 0 8px 24px rgba(0,0,0,0.55);
             will-change: transform, top;
-            line-height: 1.25;
-            letter-spacing: 0.02em;
+            line-height: 1.18;
+            letter-spacing: 0.01em;
             z-index: 12;
             isolation: isolate;
             mix-blend-mode: normal;
             -webkit-font-smoothing: antialiased;
             word-break: break-word;
-            overflow: hidden;
-            max-height: 42%;
+            white-space: pre-line;
+            overflow: visible;
+            display: flex; align-items: center; justify-content: center;
+            min-height: 2.5em;
+            max-height: none;
+        }
+        .falling-word.prompt-long {
+            font-size: clamp(0.62rem, 2.45vw, 0.92rem);
+            line-height: 1.14;
+            padding: 6px 4px;
         }
         .falling-word.spawn-pop {
             animation: spawnPop 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.4) forwards;
@@ -754,6 +762,7 @@
             line-height: 1.12;
             word-break: break-word;
             hyphens: auto;
+            white-space: pre-line;
         }
         .opt-btn.long-text {
             font-size: clamp(0.5rem, 2.1vw, 0.68rem);
@@ -1337,6 +1346,7 @@
 <script src="words-toefl-part1.js"></script>
 <script src="words-german-expressions.js"></script>
 <script src="words-german-expression-examples.js"></script>
+<script src="words-german-b2c1.js"></script>
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
@@ -1355,6 +1365,7 @@
         toeflCsv: ['toefl-part1.csv', 'data/toefl-part1.csv'],
         germanExpressionsCsv: ['data/german-expressions.csv', 'german-expressions.csv'],
         germanExpressionExamplesCsv: ['data/german-expression-examples.csv', 'german-expression-examples.csv'],
+        germanB2c1Csv: ['data/german-b2c1.csv', 'german-b2c1.csv'],
         englishCsv: ['english-grammar-part1.csv', 'data/english-grammar-part1.csv'],
         horimiyaCsv: ['data/horimiya-grammar.csv', 'horimiya-grammar.csv'],
         toeicCsv: ['data/toeic-phrases.csv', 'toeic-phrases.csv'],
@@ -1365,7 +1376,7 @@
             'data/interview-sentences-demo.csv'
         ]
     };
-    let resolvedAssets = { bgm: 'bgm.mp3', video: 'Shooting-star-effect.mp4', toeflCsv: 'toefl-part1.csv', germanExpressionsCsv: 'data/german-expressions.csv', germanExpressionExamplesCsv: 'data/german-expression-examples.csv', englishCsv: 'english-grammar-part1.csv', horimiyaCsv: 'data/horimiya-grammar.csv', toeicCsv: 'data/toeic-phrases.csv', sentenceCsv: 'interview-sentences-demo.csv' };
+    let resolvedAssets = { bgm: 'bgm.mp3', video: 'Shooting-star-effect.mp4', toeflCsv: 'toefl-part1.csv', germanExpressionsCsv: 'data/german-expressions.csv', germanExpressionExamplesCsv: 'data/german-expression-examples.csv', germanB2c1Csv: 'data/german-b2c1.csv', englishCsv: 'english-grammar-part1.csv', horimiyaCsv: 'data/horimiya-grammar.csv', toeicCsv: 'data/toeic-phrases.csv', sentenceCsv: 'interview-sentences-demo.csv' };
     let bgmFileReady = false;
     const SPEED_PRESETS = { slow: 0.594, normal: 0.924, fast: 1.15 };
     const REVIEW_SESSION_MAX = 100;
@@ -1413,6 +1424,12 @@
             id: 'german_expression_examples', title: '定型表現 例文', icon: '📖', langs: ['de'],
             parts: {
                 1: { id: 1, title: 'Part 1', desc: '例文 1〜517', defaultWords: () => window.GERMAN_EXPRESSION_EXAMPLE_WORDS || [] }
+            }
+        },
+        german_b2c1: {
+            id: 'german_b2c1', title: 'B2〜C1 単語', icon: '🎓', langs: ['de'],
+            parts: {
+                1: { id: 1, title: 'Part 1', desc: 'B2〜C1 単語 158', defaultWords: () => window.GERMAN_B2C1_WORDS || [] }
             }
         },
         grammar: {
@@ -1806,28 +1823,41 @@
         return cut + '…';
     }
 
-    function getChoiceTruncateLimit(text) {
-        const len = String(text ?? '').length;
-        if (len > 72) return 22;
-        if (len > 52) return 28;
-        if (len > 38) return 34;
-        if (len > 28) return 40;
-        return len;
+    /** 長い英文・日本語を2行に分割（クイズの落下表示・選択肢） */
+    function splitGameTextTwoLines(text, targetLineLen = 38) {
+        const s = String(text ?? '').trim().replace(/\s+/g, ' ');
+        if (!s) return s;
+        if (s.length <= targetLineLen + 4) return s;
+        const mid = Math.floor(s.length / 2);
+        let breakAt = s.lastIndexOf(' ', mid);
+        if (breakAt < targetLineLen * 0.25) breakAt = s.indexOf(' ', mid);
+        if (breakAt < 0) return s;
+        const line1 = s.slice(0, breakAt);
+        const line2 = s.slice(breakAt + 1);
+        if (line2.length > targetLineLen + 18) {
+            return line1 + '\n' + truncateGameText(line2, targetLineLen + 14);
+        }
+        return line1 + '\n' + line2;
     }
 
     function formatPromptText(text) {
-        return truncateGameText(text, 52);
+        const s = String(text ?? '').trim().replace(/\s+/g, ' ');
+        if (s.length <= 34) return s;
+        if (s.length > 105) return splitGameTextTwoLines(truncateGameText(s, 102), 36);
+        return splitGameTextTwoLines(s, 36);
     }
 
     function formatChoiceLabel(text) {
-        const full = String(text ?? '');
-        const limit = getChoiceTruncateLimit(full);
-        return truncateGameText(full, limit);
+        const s = String(text ?? '').trim().replace(/\s+/g, ' ');
+        if (s.length <= 22) return s;
+        if (s.length > 90) return splitGameTextTwoLines(truncateGameText(s, 88), 28);
+        return splitGameTextTwoLines(s, 30);
     }
 
     function getChoiceBtnClass(text) {
-        const len = String(text ?? '').length;
-        if (len > 52) return 'opt-btn very-long-text';
+        const len = String(text ?? '').replace(/\n/g, ' ').length;
+        const lines = String(text ?? '').includes('\n') ? 2 : 1;
+        if (len > 52 || lines > 1) return 'opt-btn very-long-text';
         if (len > 38) return 'opt-btn long-text';
         return 'opt-btn';
     }
@@ -1913,14 +1943,15 @@
     }
 
     async function resolveAllAssets() {
-        const [video, toeflCsv, englishCsv, horimiyaCsv, toeicCsv, germanExpressionsCsv, germanExpressionExamplesCsv] = await Promise.all([
+        const [video, toeflCsv, englishCsv, horimiyaCsv, toeicCsv, germanExpressionsCsv, germanExpressionExamplesCsv, germanB2c1Csv] = await Promise.all([
             resolveAssetUrl(ASSET_CANDIDATES.video),
             resolveAssetUrl(ASSET_CANDIDATES.toeflCsv),
             resolveAssetUrl(ASSET_CANDIDATES.englishCsv),
             resolveAssetUrl(ASSET_CANDIDATES.horimiyaCsv),
             resolveAssetUrl(ASSET_CANDIDATES.toeicCsv),
             resolveAssetUrl(ASSET_CANDIDATES.germanExpressionsCsv),
-            resolveAssetUrl(ASSET_CANDIDATES.germanExpressionExamplesCsv)
+            resolveAssetUrl(ASSET_CANDIDATES.germanExpressionExamplesCsv),
+            resolveAssetUrl(ASSET_CANDIDATES.germanB2c1Csv)
         ]);
         resolvedAssets.bgm = ASSET_CANDIDATES.bgm[0];
         resolvedAssets.video = video;
@@ -1930,6 +1961,7 @@
         resolvedAssets.toeicCsv = toeicCsv;
         resolvedAssets.germanExpressionsCsv = germanExpressionsCsv;
         resolvedAssets.germanExpressionExamplesCsv = germanExpressionExamplesCsv;
+        resolvedAssets.germanB2c1Csv = germanB2c1Csv;
         resolvedAssets.sentenceCsv = await resolveAssetUrl(ASSET_CANDIDATES.sentenceCsv);
         const videoEl = document.getElementById('fx-shooting-star');
         if (videoEl) videoEl.src = resolvedAssets.video;
@@ -3313,8 +3345,10 @@
         const el = document.createElement('div');
         el.className = `falling-word lane-${lane} spawn-pop`;
         const promptFull = getPromptText(wordData);
-        el.innerText = formatPromptText(promptFull);
-        if (promptFull.length > 52) el.title = promptFull;
+        const promptShown = formatPromptText(promptFull);
+        if (promptFull.length > 34) el.classList.add('prompt-long');
+        el.innerText = promptShown;
+        if (promptShown !== promptFull || promptFull.length > 34) el.title = promptFull;
         document.getElementById('game-words-layer').appendChild(el);
         recordDailyWordSeen(wordData.de);
 
@@ -3347,7 +3381,8 @@
             btn.className = getChoiceBtnClass(text);
             btn.dataset.answer = text;
             btn.innerText = formatChoiceLabel(text);
-            if (text.length > getChoiceTruncateLimit(text)) btn.title = text;
+            const shown = formatChoiceLabel(text);
+            if (shown !== text || text.length > 28) btn.title = text;
             btn.onclick = (e) => { createRippleEffect(e, btn); checkAnswer(btn.dataset.answer, lane, e); };
             container.appendChild(btn);
         });
@@ -4285,6 +4320,9 @@
         }
         if (!window.GERMAN_EXPRESSION_EXAMPLE_WORDS?.length) {
             window.GERMAN_EXPRESSION_EXAMPLE_WORDS = await fetchCsvWords(resolvedAssets.germanExpressionExamplesCsv);
+        }
+        if (!window.GERMAN_B2C1_WORDS?.length) {
+            window.GERMAN_B2C1_WORDS = await fetchCsvWords(resolvedAssets.germanB2c1Csv);
         }
         if (!window.ENGLISH_GRAMMAR_PART1_WORDS?.length) {
             window.ENGLISH_GRAMMAR_PART1_WORDS = await fetchCsvWords(resolvedAssets.englishCsv);
