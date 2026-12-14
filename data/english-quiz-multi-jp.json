@@ -1,0 +1,64 @@
+{
+  "嘘をつくのはよくない。": [
+    { "de": "It's not good to ---", "jp": "〜するのはよくない" },
+    { "de": "to tell lies", "jp": "嘘をつくこと" }
+  ],
+  "英語を話すのはまだ下手です。": [
+    { "de": "I'm not good at ---", "jp": "〜はまだ下手だ" },
+    { "de": "speaking English", "jp": "英語を話すこと" }
+  ],
+  "英語を話せるようになりたい。": [
+    { "de": "I want to be able to ---", "jp": "〜できるようになりたい" },
+    { "de": "speak English", "jp": "英語を話すこと" }
+  ],
+  "右に曲がって二つ目の角です。": [
+    { "de": "Turn right at ---", "jp": "〜で右に曲がる" },
+    { "de": "the second corner", "jp": "二つ目の角" }
+  ],
+  "もう少し安くなりませんか？": [
+    { "de": "Couldn't you make it ---?", "jp": "もう少し〜してくれない" },
+    { "de": "a little cheaper?", "jp": "安くなりませんか" }
+  ],
+  "何かあればいつでもご連絡ください。": [
+    { "de": "Please feel free to ---", "jp": "何かあれば遠慮なく" },
+    { "de": "contact us anytime", "jp": "いつでもご連絡ください" }
+  ],
+  "相互利益になる案を探しましょう。": [
+    { "de": "Let's find a solution ---", "jp": "〜な案を探そう" },
+    { "de": "that benefits both sides.", "jp": "相互利益になる" }
+  ],
+  "来年、大学を卒業する予定です。": [
+    { "de": "I'm planning to ---", "jp": "〜する予定です" },
+    { "de": "graduate from college next year", "jp": "来年大学を卒業" }
+  ],
+  "議題を確認したいです。": [
+    { "de": "I'd like to ---", "jp": "〜を確認したい" },
+    { "de": "go over the agenda.", "jp": "議題を" }
+  ],
+  "昨日、友達と映画を見に行きました。": [
+    { "de": "I went to see a movie", "jp": "映画を見に行った" },
+    { "de": "with a friend yesterday", "jp": "昨日、友達と" }
+  ],
+  "落ち着いて深呼吸して。": [
+    { "de": "Calm down ---", "jp": "落ち着いて" },
+    { "de": "and take a deep breath.", "jp": "深呼吸して" }
+  ],
+  "子供の頃はよくこの公園で遊んだ。": [
+    { "de": "When I was a child, ---", "jp": "子供の頃" },
+    { "de": "I often played in this park.", "jp": "よくこの公園で遊んだ" }
+  ],
+  "もし明日晴れたら、ピクニックに行こう。": [
+    { "de": "If it's sunny tomorrow, ---", "jp": "明日晴れたら" },
+    { "de": "let's go on a picnic.", "jp": "ピクニックに行こう" }
+  ],
+  "一緒に写りたいです。": [
+    { "de": "I'd like to ---", "jp": "〜したい" },
+    { "de": "be in the photo with you", "jp": "一緒に写りたい" }
+  ],
+  "改善点を教えてください。": [{ "de": "What can I improve?", "jp": "改善点を教えてください" }],
+  "ご都合の良い時間はありますか？": [{ "de": "When works for you?", "jp": "ご都合の良い時間はありますか" }],
+  "お電話ありがとうございます。ABC商事の田中です。": [
+    { "de": "Thank you for calling.", "jp": "お電話ありがとうございます" },
+    { "de": "This is Tanaka from ABC Trading.", "jp": "ABC商事の田中です" }
+  ]
+}
