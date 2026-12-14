@@ -846,6 +846,7 @@
         }
         .review-item.correct-item { background: rgba(16, 185, 129, 0.12); border-left: 3px solid #10b981; }
         .review-item.wrong-item { background: rgba(239, 68, 68, 0.12); border-left: 3px solid #ef4444; }
+        .review-item.preview-item { background: rgba(88, 28, 135, 0.22); border-left: 3px solid #a855f7; }
         .review-item .word-text { flex: 1; min-width: 0; }
         .tts-tap { cursor: pointer; -webkit-tap-highlight-color: transparent; }
         .tts-tap:active { opacity: 0.72; }
@@ -1323,6 +1324,18 @@
         </div>
     </div>
 
+    <!-- クイズ開始前プレビュー -->
+    <div id="screen-quiz-preview" class="screen hidden">
+        <div id="quiz-preview-title" class="result-title" style="color:#c084fc;">出題プレビュー</div>
+        <div id="quiz-preview-desc" style="text-align:center;font-size:0.78rem;color:#a78bfa;margin-top:2px;font-weight:800;"></div>
+        <div style="font-size:0.78rem;font-weight:800;margin-top:8px;color:#c084fc;">一覧 — タップで読み上げ · 復習 / 覚えた</div>
+        <div class="review-container" id="quiz-preview-container"></div>
+        <div class="btn-group">
+            <button class="action-btn secondary" onclick="cancelQuizPreview()">← 戻る</button>
+            <button class="action-btn" onclick="confirmQuizStart()">▶ クイズ開始</button>
+        </div>
+    </div>
+
     <!-- リザルト -->
     <div id="screen-result" class="screen hidden">
         <div id="result-title" class="result-title">STAGE CLEAR!</div>
@@ -1503,6 +1516,8 @@
     let currentSessionId = 1;
     let currentExamPoolMode = localStorage.getItem('hamaru_exam_pool_mode') || 'all';
     let pendingExam = null;
+    /** @type {{ type: string, id: number|string, poolMode?: string, displayWords: object[], clearsRequired: number } | null} */
+    let pendingQuizSession = null;
     let isPaused = false;
     let suddenDeath = false;
     let maxDamageAllowed = 100;
@@ -2477,9 +2492,7 @@
         if (levelPickerMode === 'supermemory') {
             openSuperMemorySettings({ type: 'level', id: levelNum });
         } else {
-            captureModalReturn();
-            navigateCloseAll();
-            startLevelStage(levelNum);
+            openQuizPreview({ type: 'level', id: levelNum });
         }
     }
 
@@ -2548,10 +2561,7 @@
         currentExamPoolMode = mode;
         localStorage.setItem('hamaru_exam_pool_mode', mode);
         pendingExam = null;
-        captureModalReturn();
-        navigateCloseAll();
-        if (type === 'exam_range') startExamRangeStage(id, mode);
-        else startExamAllStage(mode);
+        openQuizPreview({ type, id, poolMode: mode });
     }
 
     function onExamRangeCardClick(rangeIdx) {
@@ -3068,6 +3078,7 @@
     function showSelectScreen() {
         clearSuperMemoryTimer();
         superMemorySession = null;
+        pendingQuizSession = null;
         sessionReturnContext = null;
         navigateCloseAll();
         stopGameFx();
@@ -3165,6 +3176,109 @@
         }
     }
 
+    function getQuizPreviewTitle(config) {
+        const { type, id, poolMode } = config;
+        if (type === 'level') return `📋 Level ${id} · 出題プレビュー`;
+        if (type === 'review') return '📋 復習ステージ · 出題プレビュー';
+        if (type === 'exam_all') return '📋 総合試験 · 出題プレビュー';
+        if (type === 'exam_range') return `📋 ${getExamStartTitle(type, id).replace('🏆 ', '')} · プレビュー`;
+        return '📋 出題プレビュー';
+    }
+
+    function resolveQuizPreviewWords(config) {
+        const { type, id, poolMode } = config;
+        rebuildPartData(currentCategory, currentPart);
+        if (type === 'level') {
+            const stageWords = stagesData[id] || [];
+            return { words: stageWords.slice(), clearsRequired: LEVEL_CLEARS_PER_WORD };
+        }
+        if (type === 'review') {
+            let pool = reviewPool.filter(w => !isMastered(w.de));
+            if (!pool.length) pool = reviewPool.slice();
+            pool = shuffleArray(pool).slice(0, REVIEW_SESSION_MAX);
+            return { words: pool, clearsRequired: LEVEL_CLEARS_PER_WORD };
+        }
+        if (type === 'exam_range' || type === 'exam_all') {
+            const raw = getExamRawWordList(type, id);
+            const pool = applyExamPoolMode(raw, poolMode || currentExamPoolMode);
+            return { words: pool, clearsRequired: 1 };
+        }
+        return { words: [], clearsRequired: LEVEL_CLEARS_PER_WORD };
+    }
+
+    function openQuizPreview(config) {
+        const { words, clearsRequired } = resolveQuizPreviewWords(config);
+        if (!words.length) {
+            alert(config.type === 'review'
+                ? '復習リストが空です。'
+                : '単語データが読み込めていません。ページを再読み込みするか、ファイルを確認してください。');
+            return;
+        }
+        captureModalReturn();
+        navigateCloseAll();
+        pendingQuizSession = {
+            type: config.type,
+            id: config.id,
+            poolMode: config.poolMode,
+            displayWords: words,
+            clearsRequired
+        };
+        const masteredSkip = words.filter(w => isMastered(w.de)).length;
+        let desc = `${words.length}語`;
+        if (config.type === 'level' && masteredSkip > 0) {
+            desc += `（✨覚えた ${masteredSkip}語は出題から除外）`;
+        }
+        if (config.poolMode === 'skip_mastered') desc += ' · ✨覚えた除外モード';
+        document.getElementById('quiz-preview-title').innerText = getQuizPreviewTitle(config);
+        document.getElementById('quiz-preview-desc').innerText = desc;
+        renderWordStatusList('quiz-preview-container', words, { preview: true });
+        showScreen('screen-quiz-preview');
+        startBGM();
+    }
+
+    function cancelQuizPreview() {
+        pendingQuizSession = null;
+        restoreModalReturn();
+    }
+
+    function confirmQuizStart() {
+        if (!pendingQuizSession) return;
+        const { type, id, poolMode, displayWords, clearsRequired } = pendingQuizSession;
+        let pool = displayWords.filter(w => !isMastered(w.de));
+        if (!pool.length) pool = displayWords.slice();
+        pendingQuizSession = null;
+
+        if (type === 'level') {
+            currentSessionType = 'level';
+            currentSessionId = id;
+            isExamSession = false;
+            suddenDeath = false;
+            maxDamageAllowed = 100;
+        } else if (type === 'review') {
+            currentSessionType = 'review';
+            currentSessionId = 'review';
+            isExamSession = false;
+            suddenDeath = false;
+            maxDamageAllowed = 100;
+        } else if (type === 'exam_range') {
+            currentSessionType = 'exam_range';
+            currentSessionId = id;
+            currentExamPoolMode = poolMode || currentExamPoolMode;
+            isExamSession = true;
+            suddenDeath = true;
+            maxDamageAllowed = 100;
+        } else if (type === 'exam_all') {
+            currentSessionType = 'exam_all';
+            currentSessionId = 'all';
+            currentExamPoolMode = poolMode || currentExamPoolMode;
+            isExamSession = true;
+            suddenDeath = false;
+            maxDamageAllowed = 3;
+        }
+        initSessionWords(pool, clearsRequired);
+        initGame();
+    }
+
     function startLevelStage(stageNum) {
         currentSessionType = 'level';
         currentSessionId = stageNum;
@@ -3228,18 +3342,7 @@
 
     function startReviewStage() {
         if (reviewPool.length === 0) return;
-        captureModalReturn();
-        navigateCloseAll();
-        currentSessionType = 'review';
-        currentSessionId = 'review';
-        isExamSession = false;
-        suddenDeath = false;
-        maxDamageAllowed = 100;
-        let pool = reviewPool.filter(w => !isMastered(w.de));
-        if (!pool.length) pool = reviewPool.slice();
-        pool = shuffleArray(pool).slice(0, REVIEW_SESSION_MAX);
-        initSessionWords(pool, LEVEL_CLEARS_PER_WORD);
-        initGame();
+        openQuizPreview({ type: 'review', id: 'review' });
     }
 
     function repeatCurrentSession() {
@@ -3635,16 +3738,17 @@
         });
     }
 
-    function renderReviewContainer() {
-        const container = document.getElementById('review-container');
+    function renderWordStatusList(containerId, words, options = {}) {
+        const { preview = false } = options;
+        const container = document.getElementById(containerId);
+        if (!container) return;
         container.innerHTML = '';
-        let played = Object.values(sessionStats).filter(s => s.count > 0).map(s => s.word);
-        if (!played.length) played = sessionWords;
-
-        played.forEach(word => {
+        words.forEach(word => {
             const div = document.createElement('div');
-            const wrong = sessionStats[word.de]?.wrong > 0;
-            div.className = `review-item ${wrong ? 'wrong-item' : 'correct-item'}`;
+            const wrong = !preview && (sessionStats[word.de]?.wrong > 0);
+            const itemClass = preview ? 'preview-item'
+                : (wrong ? 'wrong-item' : 'correct-item');
+            div.className = `review-item ${itemClass}`;
             const inReview = reviewPool.some(w => w.de === word.de);
             const inMastered = isMastered(word.de);
             const safeDe = word.de.replace(/'/g, "\\'").replace(/"/g, '&quot;');
@@ -3672,6 +3776,24 @@
         });
     }
 
+    function renderReviewContainer() {
+        let played = Object.values(sessionStats).filter(s => s.count > 0).map(s => s.word);
+        if (!played.length) played = sessionWords;
+        renderWordStatusList('review-container', played, { preview: false });
+    }
+
+    function refreshQuizPreviewListIfOpen() {
+        if (!pendingQuizSession || document.getElementById('screen-quiz-preview')?.classList.contains('hidden')) return;
+        renderWordStatusList('quiz-preview-container', pendingQuizSession.displayWords, { preview: true });
+        const masteredSkip = pendingQuizSession.displayWords.filter(w => isMastered(w.de)).length;
+        let desc = `${pendingQuizSession.displayWords.length}語`;
+        if (pendingQuizSession.type === 'level' && masteredSkip > 0) {
+            desc += `（✨覚えた ${masteredSkip}語は出題から除外）`;
+        }
+        if (pendingQuizSession.poolMode === 'skip_mastered') desc += ' · ✨覚えた除外モード';
+        document.getElementById('quiz-preview-desc').innerText = desc;
+    }
+
     function toggleReviewStatus(de, jp, btnEl) {
         const exists = reviewPool.some(w => w.de === de);
         if (exists) {
@@ -3687,6 +3809,7 @@
         saveData();
         updateMenuUI();
         renderReviewContainer();
+        refreshQuizPreviewListIfOpen();
     }
 
     function toggleMasteredStatus(de, jp, btnEl) {
@@ -3701,6 +3824,7 @@
         saveData();
         updateMenuUI();
         renderReviewContainer();
+        refreshQuizPreviewListIfOpen();
     }
 
     function parseWordRows(rows) {
