@@ -1,6 +1,5 @@
 /**
- * Quiz deck v3: ≤6 words, EN/JP aligned, pattern + chunk splits.
- * Order follows sentence CSV. No truncation. No 五十音 sort.
+ * Quiz deck v4: ≤6 words, EN/JP aligned, no broken auto-splits.
  */
 import fs from "fs";
 import path from "path";
@@ -25,32 +24,14 @@ const STANDALONE_PATTERNS = [
   { de: "in advance", jp: "前もって" },
 ];
 
-/** Exact multi-card sets (quality fixes) */
-const MULTI_BY_JP = JSON.parse(
-  fs.readFileSync(path.join(root, "data/english-quiz-multi-jp.json"), "utf8")
-);
+function loadJson(name) {
+  const p = path.join(root, "data", name);
+  return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
+}
 
-/** Pattern-line JP when auto-split would be 「〜…」 */
-const PATTERN_JP_BY_SOURCE = {
-  "よろしくお願いします。": "これからよろしく",
-  "確認お願いします。": "〜をご確認ください",
-  "議題を確認したいです。": "〜を確認したい",
-  "前回の続きから始めましょう。": "〜から再開しよう",
-  "対応遅れてすみません。": "返信が遅れて",
-  "落ち着いて深呼吸して。": "落ち着いて",
-  "それは良い案だと思います。": "〜だと思います",
-  "二人とも来ると思います。": "〜が来ると思います",
-  "どちらの案も良いと思います。": "どちらの案も〜",
-  "毎日30分歩いています。": "毎日〜",
-  "賛成する人挙手してください。": "賛成なら",
-  "举手表决しましょう。": "〜で表決しよう",
-  "お忙しいところ恐れ入ります。": "お忙しいところ",
-  "社内MTGのため折り返します。": "社内会議後に",
-  "折り返しご連絡させていただきます。": "折り返し〜",
-  "少しお待ちいただけますか。確認します。": "少々お待ちください",
-  "引き続きよいお取引を。": "引き続き〜",
-  "来年、大学を卒業する予定です。": "〜する予定です",
-  "もう少し安くなりませんか？": "もう少し〜",
+const OVERRIDES = {
+  ...loadJson("english-quiz-paraphrase.json"),
+  ...loadJson("english-quiz-multi-jp.json"),
 };
 
 function splitChunkString(s) {
@@ -93,28 +74,35 @@ function normalizeDe(de) {
     .replace(/\.{3}/g, "…");
 }
 
-function asPattern(de) {
-  const d = normalizeDe(de).replace(/\.$/, "").replace(/\?$/, "");
-  if (d.includes("---")) return normalizeDe(de);
-  const suffix = de.includes("?") ? " ---" + "?" : " ---";
-  return d + suffix;
+function isFragmentJp(jp) {
+  if (!jp || jp.includes("〜")) return false;
+  if (/^(一方で|要するに|例えば|引き続き|下り次第|お願いします)$/.test(jp)) return false;
+  if (/(たら|れば|ても|なら)$/.test(jp)) return false;
+  if (jp.length >= 10) return false;
+  if (/(です|ます|だ|ない|よう|たい|でしょう|ください|ましょう|そう|ある|する)$/.test(jp)) return false;
+  return /^[\u3040-\u9fffぁ-んァ-ヶー0-9A-Za-z（）・]{0,8}(は|を|に|で|が|て)$/.test(jp);
 }
 
-function splitJpTwoParts(jp) {
-  const parts = jp.split(/、/);
-  if (parts.length >= 2) {
-    return [parts[0].replace(/[。]?$/, ""), parts.slice(1).join("、").replace(/[。？?]?$/, "")];
+function isWeakContinuation(de, jp) {
+  if (/^(and|or|but)\s/i.test(de)) return true;
+  if (/^(at|in|on)\s/i.test(de)) return true;
+  if (/^the .+\s(into|to|from)\s/i.test(de)) return true;
+  if (/^to\s+\w/i.test(de)) return false;
+  if (/^speaking\s/i.test(de)) return false;
+  if (/^that\s/i.test(de)) return false;
+  if (/^(at|in|on|to)\s/i.test(de) && jp.length < 8 && !jp.includes("〜")) return true;
+  return false;
+}
+
+function passesQuizQuality(cards) {
+  for (let i = 0; i < cards.length; i++) {
+    const { de, jp } = cards[i];
+    if (/^(and|or|but)\s/i.test(de)) return false;
+    if (de.includes("---") && isFragmentJp(jp)) return false;
+    const prev = cards[i - 1];
+    if (prev?.de.includes("---") && isWeakContinuation(de, jp)) return false;
   }
-  const mQ = jp.match(/^(.+?)([はをにでが])([ぁ-んァ-ヶー一-龠].*)[？?。]?$/);
-  if (mQ) return [mQ[1] + mQ[2], mQ[3]];
-  const m = jp.match(/^(.+?[はをにで])(.+)$/);
-  if (m) return [m[1].replace(/[。]?$/, ""), m[2].replace(/[？?。]?$/, "")];
-  return ["〜…", jp.replace(/[。？?]?$/, "")];
-}
-
-function patternJp(jp, jp0) {
-  if (jp0 !== "〜…" && jp0 !== "答え・内容") return jp0;
-  return PATTERN_JP_BY_SOURCE[jp] ?? jp0;
+  return true;
 }
 
 function validateCards(cards, sourceJp) {
@@ -133,99 +121,19 @@ function validateCards(cards, sourceJp) {
     out.push({ de, jp });
   }
   if (!out.length) throw new Error(`No cards: ${sourceJp}`);
+  if (!passesQuizQuality(out)) {
+    throw new Error(`Low quality split for [${sourceJp}]`);
+  }
   return out;
 }
 
-function mergeChunks(chunks) {
-  const c = chunks.map((x) => normalizeDe(x));
-  const segs = [];
-  let buf = [];
-  for (const part of c) {
-    buf.push(part);
-    const text = buf.join(" ");
-    if (wordCount(text) <= MAX_WORDS && (part.endsWith(".") || part.endsWith("?") || buf.length === c.length)) {
-      segs.push(text);
-      buf = [];
-    }
-  }
-  if (buf.length) {
-    const tail = buf.join(" ");
-    if (segs.length && wordCount(tail) <= 3) segs[segs.length - 1] = `${segs[segs.length - 1]} ${tail}`;
-    else segs.push(tail);
-  }
-  return segs;
-}
-
-function cardsFromChunks(jp, chunks) {
-  const c = chunks.map((x) => normalizeDe(x));
-  const full = c.join(" ");
-  if (wordCount(full) <= MAX_WORDS) return [{ de: full, jp }];
-
-  let [jp0, jp1] = splitJpTwoParts(jp);
-  jp0 = patternJp(jp, jp0);
-
-  if (c.length === 2 && wordCount(c[0]) <= MAX_WORDS && wordCount(c[1]) <= MAX_WORDS) {
-    return [
-      { de: asPattern(c[0]), jp: jp0 },
-      { de: c[1], jp: jp1 },
-    ];
-  }
-
-  if (c.length === 3) {
-    const pairs = [
-      [c[0], `${c[1]} ${c[2]}`],
-      [`${c[0]} ${c[1]}`, c[2]],
-    ];
-    for (const [a, b] of pairs) {
-      if (wordCount(a) <= MAX_WORDS && wordCount(b) <= MAX_WORDS) {
-        return [
-          { de: asPattern(a), jp: jp0 },
-          { de: b, jp: jp1 },
-        ];
-      }
-    }
-    if (c.every((x) => wordCount(x) <= MAX_WORDS)) {
-      return [
-        { de: asPattern(c[0]), jp: jp0 },
-        { de: `${c[1]} ${c[2]}`, jp: jp1 },
-      ];
-    }
-  }
-
-  if (c.length >= 4) {
-    const pairs = [
-      [`${c[0]} ${c[1]}`, `${c[2]} ${c[3]}`],
-      [`${c[0]}`, `${c[1]} ${c[2]} ${c[3]}`],
-      [`${c[0]} ${c[1]} ${c[2]}`, `${c[3]}`],
-    ];
-    for (const [a, b] of pairs) {
-      if (wordCount(a) <= MAX_WORDS && wordCount(b) <= MAX_WORDS) {
-        return [
-          { de: asPattern(a), jp: jp0 },
-          { de: b, jp: jp1 },
-        ];
-      }
-    }
-  }
-
-  const segs = mergeChunks(chunks);
-  if (segs.length === 2 && segs.every((s) => wordCount(s) <= MAX_WORDS)) {
-    return [
-      { de: asPattern(segs[0]), jp: jp0 },
-      { de: segs[1], jp: jp1 },
-    ];
-  }
-
-  throw new Error(`Cannot split: ${jp} :: ${full}`);
-}
-
 function cardsFromSentence(s) {
-  if (MULTI_BY_JP[s.jp]) return validateCards(MULTI_BY_JP[s.jp], s.jp);
+  if (OVERRIDES[s.jp]) return validateCards(OVERRIDES[s.jp], s.jp);
 
   const full = normalizeDe(s.full || s.chunks.join(" "));
-  if (wordCount(full) <= MAX_WORDS) return [{ de: full, jp: s.jp }];
+  if (wordCount(full) <= MAX_WORDS) return validateCards([{ de: full, jp: s.jp }], s.jp);
 
-  return validateCards(cardsFromChunks(s.jp, s.chunks), s.jp);
+  throw new Error(`No override for long sentence: ${s.jp}`);
 }
 
 function main() {
@@ -260,7 +168,7 @@ function main() {
       JSON.stringify(unhandled, null, 2)
     );
     console.error("UNHANDLED:", unhandled.length, "-> data/english-quiz-unhandled.json");
-    unhandled.slice(0, 15).forEach((u) => console.error(u.jp, u.err));
+    unhandled.slice(0, 20).forEach((u) => console.error(u.jp, u.err));
     process.exit(1);
   }
 

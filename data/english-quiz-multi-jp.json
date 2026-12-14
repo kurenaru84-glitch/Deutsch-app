@@ -33,15 +33,15 @@
   ],
   "議題を確認したいです。": [
     { "de": "I'd like to ---", "jp": "〜を確認したい" },
-    { "de": "go over the agenda.", "jp": "議題を" }
+    { "de": "go over the agenda", "jp": "議題を" }
   ],
   "昨日、友達と映画を見に行きました。": [
-    { "de": "I went to see a movie", "jp": "映画を見に行った" },
-    { "de": "with a friend yesterday", "jp": "昨日、友達と" }
+    { "de": "I went to the movies", "jp": "映画を見に行った" },
+    { "de": "with a friend yesterday", "jp": "昨日友達と" }
   ],
   "落ち着いて深呼吸して。": [
-    { "de": "Calm down ---", "jp": "落ち着いて" },
-    { "de": "and take a deep breath.", "jp": "深呼吸して" }
+    { "de": "Calm down.", "jp": "落ち着いて。" },
+    { "de": "Take a deep breath.", "jp": "深呼吸して。" }
   ],
   "子供の頃はよくこの公園で遊んだ。": [
     { "de": "When I was a child, ---", "jp": "子供の頃" },

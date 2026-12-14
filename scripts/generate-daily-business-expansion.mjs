@@ -456,6 +456,7 @@ function main() {
   fs.writeFileSync(path.join(root, "words-daily-business.js"), wordJs);
   console.log(`Total in deck: ${sentences.length} sentences`);
   try {
+    execSync("node scripts/seed-english-quiz-paraphrase.mjs", { cwd: root, stdio: "inherit" });
     execSync("node scripts/build-english-quiz-deck.mjs", { cwd: root, stdio: "inherit" });
   } catch (e) {
     console.warn("Quiz deck rebuild skipped:", e.message);
