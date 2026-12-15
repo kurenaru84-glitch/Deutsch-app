@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'chunk-story1';
+        var V = 'chunk-story2';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-story1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-story2%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -759,10 +759,31 @@
             100% { transform: scale(0); opacity: 0; }
         }
         .falling-word.shake { animation: shake 0.18s ease; border-color: #ef4444 !important; }
-        .chunk-core { color: #f87171; font-weight: 900; text-shadow: 0 0 12px rgba(248, 113, 113, 0.35); }
-        .chunk-explain { display: block; margin-top: 5px; font-size: 0.66rem; color: #fbbf24; font-weight: 800; line-height: 1.4; }
-        .falling-word .chunk-core { color: #fecaca; }
-        .opt-btn .chunk-core { color: #f87171; font-weight: 900; }
+        .chunk-highlight-text { white-space: pre-wrap; word-spacing: 0.05em; line-height: inherit; }
+        .chunk-core {
+            font-weight: 900;
+            padding: 0 0.14em;
+            margin: 0 0.06em;
+            border-radius: 4px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+        .chunk-explain { display: block; margin-top: 5px; font-size: 0.66rem; color: #e9d5ff; font-weight: 700; line-height: 1.45; opacity: 0.95; }
+        .falling-word .chunk-core {
+            color: #9d174d;
+            background: linear-gradient(180deg, rgba(253, 224, 71, 0.55), rgba(251, 191, 36, 0.4));
+            box-shadow: 0 0 0 1px rgba(190, 24, 93, 0.25);
+        }
+        .opt-btn .chunk-core {
+            color: #1e1b4b;
+            background: linear-gradient(180deg, #fde68a, #fbbf24);
+            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 6px rgba(0, 0, 0, 0.35);
+        }
+        .review-item .chunk-core {
+            color: #fef3c7;
+            background: rgba(251, 191, 36, 0.28);
+            box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.35);
+        }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-7px); }
@@ -1396,14 +1417,14 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
-<script src="words-daily-business-quiz.js?v=chunk-story1"></script>
-<script src="words-practical-chunks-quiz.js?v=chunk-story1"></script>
+<script src="words-daily-business-quiz.js?v=chunk-story2"></script>
+<script src="words-practical-chunks-quiz.js?v=chunk-story2"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'chunk-story1';
+    const HAMARU_ASSET_VERSION = 'chunk-story2';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -1912,19 +1933,44 @@
             .replace(/"/g, '&quot;');
     }
 
-    /** 覚えるコア（コロケーション）を強調。入れ替え可能部分は通常色。 */
+    /** 覚えるコア（コロケーション）を強調。折り返しで空白が潰れないよう端のスペースを保護。 */
     function highlightCoreInPhrase(text, core) {
-        const plain = String(text ?? '').trim();
-        const c = String(core ?? '').trim();
+        const plain = String(text ?? '').trim().replace(/\s+/g, ' ');
+        const c = String(core ?? '').trim().replace(/\s+/g, ' ');
         if (!plain || !c) return escapeHtml(formatPromptText(plain));
-        const idx = plain.toLowerCase().indexOf(c.toLowerCase());
-        if (idx < 0) return escapeHtml(formatPromptText(plain));
+        const esc = c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+        const m = plain.match(new RegExp(esc, 'i'));
+        if (!m || m.index == null) return escapeHtml(formatPromptText(plain));
+        const idx = m.index;
+        const len = m[0].length;
+        let before = plain.slice(0, idx);
+        const mid = plain.slice(idx, idx + len);
+        let after = plain.slice(idx + len);
+        if (before.endsWith(' ')) before = before.slice(0, -1) + '\u00a0';
+        if (after.startsWith(' ')) after = '\u00a0' + after.slice(1);
         const html =
-            escapeHtml(plain.slice(0, idx))
-            + '<span class="chunk-core">' + escapeHtml(plain.slice(idx, idx + c.length)) + '</span>'
-            + escapeHtml(plain.slice(idx + c.length));
+            '<span class="chunk-highlight-text">'
+            + escapeHtml(before)
+            + '<span class="chunk-core">' + escapeHtml(mid) + '</span>'
+            + escapeHtml(after)
+            + '</span>';
         if (plain.length > 52) return escapeHtml(formatPromptText(plain));
         return html;
+    }
+
+    /** リザルト用: core → 意味（hint の日本語側 or core + jp） */
+    function formatChunkExplain(word) {
+        const core = String(word?.core ?? '').trim();
+        const jp = String(word?.jp ?? '').trim();
+        const hint = String(word?.hint ?? '').trim();
+        if (!core) return '';
+        if (hint.includes('→')) {
+            const meaning = hint.split('→').pop().trim();
+            if (meaning) return `${core} → ${meaning}`;
+        }
+        if (hint) return `${core} → ${hint}`;
+        if (jp) return `${core} → ${core} ${jp}`;
+        return core;
     }
 
     function findPoolWordByChoiceText(text) {
@@ -3889,14 +3935,11 @@
                 e.stopPropagation();
                 playListItemTTS(word);
             });
-            if (word.pattern || word.hint || word.core) {
+            const explainText = formatChunkExplain(word);
+            if (explainText) {
                 const explain = document.createElement('span');
                 explain.className = 'chunk-explain';
-                const bits = [];
-                if (word.pattern) bits.push(`型 ${word.pattern}`);
-                if (word.hint) bits.push(word.hint);
-                else if (word.core) bits.push(`コア ${word.core}`);
-                explain.textContent = bits.join(' · ');
+                explain.textContent = explainText;
                 textSpan.appendChild(explain);
             }
 
