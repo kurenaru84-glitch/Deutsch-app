@@ -5,6 +5,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { suggestDrillsFromSentence } from "./quiz-drill-suggest.mjs";
+import { filterDrillCards } from "./quiz-drill-quality.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -79,7 +80,7 @@ function isPedagogyJpOk(de, jp) {
   if (de.includes("---") && j.length < 3 && !j.includes("〜")) return false;
   return true;
 }
-function validateCards(cards) {
+function validateDrillCards(cards) {
   const out = [];
   for (const c of cards) {
     const de = normalizeDe(c.de);
@@ -90,29 +91,36 @@ function validateCards(cards) {
     if (wc > MAX_WORDS && !de.includes("---")) return null;
     out.push({ de, jp });
   }
-  if (out.length !== 2) return null;
-  if (!passesQuizQuality(out)) return null;
+  if (!out.length) return null;
+  if (out.length === 2 && !passesQuizQuality(out)) return null;
   return out;
 }
 
 const manual = JSON.parse(fs.readFileSync(path.join(root, "data/english-quiz-drills.json"), "utf8"));
+const sentences = loadSentences();
 const out = {};
 const missed = [];
 
-for (const s of loadSentences()) {
-  if (manual[s.jp]) continue;
+sentences.forEach((s, si) => {
+  if (manual[s.jp]) return;
+  const levelNum = Math.floor(si / 20) + 1;
   const sug = suggestDrillsFromSentence(s);
   if (!sug) {
     missed.push(s.jp);
-    continue;
+    return;
   }
-  const ok = validateCards(sug);
+  const ok = validateDrillCards(sug);
   if (!ok) {
     missed.push(s.jp);
-    continue;
+    return;
   }
-  out[s.jp] = ok;
-}
+  const picked = filterDrillCards(ok, levelNum, 1);
+  if (!picked.length) {
+    missed.push(s.jp);
+    return;
+  }
+  out[s.jp] = picked;
+});
 
 fs.writeFileSync(path.join(root, "data/english-quiz-drills-auto.json"), JSON.stringify(out, null, 2) + "\n");
 console.log("auto drills:", Object.keys(out).length, "| missed:", missed.length);

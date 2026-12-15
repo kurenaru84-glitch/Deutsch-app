@@ -5,6 +5,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { suggestDrillsFromSentence } from "./quiz-drill-suggest.mjs";
+import { filterDrillCards, isAcceptableDrillCard, B2_QUIZ_LEVEL } from "./quiz-drill-quality.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const BUILD_ID_PATH = path.join(root, "data/hamaru-build-id.txt");
@@ -123,27 +124,43 @@ function passesQuizQuality(cards) {
   return true;
 }
 
+function validateOneCard(de, jp, sourceJp) {
+  if (!de || !jp) return null;
+  if (/答え・内容|（中）|（続き）/.test(jp)) {
+    throw new Error(`Placeholder JP for [${sourceJp}]: ${jp}`);
+  }
+  if (!isPedagogyJpOk(de, jp)) {
+    throw new Error(`Weak JP for [${sourceJp}]: ${de} :: ${jp}`);
+  }
+  const wc = wordCount(de);
+  if (wc > MAX_WORDS && !de.includes("---")) {
+    throw new Error(`Too long (${wc}w) for [${sourceJp}]: ${de}`);
+  }
+  return { de, jp };
+}
+
 function validateCards(cards, sourceJp) {
   const out = [];
   for (const c of cards) {
-    const de = normalizeDe(c.de);
-    const jp = String(c.jp).trim();
-    if (!de || !jp) continue;
-    if (/答え・内容|（中）|（続き）/.test(jp)) {
-      throw new Error(`Placeholder JP for [${sourceJp}]: ${jp}`);
-    }
-    if (!isPedagogyJpOk(de, jp)) {
-      throw new Error(`Weak JP for [${sourceJp}]: ${de} :: ${jp}`);
-    }
-    const wc = wordCount(de);
-    if (wc > MAX_WORDS && !de.includes("---")) {
-      throw new Error(`Too long (${wc}w) for [${sourceJp}]: ${de}`);
-    }
-    out.push({ de, jp });
+    const row = validateOneCard(normalizeDe(c.de), String(c.jp).trim(), sourceJp);
+    if (row) out.push(row);
   }
   if (!out.length) throw new Error(`No cards: ${sourceJp}`);
   if (!passesQuizQuality(out)) {
     throw new Error(`Low quality split for [${sourceJp}]`);
+  }
+  return out;
+}
+
+function validateDrillCards(cards, sourceJp) {
+  const out = [];
+  for (const c of cards) {
+    const row = validateOneCard(normalizeDe(c.de), String(c.jp).trim(), sourceJp);
+    if (row) out.push(row);
+  }
+  if (!out.length) throw new Error(`No drill cards: ${sourceJp}`);
+  if (out.length === 2 && !passesQuizQuality(out)) {
+    throw new Error(`Low quality drill for [${sourceJp}]`);
   }
   return out;
 }
@@ -166,8 +183,19 @@ function isPedagogyJpOk(de, jp) {
   return true;
 }
 
-function buildSentenceGroup(s) {
-  const primary = cardsFromSentence(s);
+function filterPrimaryCards(cards, levelNum) {
+  if (levelNum >= B2_QUIZ_LEVEL || cards.length <= 1) return cards;
+  const kept = cards.filter((c) => isAcceptableDrillCard(c.de, c.jp, levelNum));
+  if (!kept.length) {
+    return [cards.reduce((a, b) => (wordCount(a.de) >= wordCount(b.de) ? a : b))];
+  }
+  if (kept.length === 1) return kept;
+  return kept;
+}
+
+function buildSentenceGroup(s, levelNum) {
+  let primary = cardsFromSentence(s);
+  if (primary.length > 1) primary = filterPrimaryCards(primary, levelNum);
   if (primary.length !== 1) return primary;
 
   const fullCard = primary[0];
@@ -177,15 +205,16 @@ function buildSentenceGroup(s) {
   const drillSource = DRILLS_BY_JP[s.jp] || suggestDrillsFromSentence(s);
   if (drillSource) {
     try {
-      drills = validateCards(drillSource, s.jp);
+      drills = validateDrillCards(drillSource, s.jp);
     } catch {
       drills = [];
     }
   }
 
-  if (drills.length !== 2) return primary;
+  drills = filterDrillCards(drills, levelNum, 1);
+  if (!drills.length) return primary;
 
-  const group = [fullCard, drills[0], drills[1]];
+  const group = [fullCard, ...drills];
   const keys = new Set();
   const unique = [];
   for (const card of group) {
@@ -194,7 +223,7 @@ function buildSentenceGroup(s) {
     keys.add(key);
     unique.push(card);
   }
-  return unique.length >= 3 ? unique : primary;
+  return unique.length >= 2 ? unique : primary;
 }
 
 function main() {
@@ -202,9 +231,11 @@ function main() {
   const groups = [];
   const unhandled = [];
 
-  for (const s of sentences) {
+  for (let si = 0; si < sentences.length; si++) {
+    const s = sentences[si];
+    const levelNum = Math.floor(si / SENTENCES_PER_LEVEL) + 1;
     try {
-      groups.push(buildSentenceGroup(s));
+      groups.push(buildSentenceGroup(s, levelNum));
     } catch (e) {
       unhandled.push({ jp: s.jp, err: e.message, chunks: s.chunks });
     }
@@ -254,8 +285,8 @@ function main() {
   js += "];\n";
   fs.writeFileSync(path.join(root, "words-daily-business-quiz.js"), js);
 
-  const triples = groups.filter((g) => g.length >= 3).length;
-  console.log("Quiz cards:", flat.length, "| levels:", levels.length, "| 3-card groups:", triples);
+  const withDrill = groups.filter((g) => g.length >= 2).length;
+  console.log("Quiz cards:", flat.length, "| levels:", levels.length, "| sentences with drill:", withDrill);
 }
 
 main();

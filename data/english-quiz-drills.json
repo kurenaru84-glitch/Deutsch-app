@@ -44,20 +44,16 @@
     { "de": "your request", "jp": "ご要望" }
   ],
   "在庫があります。": [
-    { "de": "We have ---", "jp": "在庫がある" },
-    { "de": "it in stock", "jp": "在庫あり" }
+    { "de": "have it in stock ---", "jp": "在庫がある" }
   ],
   "在庫切れです。": [
-    { "de": "We're ---", "jp": "在庫がない" },
-    { "de": "out of stock", "jp": "在庫切れ" }
+    { "de": "out of stock ---", "jp": "在庫切れ・在庫がない" }
   ],
   "入荷予定は来週です。": [
-    { "de": "We expect ---", "jp": "入荷予定は〜" },
-    { "de": "restocking next week", "jp": "来週入荷予定" }
+    { "de": "restocking next week ---", "jp": "来週入荷予定" }
   ],
   "バックオーダーになります。": [
-    { "de": "This will be ---", "jp": "バックオーダーになる" },
-    { "de": "a back order", "jp": "バックオーダー" }
+    { "de": "a back order ---", "jp": "バックオーダーになる" }
   ],
   "最小ロットは500個です。": [
     { "de": "The minimum order quantity", "jp": "最小ロット" },
@@ -80,16 +76,14 @@
     { "de": "for mid next month", "jp": "来月中旬" }
   ],
   "本日発送しました。": [
-    { "de": "We shipped ---", "jp": "〜を発送した" },
-    { "de": "today", "jp": "本日発送" }
+    { "de": "shipped today ---", "jp": "本日発送した" }
   ],
   "到着予定日は金曜日です。": [
     { "de": "The ETA ---", "jp": "到着予定は〜" },
     { "de": "is Friday", "jp": "金曜日到着" }
   ],
   "遅延が発生しています。": [
-    { "de": "There is ---", "jp": "遅延がある" },
-    { "de": "a delay", "jp": "遅延発生" }
+    { "de": "There is a delay ---", "jp": "遅延がある" }
   ],
   "港で止まっているようです。": [
     { "de": "It seems to be ---", "jp": "〜ようです" },
