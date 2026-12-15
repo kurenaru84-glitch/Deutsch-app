@@ -8,16 +8,16 @@
     { "de": "reach a conclusion", "jp": "結論を出す" }
   ],
   "関係部署に共有しました。": [
-    { "de": "share --- with the team", "jp": "チームに〜を共有" },
-    { "de": "I've shared this", "jp": "共有した" }
+    { "de": "share --- with the team", "jp": "チームに〜を共有する" },
+    { "de": "I've shared this", "jp": "これを共有した" }
   ],
   "社内で確認してから回答します。": [
     { "de": "I'll respond ---", "jp": "〜してから回答する" },
     { "de": "after checking internally", "jp": "社内で確認してから" }
   ],
   "ご検討のほどよろしくお願いいたします。": [
-    { "de": "We look forward to ---", "jp": "ご検討ください" },
-    { "de": "your consideration", "jp": "ご検討のほど" }
+    { "de": "We look forward to ---", "jp": "ご検討のほどお願いします" },
+    { "de": "your consideration", "jp": "ご検討" }
   ],
   "見積書を添付しました。": [
     { "de": "Please find --- attached", "jp": "〜を添付しました" },
@@ -29,15 +29,11 @@
   ],
   "意見を聞かせてください。": [
     { "de": "Please let me hear ---", "jp": "〜を聞かせてください" },
-    { "de": "your opinion", "jp": "意見" }
+    { "de": "your opinion", "jp": "ご意見" }
   ],
   "時間をかけて考えたい。": [
     { "de": "I'd like ---", "jp": "〜したい" },
     { "de": "time to think", "jp": "時間をかけて考える" }
-  ],
-  "下記の通りご連絡します。": [
-    { "de": "Please be advised ---", "jp": "下記の通り" },
-    { "de": "as follows", "jp": "ご連絡します" }
   ],
   "件名の案件についてです。": [
     { "de": "This is regarding ---", "jp": "〜についてです" },

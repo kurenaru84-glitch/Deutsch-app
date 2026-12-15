@@ -30,9 +30,10 @@ function loadJson(name) {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {};
 }
 
+/** paraphrase wins over multi when both define the same sentence */
 const OVERRIDES = {
-  ...loadJson("english-quiz-paraphrase.json"),
   ...loadJson("english-quiz-multi-jp.json"),
+  ...loadJson("english-quiz-paraphrase.json"),
 };
 const DRILLS_BY_JP = loadJson("english-quiz-drills.json");
 
@@ -124,6 +125,9 @@ function validateCards(cards, sourceJp) {
     if (/答え・内容|（中）|（続き）/.test(jp)) {
       throw new Error(`Placeholder JP for [${sourceJp}]: ${jp}`);
     }
+    if (!isPedagogyJpOk(de, jp)) {
+      throw new Error(`Weak JP for [${sourceJp}]: ${de} :: ${jp}`);
+    }
     const wc = wordCount(de);
     if (wc > MAX_WORDS && !de.includes("---")) {
       throw new Error(`Too long (${wc}w) for [${sourceJp}]: ${de}`);
@@ -146,73 +150,13 @@ function cardsFromSentence(s) {
   throw new Error(`No override for long sentence: ${s.jp}`);
 }
 
-function jpLexicalHint(jp) {
-  const t = jp.replace(/[。]$/, "");
-  const m = t.match(/^(.+?)(も|は|を|に|で|が)(.+)$/);
-  if (m && m[1].length >= 2 && m[1].length <= 12) return m[1];
-  if (/難しい/.test(t)) return "結論を出す";
-  if (/歓迎/.test(t)) return "反対意見";
-  if (/共有/.test(t)) return "共有した";
-  return t.slice(0, Math.min(10, t.length));
-}
-
-function jpPatternHint(jp) {
-  const t = jp.replace(/[。]$/, "");
-  if (/歓迎/.test(t)) return "〜を歓迎する";
-  if (/難しい/.test(t)) return "〜は難しい";
-  if (/共有/.test(t)) return "チームに〜を共有";
-  if (/確認/.test(t) && /回答|返信/.test(t)) return "〜してから回答する";
-  if (/添付/.test(t)) return "〜を添付する";
-  if (/お待ち/.test(t)) return "〜をお待ちしています";
-  if (/検討/.test(t)) return "ご検討ください";
-  if (/返信/.test(t)) return "ご返信";
-  return "〜";
-}
-
-function startsWithClause(chunk) {
-  return /^(I|We|You|They|He|She|It|Let's|I'd|I'll|I've|Please|Could|Would|Do|Does|Is|Are|Have|Has|Thank|Sorry)\b/i.test(
-    chunk
-  );
-}
-
-function autoDrillsFromChunks(s) {
-  const c = s.chunks.map((x) => normalizeDe(x));
-  if (c.length < 2) return [];
-
-  if (c.length >= 3 && /^(It'?s|It is)\b/i.test(c[0])) {
-    const head = normalizeDe(`${c[0]} ${c[1]}`);
-    const tail = normalizeDe(c.slice(2).join(" ")).replace(/\.$/, "");
-    if (wordCount(head) <= 6 && wordCount(tail) <= 6) {
-      return [
-        { de: asPattern(head), jp: jpPatternHint(s.jp) },
-        { de: tail, jp: jpLexicalHint(s.jp) },
-      ];
-    }
-  }
-
-  if (c.length >= 3 && /^I'?ll\b/i.test(c[0])) {
-    const head = normalizeDe(`${c[0]} ${c[1]}`);
-    const tail = normalizeDe(c.slice(2).join(" ")).replace(/\.$/, "");
-    if (wordCount(head) <= 6 && wordCount(tail) <= 6) {
-      return [
-        { de: asPattern(head), jp: jpPatternHint(s.jp) },
-        { de: tail, jp: jpLexicalHint(s.jp) },
-      ];
-    }
-  }
-
-  if (c.length >= 2 && !startsWithClause(c[0]) && c.length <= 3) {
-    const lex = c[0].replace(/[,.]$/, "");
-    const rest = normalizeDe(c.slice(1).join(" "));
-    const pat = asPattern(rest);
-    if (wordCount(lex) <= 6 && wordCount(rest) <= 6) {
-      return [
-        { de: lex, jp: jpLexicalHint(s.jp) },
-        { de: pat, jp: jpPatternHint(s.jp) },
-      ];
-    }
-  }
-  return [];
+function isPedagogyJpOk(de, jp) {
+  const j = String(jp).trim();
+  if (!j || j === "〜" || j === "---" || /^---/.test(j)) return false;
+  if (/^(一方で|要するに|例えば|引き続き|下り次第|明日晴れたら|子供の頃)$/.test(j)) return true;
+  if (j.length < 3 && !j.includes("〜")) return false;
+  if (de.includes("---") && j.length < 3 && !j.includes("〜")) return false;
+  return true;
 }
 
 function buildSentenceGroup(s) {
@@ -225,13 +169,6 @@ function buildSentenceGroup(s) {
   let drills = [];
   if (DRILLS_BY_JP[s.jp]) {
     drills = validateCards(DRILLS_BY_JP[s.jp], s.jp);
-  } else {
-    try {
-      const auto = autoDrillsFromChunks(s);
-      if (auto.length === 2) drills = validateCards(auto, `${s.jp} (drill)`);
-    } catch {
-      drills = [];
-    }
   }
 
   if (drills.length !== 2) return primary;
@@ -283,7 +220,12 @@ function main() {
   }
 
   const flat = levels.flat();
-  const csvLines = ["英語フレーズ,日本語", ...flat.map((w) => `${w.de},${w.jp}`)];
+  const csvCell = (s) => {
+    const t = String(s);
+    if (/[",\n\r]/.test(t)) return `"${t.replace(/"/g, '""')}"`;
+    return t;
+  };
+  const csvLines = ["英語フレーズ,日本語", ...flat.map((w) => `${csvCell(w.de)},${csvCell(w.jp)}`)];
   fs.writeFileSync(path.join(root, "data/english-daily-business-quiz.csv"), csvLines.join("\n") + "\n");
 
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');

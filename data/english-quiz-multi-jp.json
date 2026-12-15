@@ -33,11 +33,7 @@
   ],
   "議題を確認したいです。": [
     { "de": "I'd like to ---", "jp": "〜を確認したい" },
-    { "de": "go over the agenda", "jp": "議題を" }
-  ],
-  "昨日、友達と映画を見に行きました。": [
-    { "de": "I went to the movies", "jp": "映画を見に行った" },
-    { "de": "with a friend yesterday", "jp": "昨日友達と" }
+    { "de": "go over the agenda", "jp": "議題を確認する" }
   ],
   "落ち着いて深呼吸して。": [
     { "de": "Calm down.", "jp": "落ち着いて。" },
