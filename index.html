@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'chunk-p300';
+        var V = 'chunk-core1';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-p300%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-core1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -759,6 +759,9 @@
             100% { transform: scale(0); opacity: 0; }
         }
         .falling-word.shake { animation: shake 0.18s ease; border-color: #ef4444 !important; }
+        .chunk-core { color: #f87171; font-weight: 900; text-shadow: 0 0 12px rgba(248, 113, 113, 0.35); }
+        .falling-word .chunk-core { color: #fecaca; }
+        .opt-btn .chunk-core { color: #f87171; font-weight: 900; }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             25% { transform: translateX(-7px); }
@@ -1392,14 +1395,14 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
-<script src="words-daily-business-quiz.js?v=chunk-p300"></script>
-<script src="words-practical-chunks-quiz.js?v=chunk-p300"></script>
+<script src="words-daily-business-quiz.js?v=chunk-core1"></script>
+<script src="words-practical-chunks-quiz.js?v=chunk-core1"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'chunk-p300';
+    const HAMARU_ASSET_VERSION = 'chunk-core1';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -1899,6 +1902,32 @@
         if (s.length <= 22) return s;
         if (s.length > 90) return splitGameTextTwoLines(truncateGameText(s, 88), 28);
         return splitGameTextTwoLines(s, 30);
+    }
+
+    function escapeHtml(s) {
+        return String(s ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    /** 覚えるコア（コロケーション）を強調。入れ替え可能部分は通常色。 */
+    function highlightCoreInPhrase(text, core) {
+        const plain = String(text ?? '').trim();
+        const c = String(core ?? '').trim();
+        if (!plain || !c) return escapeHtml(formatPromptText(plain));
+        const idx = plain.toLowerCase().indexOf(c.toLowerCase());
+        if (idx < 0) return escapeHtml(formatPromptText(plain));
+        const html =
+            escapeHtml(plain.slice(0, idx))
+            + '<span class="chunk-core">' + escapeHtml(plain.slice(idx, idx + c.length)) + '</span>'
+            + escapeHtml(plain.slice(idx + c.length));
+        if (plain.length > 52) return escapeHtml(formatPromptText(plain));
+        return html;
+    }
+
+    function findPoolWordByChoiceText(text) {
+        return masterPool.find(w => getChoiceText(w) === text);
     }
 
     function getChoiceBtnClass(text) {
@@ -3535,7 +3564,11 @@
         const promptFull = getPromptText(wordData);
         const promptShown = formatPromptText(promptFull);
         if (promptFull.length > 34) el.classList.add('prompt-long');
-        el.innerText = promptShown;
+        if (!isQuestionJapanese() && wordData.core) {
+            el.innerHTML = highlightCoreInPhrase(promptFull, wordData.core);
+        } else {
+            el.innerText = promptShown;
+        }
         if (promptShown !== promptFull || promptFull.length > 34) el.title = promptFull;
         document.getElementById('game-words-layer').appendChild(el);
         recordDailyWordSeen(wordData.de);
@@ -3568,7 +3601,12 @@
             const btn = document.createElement('button');
             btn.className = getChoiceBtnClass(text);
             btn.dataset.answer = text;
-            btn.innerText = formatChoiceLabel(text);
+            const src = findPoolWordByChoiceText(text);
+            if (isQuestionJapanese() && src?.core) {
+                btn.innerHTML = highlightCoreInPhrase(text, src.core);
+            } else {
+                btn.innerText = formatChoiceLabel(text);
+            }
             const shown = formatChoiceLabel(text);
             if (shown !== text || text.length > 28) btn.title = text;
             btn.onclick = (e) => { createRippleEffect(e, btn); checkAnswer(btn.dataset.answer, lane, e); };

@@ -1,3 +1,7 @@
+/**
+ * Part2 厳選。理想は長文から「型＋コロケーション」を抜く（段落→骨格→core 明示）。
+ * core 未指定時は build 時に resolveChunkCore で推定。UI で core を強調表示。
+ */
 export const PRACTICAL_CHUNKS = [
   // ---- daily / travel / social (biz: false) ----
   { de: "for the first time", jp: "初めて", biz: false },
@@ -29,7 +33,7 @@ export const PRACTICAL_CHUNKS = [
   { de: "come up with a good idea", jp: "良い案を思いつく", biz: false },
   { de: "put up with the noise", jp: "騒音を我慢する", biz: false },
   { de: "turn down the volume", jp: "音量を下げる", biz: false },
-  { de: "turn on the air conditioner", jp: "エアコンをつける", biz: false },
+  { de: "turn on the air conditioner", jp: "エアコンをつける", biz: false, core: "turn on" },
   { de: "fill out this form", jp: "この用紙に記入する", biz: false },
   { de: "sign up for a class", jp: "授業に申し込む", biz: false },
   { de: "check out of the hotel", jp: "ホテルをチェックアウトする", biz: false },
@@ -239,7 +243,7 @@ export const PRACTICAL_CHUNKS = [
   { de: "Thank you for your hospitality.", jp: "おもてなしありがとうございます。", biz: false },
   { de: "Sorry for the inconvenience.", jp: "ご不便をおかけしてすみません。", biz: false },
   { de: "I apologize for being late.", jp: "遅れてしまい申し訳ありません。", biz: false },
-  { de: "I'd like to go sightseeing in Kyoto.", jp: "京都を観光したいです。", biz: false },
+  { de: "I'd like to go sightseeing in Kyoto.", jp: "京都を観光したいです。", biz: false, core: "go sightseeing in" },
 
   // ---- business (biz: true) ----
   { de: "look forward to hearing from you", jp: "ご連絡をお待ちしております", biz: true },
@@ -247,7 +251,7 @@ export const PRACTICAL_CHUNKS = [
   { de: "Please find the attached file.", jp: "添付ファイルをご確認ください。", biz: true },
   { de: "I'm writing to follow up on our meeting.", jp: "先日の打ち合わせの件でご連絡しています。", biz: true },
   { de: "Thank you for your prompt reply.", jp: "迅速なご返信ありがとうございます。", biz: true },
-  { de: "Could we reschedule the meeting?", jp: "会議の日程を変更できますか。", biz: true },
+  { de: "Could we reschedule the meeting?", jp: "会議の日程を変更できますか。", biz: true, core: "reschedule the meeting" },
   { de: "I'll get back to you by tomorrow.", jp: "明日までにご連絡します。", biz: true },
   { de: "Let's touch base next week.", jp: "来週改めて連絡を取り合いましょう。", biz: true },
   { de: "Please keep me posted.", jp: "状況を随時お知らせください。", biz: true },
@@ -256,7 +260,7 @@ export const PRACTICAL_CHUNKS = [
   { de: "The deadline has been extended.", jp: "締め切りが延長されました。", biz: true },
   { de: "We are running behind schedule.", jp: "予定より遅れています。", biz: true },
   { de: "Could you send me a quote?", jp: "見積書を送っていただけますか。", biz: true },
-  { de: "We'd like to place an order.", jp: "注文をしたいのですが。", biz: true },
+  { de: "We'd like to place an order.", jp: "注文をしたいのですが。", biz: true, core: "place an order" },
   { de: "The shipment will arrive next Monday.", jp: "荷物は来週月曜日に到着します。", biz: true },
   { de: "Please confirm the delivery date.", jp: "納期をご確認ください。", biz: true },
   { de: "We have a delay in production.", jp: "生産に遅れが出ています。", biz: true },

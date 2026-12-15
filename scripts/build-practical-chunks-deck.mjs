@@ -5,6 +5,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { wordCount, normalizeDe, buildLevels, CHUNKS_PER_LEVEL } from "./chunk-quiz-core.mjs";
+import { resolveChunkCore } from "./chunk-core-highlight.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const BUILD_ID_PATH = path.join(root, "data/hamaru-build-id.txt");
@@ -28,7 +29,8 @@ function loadCurated() {
     const key = de.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ de, jp, _biz: biz });
+    const core = resolveChunkCore(de, r.core);
+    out.push({ de, jp, core, _biz: biz });
   }
   return out;
 }
@@ -46,12 +48,18 @@ function main() {
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
   let js = `window.PRACTICAL_CHUNKS_QUIZ_META = { deckRevision: "${DECK_REVISION}", deckLayout: "curated_chunks", cardCount: ${flat.length}, chunksPerLevel: ${CHUNKS_PER_LEVEL} };\n`;
   js += "window.PRACTICAL_CHUNKS_QUIZ_WORDS = [\n";
-  for (const w of flat) js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
+  for (const w of flat) {
+    const core = w.core ? `, core: "${esc(w.core)}"` : "";
+    js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}"${core} },\n`; // core = 覚える語塊
+  }
   js += "];\n";
   js += "window.PRACTICAL_CHUNKS_QUIZ_LEVELS = [\n";
   for (const lvl of levels) {
     js += "  [\n";
-    for (const w of lvl) js += `    { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
+    for (const w of lvl) {
+      const core = w.core ? `, core: "${esc(w.core)}"` : "";
+      js += `    { de: "${esc(w.de)}", jp: "${esc(w.jp)}"${core} },\n`;
+    }
     js += "  ],\n";
   }
   js += "];\n";

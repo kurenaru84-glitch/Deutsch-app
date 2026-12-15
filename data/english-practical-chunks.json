@@ -147,7 +147,8 @@
   {
     "de": "turn on the air conditioner",
     "jp": "エアコンをつける",
-    "biz": false
+    "biz": false,
+    "core": "turn on"
   },
   {
     "de": "fill out this form",
@@ -1197,7 +1198,8 @@
   {
     "de": "I'd like to go sightseeing in Kyoto.",
     "jp": "京都を観光したいです。",
-    "biz": false
+    "biz": false,
+    "core": "go sightseeing in"
   },
   {
     "de": "look forward to hearing from you",
@@ -1227,7 +1229,8 @@
   {
     "de": "Could we reschedule the meeting?",
     "jp": "会議の日程を変更できますか。",
-    "biz": true
+    "biz": true,
+    "core": "reschedule the meeting"
   },
   {
     "de": "I'll get back to you by tomorrow.",
@@ -1272,7 +1275,8 @@
   {
     "de": "We'd like to place an order.",
     "jp": "注文をしたいのですが。",
-    "biz": true
+    "biz": true,
+    "core": "place an order"
   },
   {
     "de": "The shipment will arrive next Monday.",
