@@ -1,0 +1,21 @@
+{
+  "ルート変更が必要です。": [
+    { "de": "need to reroute the shipment", "jp": "ルート変更が必要" }
+  ],
+  "ここは初めてです。": [
+    { "de": "for the first time here", "jp": "ここは初めて" }
+  ],
+  "在庫切れです。": [
+    { "de": "we are out of stock", "jp": "在庫切れ" },
+    { "de": "completely out of stock", "jp": "在庫がありません" }
+  ],
+  "在庫があります。": [
+    { "de": "we have it in stock", "jp": "在庫あり" }
+  ],
+  "追跡番号をお知らせします。": [
+    { "de": "send you the tracking number", "jp": "追跡番号を伝える" }
+  ],
+  "本日発送しました。": [
+    { "de": "we shipped it today", "jp": "本日発送しました" }
+  ]
+}

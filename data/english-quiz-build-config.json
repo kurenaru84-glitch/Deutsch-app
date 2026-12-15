@@ -1,8 +1,9 @@
 {
-  "layout": "cefr_split",
-  "b2FirstLevel": 17,
-  "b2MaxChunksPerSentence": 2,
-  "notes": "layout: legacy = 全文+ドリル1（quiz951） / cefr_split = B1以下は全文1枚のみ・B2以上はチャンク/構文のみ",
+  "layout": "chunk_only",
+  "minChunkWords": 3,
+  "chunksPerLevel": 20,
+  "dailyRatio": 0.8,
+  "notes": "クイズは実用チャンクのみ。全文は文章モード／スーパー記憶。legacy は data/backup/README.md",
   "snapshot": {
     "label": "quiz951",
     "deckJs": "data/backup/words-daily-business-quiz.quiz951.js"

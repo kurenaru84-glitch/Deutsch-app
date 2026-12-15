@@ -1,19 +1,18 @@
-# 英語クイズデッキのスナップショット
+# 英語クイズデッキのバックアップ
 
 | ファイル | 内容 |
 |---------|------|
-| `words-daily-business-quiz.quiz951.js` | 全文＋ドリル1枚方式（`layout: legacy`）の復元用 |
+| `words-daily-business-quiz.quiz951.js` | 旧方式（全文＋ドリル） |
 
-## いまの方式に戻す
+## 現在（v6・chunk_only）
 
-1. `data/english-quiz-build-config.json` の `layout` を `"legacy"` に変更
-2. または `node scripts/restore-quiz-deck-snapshot.mjs quiz951`
-3. `node scripts/build-english-quiz-deck.mjs`（legacy のときはスナップショットと同じロジックで再生成可）
-4. `data/hamaru-build-id.txt` を更新し `index.html` の `hamaru` バージョンも合わせる
+- **4択クイズ**: 3語以上の**実用チャンクだけ**（`---` 穴埋めなし）
+- **全文・長文**: 📖 文章モード / ⚡ スーパー記憶のみ（`sentences-daily-business.js`）
+- 再生成: `node scripts/build-english-quiz-deck.mjs`
+- 設定: `data/english-quiz-build-config.json`（`layout: chunk_only`）
+- 手直しチャンク: `data/english-chunk-quiz-overrides.json`
 
-## CEFR 分割（現在の既定）
+## 旧クイズに戻す
 
-`layout: "cefr_split"`（`b2FirstLevel: 17`）
-
-- **Level 1〜16**: 各文 **全文1問** のみ
-- **Level 17〜24**: **チャンク／構文のみ**（全文カードなし、最大2枚/文）
+`node scripts/restore-quiz-deck-snapshot.mjs quiz951` のあとデプロイ。
+または `english-quiz-build-config.json` で過去の `layout` を復元してからビルド（`quiz951` 以前のスクリプトは git 履歴参照）。
