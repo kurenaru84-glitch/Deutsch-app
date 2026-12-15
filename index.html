@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'chunk-core1';
+        var V = 'chunk-story1';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-core1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-story1%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -760,6 +760,7 @@
         }
         .falling-word.shake { animation: shake 0.18s ease; border-color: #ef4444 !important; }
         .chunk-core { color: #f87171; font-weight: 900; text-shadow: 0 0 12px rgba(248, 113, 113, 0.35); }
+        .chunk-explain { display: block; margin-top: 5px; font-size: 0.66rem; color: #fbbf24; font-weight: 800; line-height: 1.4; }
         .falling-word .chunk-core { color: #fecaca; }
         .opt-btn .chunk-core { color: #f87171; font-weight: 900; }
         @keyframes shake {
@@ -1395,14 +1396,14 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
-<script src="words-daily-business-quiz.js?v=chunk-core1"></script>
-<script src="words-practical-chunks-quiz.js?v=chunk-core1"></script>
+<script src="words-daily-business-quiz.js?v=chunk-story1"></script>
+<script src="words-practical-chunks-quiz.js?v=chunk-story1"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'chunk-core1';
+    const HAMARU_ASSET_VERSION = 'chunk-story1';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -1496,7 +1497,7 @@
             id: 'daily_business', title: '日常〜仕事', icon: '💬', langs: ['en'],
             parts: {
                 1: { id: 1, title: 'Part 1', desc: '自動チャンク（従来）', defaultWords: () => window.DAILY_BUSINESS_QUIZ_WORDS || [] },
-                2: { id: 2, title: 'Part 2 厳選', desc: '実用チャンク300（手選び・おすすめ）', defaultWords: () => window.PRACTICAL_CHUNKS_QUIZ_WORDS || [] }
+                2: { id: 2, title: 'Part 2 物語', desc: 'Tokyo週記から厳選300（コア解説付き）', defaultWords: () => window.PRACTICAL_CHUNKS_QUIZ_WORDS || [] }
             }
         }
     };
@@ -3879,11 +3880,25 @@
 
             const textSpan = document.createElement('span');
             textSpan.className = 'word-text tts-tap';
-            textSpan.innerHTML = `<strong>${escapeHtml(word.de)}</strong> (${escapeHtml(word.jp || '')})`;
+            if (word.core) {
+                textSpan.innerHTML = `${highlightCoreInPhrase(word.de, word.core)} <span style="font-weight:700;color:#c4b5fd;">(${escapeHtml(word.jp || '')})</span>`;
+            } else {
+                textSpan.innerHTML = `<strong>${escapeHtml(word.de)}</strong> (${escapeHtml(word.jp || '')})`;
+            }
             textSpan.addEventListener('click', (e) => {
                 e.stopPropagation();
                 playListItemTTS(word);
             });
+            if (word.pattern || word.hint || word.core) {
+                const explain = document.createElement('span');
+                explain.className = 'chunk-explain';
+                const bits = [];
+                if (word.pattern) bits.push(`型 ${word.pattern}`);
+                if (word.hint) bits.push(word.hint);
+                else if (word.core) bits.push(`コア ${word.core}`);
+                explain.textContent = bits.join(' · ');
+                textSpan.appendChild(explain);
+            }
 
             const btnGroup = document.createElement('div');
             btnGroup.className = 'status-btn-group';

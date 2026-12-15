@@ -1,1506 +1,1894 @@
 [
   {
-    "de": "for the first time",
-    "jp": "初めて",
-    "biz": false
-  },
-  {
-    "de": "as soon as possible",
-    "jp": "できるだけ早く",
-    "biz": false
-  },
-  {
-    "de": "on the other hand",
-    "jp": "一方で、他方では",
-    "biz": false
-  },
-  {
-    "de": "in the long run",
-    "jp": "長い目で見れば",
-    "biz": false
-  },
-  {
-    "de": "as far as I know",
-    "jp": "私の知る限りでは",
-    "biz": false
-  },
-  {
-    "de": "in my opinion",
-    "jp": "私の意見では",
-    "biz": false
-  },
-  {
-    "de": "as a matter of fact",
-    "jp": "実を言うと",
-    "biz": false
-  },
-  {
-    "de": "at the last minute",
-    "jp": "ぎりぎりになって",
-    "biz": false
-  },
-  {
-    "de": "a piece of cake",
-    "jp": "朝飯前、簡単なこと",
-    "biz": false
-  },
-  {
-    "de": "all of a sudden",
-    "jp": "突然、急に",
-    "biz": false
-  },
-  {
-    "de": "by the end of the week",
-    "jp": "今週末までに",
-    "biz": false
-  },
-  {
-    "de": "in case of emergency",
-    "jp": "緊急の場合には",
-    "biz": false
-  },
-  {
-    "de": "on a regular basis",
-    "jp": "定期的に",
-    "biz": false
-  },
-  {
-    "de": "for a limited time only",
-    "jp": "期間限定で",
-    "biz": false
-  },
-  {
-    "de": "from now on",
-    "jp": "これからは",
-    "biz": false
-  },
-  {
-    "de": "sooner or later",
-    "jp": "遅かれ早かれ",
-    "biz": false
-  },
-  {
-    "de": "once in a while",
-    "jp": "たまに",
-    "biz": false
-  },
-  {
-    "de": "just in case",
-    "jp": "念のため",
-    "biz": false
-  },
-  {
-    "de": "by the way",
-    "jp": "ところで",
-    "biz": false
-  },
-  {
-    "de": "take advantage of the opportunity",
-    "jp": "その機会を活かす",
-    "biz": false
-  },
-  {
-    "de": "make a good impression",
-    "jp": "良い印象を与える",
-    "biz": false
-  },
-  {
-    "de": "keep an eye on my bag",
-    "jp": "私のカバンを見ていてもらう",
-    "biz": false
-  },
-  {
-    "de": "get in touch with someone",
-    "jp": "誰かと連絡を取る",
-    "biz": false
-  },
-  {
-    "de": "run out of time",
-    "jp": "時間がなくなる",
-    "biz": false
-  },
-  {
-    "de": "pay attention to the details",
-    "jp": "細部に注意を払う",
-    "biz": false
-  },
-  {
-    "de": "figure out how to use it",
-    "jp": "使い方を理解する",
-    "biz": false
-  },
-  {
-    "de": "come up with a good idea",
-    "jp": "良い案を思いつく",
-    "biz": false
-  },
-  {
-    "de": "put up with the noise",
-    "jp": "騒音を我慢する",
-    "biz": false
-  },
-  {
-    "de": "turn down the volume",
-    "jp": "音量を下げる",
-    "biz": false
-  },
-  {
-    "de": "turn on the air conditioner",
-    "jp": "エアコンをつける",
-    "biz": false,
-    "core": "turn on"
-  },
-  {
-    "de": "fill out this form",
-    "jp": "この用紙に記入する",
-    "biz": false
-  },
-  {
-    "de": "sign up for a class",
-    "jp": "授業に申し込む",
-    "biz": false
-  },
-  {
-    "de": "check out of the hotel",
-    "jp": "ホテルをチェックアウトする",
-    "biz": false
-  },
-  {
-    "de": "get on the wrong train",
-    "jp": "電車を乗り間違える",
-    "biz": false
-  },
-  {
-    "de": "get off at the next stop",
-    "jp": "次の停留所で降りる",
-    "biz": false
-  },
-  {
-    "de": "take a day off",
-    "jp": "1日休みを取る",
-    "biz": false
-  },
-  {
-    "de": "show me around the town",
-    "jp": "町を案内してもらう",
-    "biz": false
-  },
-  {
-    "de": "be in charge of the event",
-    "jp": "そのイベントを担当する",
-    "biz": false
-  },
-  {
-    "de": "take care of the children",
-    "jp": "子どもたちの面倒を見る",
-    "biz": false
-  },
-  {
-    "de": "end up staying home",
-    "jp": "結局家にいることになる",
-    "biz": false
-  },
-  {
-    "de": "look for a part-time job",
-    "jp": "アルバイトを探す",
-    "biz": false
-  },
-  {
-    "de": "call it off due to rain",
-    "jp": "雨のため中止にする",
-    "biz": false
-  },
-  {
-    "de": "make a reservation online",
-    "jp": "オンラインで予約する",
-    "biz": false
-  },
-  {
-    "de": "look forward to seeing you again",
-    "jp": "またお会いできるのを楽しみにする",
-    "biz": false
-  },
-  {
-    "de": "make up my mind",
-    "jp": "決心する",
-    "biz": false
-  },
-  {
-    "de": "get used to the new job",
-    "jp": "新しい仕事に慣れる",
-    "biz": false
-  },
-  {
-    "de": "It depends on the weather.",
-    "jp": "天気次第です。",
-    "biz": false
-  },
-  {
-    "de": "I'm on my way.",
-    "jp": "今向かっているところです。",
-    "biz": false
-  },
-  {
-    "de": "Could you tell me the way to the station?",
-    "jp": "駅までの道を教えていただけますか。",
-    "biz": false
-  },
-  {
-    "de": "How much is the fare to the airport?",
-    "jp": "空港までの運賃はいくらですか。",
-    "biz": false
-  },
-  {
-    "de": "I'd like to check in, please.",
-    "jp": "チェックインをお願いします。",
-    "biz": false
-  },
-  {
-    "de": "Where can I buy a ticket?",
-    "jp": "チケットはどこで買えますか。",
-    "biz": false
-  },
-  {
-    "de": "Is this seat taken?",
-    "jp": "この席は空いていますか。",
-    "biz": false
-  },
-  {
-    "de": "I'd like a window seat, please.",
-    "jp": "窓側の席をお願いします。",
-    "biz": false
-  },
-  {
-    "de": "Could you take a picture of us?",
-    "jp": "私たちの写真を撮っていただけますか。",
-    "biz": false
-  },
-  {
-    "de": "I have a reservation under Tanaka.",
-    "jp": "田中の名前で予約しています。",
-    "biz": false
-  },
-  {
-    "de": "What time is check-out?",
-    "jp": "チェックアウトは何時ですか。",
-    "biz": false
-  },
-  {
-    "de": "Does this bus go to the city center?",
-    "jp": "このバスは市の中心部に行きますか。",
-    "biz": false
-  },
-  {
-    "de": "I missed my connecting flight.",
-    "jp": "乗り継ぎ便に乗り遅れました。",
-    "biz": false
-  },
-  {
-    "de": "Where is the nearest subway station?",
-    "jp": "最寄りの地下鉄の駅はどこですか。",
-    "biz": false
-  },
-  {
-    "de": "Can I pay by credit card?",
-    "jp": "クレジットカードで払えますか。",
-    "biz": false
-  },
-  {
-    "de": "Could I have the bill, please?",
-    "jp": "お会計をお願いします。",
-    "biz": false
-  },
-  {
-    "de": "I'm allergic to peanuts.",
-    "jp": "ピーナッツアレルギーです。",
-    "biz": false
-  },
-  {
-    "de": "What do you recommend?",
-    "jp": "おすすめは何ですか。",
-    "biz": false
-  },
-  {
-    "de": "Could I get a refill, please?",
-    "jp": "おかわりをいただけますか。",
-    "biz": false
-  },
-  {
-    "de": "A table for two, please.",
-    "jp": "2名でお願いします。",
-    "biz": false
-  },
-  {
-    "de": "I'll have the same thing.",
-    "jp": "同じものをください。",
-    "biz": false
-  },
-  {
-    "de": "Could we get separate checks?",
-    "jp": "別々に会計できますか。",
-    "biz": false
-  },
-  {
-    "de": "Can I see the menu, please?",
-    "jp": "メニューを見せていただけますか。",
-    "biz": false
-  },
-  {
-    "de": "Is there a vending machine nearby?",
-    "jp": "近くに自動販売機はありますか。",
-    "biz": false
-  },
-  {
-    "de": "I lost my passport.",
-    "jp": "パスポートをなくしました。",
-    "biz": false
-  },
-  {
-    "de": "My luggage hasn't arrived yet.",
-    "jp": "私の荷物がまだ届いていません。",
-    "biz": false
-  },
-  {
-    "de": "How long does it take to get there?",
-    "jp": "そこまでどれくらいかかりますか。",
-    "biz": false
-  },
-  {
-    "de": "Do I need to change trains?",
-    "jp": "電車を乗り換える必要はありますか。",
-    "biz": false
-  },
-  {
-    "de": "Which platform does it leave from?",
-    "jp": "何番ホームから出発しますか。",
-    "biz": false
-  },
-  {
-    "de": "Please drop me off here.",
-    "jp": "ここで降ろしてください。",
-    "biz": false
-  },
-  {
-    "de": "Keep the change.",
-    "jp": "お釣りは取っておいてください。",
-    "biz": false
-  },
-  {
-    "de": "Is breakfast included?",
-    "jp": "朝食は含まれていますか。",
-    "biz": false
-  },
-  {
-    "de": "Could I get a late check-out?",
-    "jp": "レイトチェックアウトはできますか。",
-    "biz": false
-  },
-  {
-    "de": "The Wi-Fi isn't working.",
-    "jp": "Wi-Fiがつながりません。",
-    "biz": false
-  },
-  {
-    "de": "Could you call a taxi for me?",
-    "jp": "タクシーを呼んでいただけますか。",
-    "biz": false
-  },
-  {
-    "de": "I'd like to exchange some money.",
-    "jp": "両替をお願いしたいのですが。",
-    "biz": false
-  },
-  {
-    "de": "Is there a discount for students?",
-    "jp": "学生割引はありますか。",
-    "biz": false
-  },
-  {
-    "de": "Where is the restroom?",
-    "jp": "お手洗いはどこですか。",
-    "biz": false
-  },
-  {
-    "de": "What's the Wi-Fi password?",
-    "jp": "Wi-Fiのパスワードは何ですか。",
-    "biz": false
-  },
-  {
-    "de": "I'm just looking, thank you.",
-    "jp": "見ているだけです、ありがとう。",
-    "biz": false
-  },
-  {
-    "de": "Do you have this in a larger size?",
-    "jp": "これの大きいサイズはありますか。",
-    "biz": false
-  },
-  {
-    "de": "Can I try this on?",
-    "jp": "これを試着してもいいですか。",
-    "biz": false
-  },
-  {
-    "de": "I'll take this one.",
-    "jp": "これをください。",
-    "biz": false
-  },
-  {
-    "de": "Could you gift wrap it?",
-    "jp": "プレゼント用に包んでいただけますか。",
-    "biz": false
-  },
-  {
-    "de": "Can I get a receipt?",
-    "jp": "レシートをいただけますか。",
-    "biz": false
-  },
-  {
-    "de": "I'd like to return this item.",
-    "jp": "この商品を返品したいのですが。",
-    "biz": false
-  },
-  {
-    "de": "Is tax included in the price?",
-    "jp": "税込みの値段ですか。",
-    "biz": false
-  },
-  {
-    "de": "I'm looking for a gift for my mother.",
-    "jp": "母へのプレゼントを探しています。",
-    "biz": false
-  },
-  {
-    "de": "Could you recommend a good restaurant around here?",
-    "jp": "このあたりでおいしいレストランを教えてもらえますか。",
-    "biz": false
-  },
-  {
-    "de": "Is there anything cheaper?",
-    "jp": "もっと安いものはありますか。",
-    "biz": false
-  },
-  {
-    "de": "Can I get a discount?",
-    "jp": "割引してもらえますか。",
-    "biz": false
-  },
-  {
-    "de": "Do you accept foreign credit cards?",
-    "jp": "海外のクレジットカードは使えますか。",
-    "biz": false
-  },
-  {
-    "de": "I'd like to make a reservation for tonight.",
-    "jp": "今夜の予約をお願いしたいのですが。",
-    "biz": false
-  },
-  {
-    "de": "We have a party of four.",
-    "jp": "4人です。",
-    "biz": false
-  },
-  {
-    "de": "Could we sit by the window?",
-    "jp": "窓際の席に座れますか。",
-    "biz": false
-  },
-  {
-    "de": "I'd like it medium rare.",
-    "jp": "ミディアムレアでお願いします。",
-    "biz": false
-  },
-  {
-    "de": "No onions, please.",
-    "jp": "玉ねぎは抜いてください。",
-    "biz": false
-  },
-  {
-    "de": "Is this dish spicy?",
-    "jp": "この料理は辛いですか。",
-    "biz": false
-  },
-  {
-    "de": "Could I have some water, please?",
-    "jp": "お水をいただけますか。",
-    "biz": false
-  },
-  {
-    "de": "Everything was delicious.",
-    "jp": "どれもおいしかったです。",
-    "biz": false
-  },
-  {
-    "de": "Could I get this to go?",
-    "jp": "これを持ち帰りにできますか。",
-    "biz": false
-  },
-  {
-    "de": "Please charge it to my room.",
-    "jp": "部屋付けにしてください。",
-    "biz": false
-  },
-  {
-    "de": "I'd like to extend my stay.",
-    "jp": "滞在を延長したいのですが。",
-    "biz": false
-  },
-  {
-    "de": "The air conditioner doesn't work.",
-    "jp": "エアコンが動きません。",
-    "biz": false
-  },
-  {
     "de": "Could you wake me up at seven?",
-    "jp": "7時に起こしていただけますか。",
+    "jp": "7時に起こしてもらえますか?",
+    "core": "wake me up at",
+    "pattern": "wake [人] up at [時刻]",
+    "hint": "wake up at 7 → 7時に起こす",
     "biz": false
   },
   {
-    "de": "Is there a pharmacy nearby?",
-    "jp": "近くに薬局はありますか。",
+    "de": "I landed in Tokyo this morning.",
+    "jp": "今朝、東京に到着しました。",
+    "core": "landed in",
     "biz": false
   },
   {
-    "de": "I need something for a stomachache.",
-    "jp": "腹痛に効く薬がほしいのですが。",
+    "de": "take my time",
+    "jp": "ゆっくりやる",
+    "core": "take my time",
+    "hint": "take your time → 焦らず時間をかける",
     "biz": false
   },
   {
-    "de": "I've got a fever and a sore throat.",
-    "jp": "熱があって喉が痛いです。",
+    "de": "My first day at work felt long.",
+    "jp": "職場での初日は長く感じた。",
+    "core": "first day at work",
+    "pattern": "my first day at [場所]",
     "biz": false
   },
   {
-    "de": "I'm feeling a lot better now.",
-    "jp": "今はずっと気分が良くなりました。",
-    "biz": false
-  },
-  {
-    "de": "Please get well soon.",
-    "jp": "早く良くなってくださいね。",
-    "biz": false
-  },
-  {
-    "de": "Nice to meet you.",
-    "jp": "初めまして、よろしくお願いします。",
-    "biz": false
-  },
-  {
-    "de": "How have you been?",
-    "jp": "お元気でしたか。",
-    "biz": false
-  },
-  {
-    "de": "Long time no see.",
-    "jp": "久しぶりですね。",
-    "biz": false
-  },
-  {
-    "de": "What have you been up to?",
-    "jp": "最近どうしてた？",
-    "biz": false
-  },
-  {
-    "de": "Let's keep in touch.",
-    "jp": "連絡を取り合いましょう。",
-    "biz": false
-  },
-  {
-    "de": "Thanks for having me.",
-    "jp": "お招きありがとうございます。",
-    "biz": false
-  },
-  {
-    "de": "Make yourself at home.",
-    "jp": "どうぞくつろいでください。",
-    "biz": false
-  },
-  {
-    "de": "I really appreciate your help.",
-    "jp": "手伝っていただき本当に感謝しています。",
-    "biz": false
-  },
-  {
-    "de": "Sorry to keep you waiting.",
-    "jp": "お待たせしてすみません。",
-    "biz": false
-  },
-  {
-    "de": "Sorry for the late reply.",
-    "jp": "返信が遅くなってすみません。",
-    "biz": false
-  },
-  {
-    "de": "Don't worry about it.",
-    "jp": "気にしないでください。",
-    "biz": false
-  },
-  {
-    "de": "I couldn't agree more.",
-    "jp": "全く同感です。",
-    "biz": false
-  },
-  {
-    "de": "That sounds like a good idea.",
-    "jp": "それは良い考えですね。",
-    "biz": false
-  },
-  {
-    "de": "I'm not sure about that.",
-    "jp": "それについてはよく分かりません。",
-    "biz": false
-  },
-  {
-    "de": "Let me think about it.",
-    "jp": "ちょっと考えさせてください。",
-    "biz": false
-  },
-  {
-    "de": "I see what you mean.",
-    "jp": "おっしゃることは分かります。",
-    "biz": false
-  },
-  {
-    "de": "Could you say that again?",
-    "jp": "もう一度言っていただけますか。",
-    "biz": false
-  },
-  {
-    "de": "Could you speak more slowly?",
-    "jp": "もっとゆっくり話していただけますか。",
-    "biz": false
-  },
-  {
-    "de": "What does this word mean?",
-    "jp": "この単語はどういう意味ですか。",
-    "biz": false
-  },
-  {
-    "de": "How do you say this in English?",
-    "jp": "これは英語で何と言いますか。",
-    "biz": false
-  },
-  {
-    "de": "I didn't catch that.",
-    "jp": "聞き取れませんでした。",
-    "biz": false
-  },
-  {
-    "de": "It's up to you.",
-    "jp": "あなた次第です。",
-    "biz": false
-  },
-  {
-    "de": "Let's get together sometime.",
-    "jp": "そのうち集まりましょう。",
-    "biz": false
-  },
-  {
-    "de": "Are you free this weekend?",
-    "jp": "今週末は空いていますか。",
-    "biz": false
-  },
-  {
-    "de": "I'm looking forward to it.",
-    "jp": "楽しみにしています。",
-    "biz": false
-  },
-  {
-    "de": "Congratulations on your promotion.",
-    "jp": "昇進おめでとうございます。",
-    "biz": false
-  },
-  {
-    "de": "Good luck with your exam.",
-    "jp": "試験頑張ってね。",
-    "biz": false
-  },
-  {
-    "de": "Take care of yourself.",
-    "jp": "お体に気をつけて。",
-    "biz": false
-  },
-  {
-    "de": "Say hello to your family.",
-    "jp": "ご家族によろしくお伝えください。",
-    "biz": false
-  },
-  {
-    "de": "Thank you for inviting me.",
-    "jp": "招待してくれてありがとう。",
-    "biz": false
-  },
-  {
-    "de": "I'm sorry to hear that.",
-    "jp": "それは残念です。",
-    "biz": false
-  },
-  {
-    "de": "That must be tough.",
-    "jp": "それは大変ですね。",
-    "biz": false
-  },
-  {
-    "de": "I'm so proud of you.",
-    "jp": "あなたを誇りに思います。",
-    "biz": false
-  },
-  {
-    "de": "Let me know if you need anything.",
-    "jp": "何か必要なら言ってください。",
-    "biz": false
-  },
-  {
-    "de": "What do you do for a living?",
-    "jp": "お仕事は何をされていますか。",
-    "biz": false
-  },
-  {
-    "de": "Where are you from?",
-    "jp": "ご出身はどちらですか。",
-    "biz": false
-  },
-  {
-    "de": "How long have you lived here?",
-    "jp": "ここにはどのくらい住んでいますか。",
-    "biz": false
-  },
-  {
-    "de": "What do you do in your free time?",
-    "jp": "暇な時間には何をしていますか。",
-    "biz": false
-  },
-  {
-    "de": "I'm into hiking these days.",
-    "jp": "最近ハイキングにはまっています。",
-    "biz": false
-  },
-  {
-    "de": "I grew up in Osaka.",
-    "jp": "大阪で育ちました。",
-    "biz": false
-  },
-  {
-    "de": "I've been learning English for three years.",
-    "jp": "3年間英語を勉強しています。",
-    "biz": false
-  },
-  {
-    "de": "I'm running late.",
-    "jp": "遅れそうです。",
-    "biz": false
-  },
-  {
-    "de": "I overslept this morning.",
-    "jp": "今朝は寝坊しました。",
-    "biz": false
-  },
-  {
-    "de": "I need to do the laundry.",
-    "jp": "洗濯をしなければなりません。",
-    "biz": false
-  },
-  {
-    "de": "I'm going to take a shower.",
-    "jp": "シャワーを浴びてきます。",
-    "biz": false
-  },
-  {
-    "de": "I'll cook dinner tonight.",
-    "jp": "今夜は私が夕食を作ります。",
-    "biz": false
-  },
-  {
-    "de": "Let's order some pizza.",
-    "jp": "ピザを注文しましょう。",
-    "biz": false
-  },
-  {
-    "de": "I have a headache.",
-    "jp": "頭が痛いです。",
-    "biz": false
-  },
-  {
-    "de": "I think I caught a cold.",
-    "jp": "風邪をひいたみたいです。",
-    "biz": false
-  },
-  {
-    "de": "I need to see a doctor.",
-    "jp": "医者に診てもらわなければなりません。",
-    "biz": false
-  },
-  {
-    "de": "I've been feeling tired lately.",
-    "jp": "最近疲れを感じています。",
-    "biz": false
-  },
-  {
-    "de": "I couldn't sleep last night.",
-    "jp": "昨夜は眠れませんでした。",
-    "biz": false
-  },
-  {
-    "de": "I'm trying to lose weight.",
-    "jp": "減量しようとしています。",
-    "biz": false
-  },
-  {
-    "de": "I work out three times a week.",
-    "jp": "週に3回運動しています。",
-    "biz": false
-  },
-  {
-    "de": "I take the train to work.",
-    "jp": "電車で通勤しています。",
-    "biz": false
-  },
-  {
-    "de": "My phone is out of battery.",
-    "jp": "携帯の充電が切れました。",
-    "biz": false
-  },
-  {
-    "de": "Can I borrow your charger?",
-    "jp": "充電器を貸してもらえますか。",
-    "biz": false
-  },
-  {
-    "de": "I forgot my umbrella.",
-    "jp": "傘を忘れました。",
-    "biz": false
-  },
-  {
-    "de": "It's pouring outside.",
-    "jp": "外は土砂降りです。",
-    "biz": false
-  },
-  {
-    "de": "It's getting colder these days.",
-    "jp": "最近だんだん寒くなってきました。",
-    "biz": false
-  },
-  {
-    "de": "The weather is perfect today.",
-    "jp": "今日は最高の天気ですね。",
-    "biz": false
-  },
-  {
-    "de": "I'm saving money for a trip.",
-    "jp": "旅行のためにお金を貯めています。",
-    "biz": false
-  },
-  {
-    "de": "I'm short on cash.",
-    "jp": "現金が足りません。",
-    "biz": false
-  },
-  {
-    "de": "Let me pay this time.",
-    "jp": "今回は私に払わせてください。",
-    "biz": false
-  },
-  {
-    "de": "It's on me.",
-    "jp": "私のおごりです。",
-    "biz": false
-  },
-  {
-    "de": "Let's split the bill.",
-    "jp": "割り勘にしましょう。",
-    "biz": false
-  },
-  {
-    "de": "I'll pick you up at the station.",
-    "jp": "駅まで迎えに行きます。",
-    "biz": false
-  },
-  {
-    "de": "I'll text you when I arrive.",
-    "jp": "着いたらメッセージを送ります。",
-    "biz": false
-  },
-  {
-    "de": "Give me a call later.",
-    "jp": "後で電話してください。",
-    "biz": false
-  },
-  {
-    "de": "I'll be back in ten minutes.",
-    "jp": "10分で戻ります。",
-    "biz": false
-  },
-  {
-    "de": "Let's meet in front of the station.",
-    "jp": "駅前で会いましょう。",
-    "biz": false
-  },
-  {
-    "de": "Let's call it a day.",
-    "jp": "今日はこのへんにしておきましょう。",
-    "biz": false
-  },
-  {
-    "de": "I need some fresh air.",
-    "jp": "新鮮な空気を吸いたいです。",
-    "biz": false
-  },
-  {
-    "de": "I'm taking a day off tomorrow.",
-    "jp": "明日は1日休みを取ります。",
-    "biz": false
-  },
-  {
-    "de": "What time shall we meet?",
-    "jp": "何時に会いましょうか。",
-    "biz": false
-  },
-  {
-    "de": "Let's go for a walk.",
-    "jp": "散歩に行きましょう。",
-    "biz": false
-  },
-  {
-    "de": "I need to buy some groceries.",
-    "jp": "食料品を買わなければなりません。",
-    "biz": false
-  },
-  {
-    "de": "Do you mind if I open the window?",
-    "jp": "窓を開けてもいいですか。",
-    "biz": false
-  },
-  {
-    "de": "Would you mind closing the door?",
-    "jp": "ドアを閉めていただけますか。",
-    "biz": false
-  },
-  {
-    "de": "Could you do me a favor?",
-    "jp": "お願いを聞いてもらえますか。",
-    "biz": false
-  },
-  {
-    "de": "Can you give me a hand?",
-    "jp": "手を貸してもらえますか。",
-    "biz": false
-  },
-  {
-    "de": "Let me help you with that.",
-    "jp": "それを手伝いますよ。",
-    "biz": false
-  },
-  {
-    "de": "I'll take care of it.",
-    "jp": "私が対応します。",
-    "biz": false
-  },
-  {
-    "de": "Leave it to me.",
-    "jp": "私に任せてください。",
-    "biz": false
-  },
-  {
-    "de": "I have no idea what to do.",
-    "jp": "どうしたらいいか全く分かりません。",
-    "biz": false
-  },
-  {
-    "de": "I can't make up my mind.",
-    "jp": "決められません。",
-    "biz": false
-  },
-  {
-    "de": "I've never been to Europe.",
-    "jp": "ヨーロッパに行ったことはありません。",
-    "biz": false
-  },
-  {
-    "de": "I've been there twice.",
-    "jp": "そこには2回行ったことがあります。",
-    "biz": false
-  },
-  {
-    "de": "I used to play the piano.",
-    "jp": "以前はピアノを弾いていました。",
-    "biz": false
-  },
-  {
-    "de": "I'm planning to travel next month.",
-    "jp": "来月旅行に行く予定です。",
-    "biz": false
-  },
-  {
-    "de": "I'm thinking of changing jobs.",
-    "jp": "転職を考えています。",
-    "biz": false
-  },
-  {
-    "de": "I'm supposed to meet him at six.",
-    "jp": "6時に彼と会う約束です。",
-    "biz": false
-  },
-  {
-    "de": "I was about to call you.",
-    "jp": "ちょうど電話しようとしていたところです。",
-    "biz": false
-  },
-  {
-    "de": "I happened to see her yesterday.",
-    "jp": "昨日たまたま彼女を見かけました。",
-    "biz": false
-  },
-  {
-    "de": "I ran into an old friend.",
-    "jp": "旧友にばったり会いました。",
-    "biz": false
-  },
-  {
-    "de": "It slipped my mind.",
-    "jp": "うっかり忘れていました。",
-    "biz": false
-  },
-  {
-    "de": "It's no big deal.",
-    "jp": "大したことではありません。",
-    "biz": false
-  },
-  {
-    "de": "It doesn't matter to me.",
-    "jp": "私はどちらでも構いません。",
-    "biz": false
-  },
-  {
-    "de": "It's worth a try.",
-    "jp": "試す価値はあります。",
-    "biz": false
-  },
-  {
-    "de": "It's not worth the money.",
-    "jp": "お金を払う価値はありません。",
-    "biz": false
-  },
-  {
-    "de": "It took me two hours to get here.",
-    "jp": "ここに来るのに2時間かかりました。",
-    "biz": false
-  },
-  {
-    "de": "It turned out to be a great day.",
-    "jp": "結果的に素晴らしい一日になりました。",
-    "biz": false
-  },
-  {
-    "de": "That's exactly what I wanted.",
-    "jp": "まさにそれがほしかったんです。",
-    "biz": false
-  },
-  {
-    "de": "That reminds me of my school days.",
-    "jp": "それを見ると学生時代を思い出します。",
-    "biz": false
-  },
-  {
-    "de": "That was a close call.",
-    "jp": "危ないところでした。",
-    "biz": false
-  },
-  {
-    "de": "You should try it at least once.",
-    "jp": "一度は試してみるべきですよ。",
-    "biz": false
-  },
-  {
-    "de": "You'd better take an umbrella.",
-    "jp": "傘を持っていったほうがいいですよ。",
-    "biz": false
-  },
-  {
-    "de": "You don't have to apologize.",
-    "jp": "謝る必要はありません。",
-    "biz": false
-  },
-  {
-    "de": "You must be tired after the flight.",
-    "jp": "フライトでお疲れでしょう。",
-    "biz": false
-  },
-  {
-    "de": "What a beautiful view!",
-    "jp": "なんて美しい景色でしょう。",
-    "biz": false
-  },
-  {
-    "de": "What a pleasant surprise!",
-    "jp": "うれしい驚きです。",
-    "biz": false
-  },
-  {
-    "de": "How was your weekend?",
-    "jp": "週末はどうでしたか。",
-    "biz": false
-  },
-  {
-    "de": "What time does the store open?",
-    "jp": "お店は何時に開きますか。",
-    "biz": false
-  },
-  {
-    "de": "When does the last train leave?",
-    "jp": "終電は何時ですか。",
-    "biz": false
-  },
-  {
-    "de": "Why don't we go together?",
-    "jp": "一緒に行きませんか。",
-    "biz": false
-  },
-  {
-    "de": "Would you like some more coffee?",
-    "jp": "コーヒーをもう少しいかがですか。",
-    "biz": false
-  },
-  {
-    "de": "Shall we get started?",
-    "jp": "始めましょうか。",
-    "biz": false
-  },
-  {
-    "de": "Do you have any plans for tonight?",
-    "jp": "今夜は何か予定がありますか。",
-    "biz": false
-  },
-  {
-    "de": "Can you recommend a good movie?",
-    "jp": "おすすめの映画を教えてもらえますか。",
-    "biz": false
-  },
-  {
-    "de": "Please help yourself to the snacks.",
-    "jp": "お菓子をご自由にどうぞ。",
-    "biz": false
-  },
-  {
-    "de": "Thank you for your hospitality.",
-    "jp": "おもてなしありがとうございます。",
-    "biz": false
-  },
-  {
-    "de": "Sorry for the inconvenience.",
-    "jp": "ご不便をおかけしてすみません。",
-    "biz": false
-  },
-  {
-    "de": "I apologize for being late.",
-    "jp": "遅れてしまい申し訳ありません。",
-    "biz": false
-  },
-  {
-    "de": "I'd like to go sightseeing in Kyoto.",
-    "jp": "京都を観光したいです。",
-    "biz": false,
-    "core": "go sightseeing in"
-  },
-  {
-    "de": "look forward to hearing from you",
-    "jp": "ご連絡をお待ちしております",
+    "de": "a quick self-introduction",
+    "jp": "簡単な自己紹介",
+    "core": "self-introduction",
     "biz": true
   },
   {
-    "de": "need to reroute the shipment",
-    "jp": "出荷の経路を変更する必要がある",
+    "de": "The train was packed with commuters.",
+    "jp": "電車は通勤客でぎゅうぎゅうだった。",
+    "core": "packed with",
+    "pattern": "be packed with [人・物]",
+    "biz": false
+  },
+  {
+    "de": "I got lost near the station.",
+    "jp": "駅の近くで道に迷った。",
+    "core": "got lost",
+    "biz": false
+  },
+  {
+    "de": "get used to it",
+    "jp": "それに慣れる",
+    "core": "get used to",
+    "pattern": "get used to [名詞/-ing]",
+    "biz": false
+  },
+  {
+    "de": "A coworker showed me to my desk.",
+    "jp": "同僚が私を席に案内してくれた。",
+    "core": "showed me to",
+    "pattern": "show [人] to [場所]",
+    "biz": false
+  },
+  {
+    "de": "jet lag kicked in",
+    "jp": "時差ぼけが出てきた",
+    "core": "kicked in",
+    "biz": false
+  },
+  {
+    "de": "Please send me the agenda today.",
+    "jp": "今日中に議題を送ってください。",
+    "core": "send me the agenda",
+    "pattern": "send [人] [物]",
     "biz": true
   },
   {
-    "de": "Please find the attached file.",
-    "jp": "添付ファイルをご確認ください。",
+    "de": "I forgot my security badge again.",
+    "jp": "またセキュリティバッジを忘れた。",
+    "core": "forgot my",
+    "biz": false
+  },
+  {
+    "de": "check my inbox",
+    "jp": "受信箱を確認する",
+    "core": "check my inbox",
+    "biz": false
+  },
+  {
+    "de": "The Wi-Fi password is on the wall.",
+    "jp": "Wi-Fiのパスワードは壁に貼ってある。",
+    "core": "is on the wall",
+    "biz": false
+  },
+  {
+    "de": "a long commute",
+    "jp": "長い通勤",
+    "core": "long commute",
+    "biz": false
+  },
+  {
+    "de": "Let me introduce you to everyone.",
+    "jp": "皆さんにご紹介しますね。",
+    "core": "introduce you to",
+    "pattern": "introduce [人] to [人]",
+    "biz": false
+  },
+  {
+    "de": "She walked me through the process.",
+    "jp": "彼女は手順を順に説明してくれた。",
+    "core": "walked me through",
+    "pattern": "walk [人] through [物事]",
+    "hint": "walk me through → 順を追って説明する",
     "biz": true
   },
   {
-    "de": "I'm writing to follow up on our meeting.",
-    "jp": "先日の打ち合わせの件でご連絡しています。",
+    "de": "bow and say hello",
+    "jp": "お辞儀して挨拶する",
+    "core": "say hello",
+    "biz": false
+  },
+  {
+    "de": "I felt nervous but excited.",
+    "jp": "緊張したがワクワクもした。",
+    "core": "nervous but excited",
+    "biz": false
+  },
+  {
+    "de": "the elevator was full",
+    "jp": "エレベーターは満員だった",
+    "core": "was full",
+    "biz": false
+  },
+  {
+    "de": "We have a team meeting at ten.",
+    "jp": "10時にチームミーティングがあります。",
+    "core": "team meeting at",
+    "pattern": "have a meeting at [時刻]",
     "biz": true
   },
   {
-    "de": "Thank you for your prompt reply.",
-    "jp": "迅速なご返信ありがとうございます。",
+    "de": "I took notes during the meeting.",
+    "jp": "会議中にメモを取った。",
+    "core": "took notes",
+    "pattern": "take notes during [場面]",
+    "biz": false
+  },
+  {
+    "de": "share their progress",
+    "jp": "進捗を共有する",
+    "core": "share their progress",
+    "hint": "share progress → 進捗を共有する",
     "biz": true
   },
   {
-    "de": "Could we reschedule the meeting?",
-    "jp": "会議の日程を変更できますか。",
-    "biz": true,
-    "core": "reschedule the meeting"
+    "de": "Everyone spoke quickly and politely.",
+    "jp": "皆さん早口だが丁寧に話した。",
+    "core": "spoke quickly",
+    "biz": false
   },
   {
-    "de": "I'll get back to you by tomorrow.",
-    "jp": "明日までにご連絡します。",
+    "de": "ask for help",
+    "jp": "助けを求める",
+    "core": "ask for help",
+    "biz": false
+  },
+  {
+    "de": "My manager seems really supportive.",
+    "jp": "上司はとても協力的に見える。",
+    "core": "seems really supportive",
+    "biz": false
+  },
+  {
+    "de": "catch up on emails",
+    "jp": "メールを片付ける",
+    "core": "catch up on",
+    "pattern": "catch up on [仕事]",
     "biz": true
   },
   {
-    "de": "Let's touch base next week.",
-    "jp": "来週改めて連絡を取り合いましょう。",
+    "de": "I skipped breakfast to save time.",
+    "jp": "時間を節約するため朝食を抜いた。",
+    "core": "skipped breakfast",
+    "biz": false
+  },
+  {
+    "de": "grab a quick lunch",
+    "jp": "さっと昼食を取る",
+    "core": "grab a quick lunch",
+    "biz": false
+  },
+  {
+    "de": "We went to a ramen shop.",
+    "jp": "私たちはラーメン屋に行った。",
+    "core": "went to",
+    "biz": false
+  },
+  {
+    "de": "surprisingly large portions",
+    "jp": "意外と多い量",
+    "core": "large portions",
+    "biz": false
+  },
+  {
+    "de": "split the bill",
+    "jp": "割り勘にする",
+    "core": "split the bill",
+    "biz": false
+  },
+  {
+    "de": "learn their names",
+    "jp": "名前を覚える",
+    "core": "learn their names",
+    "pattern": "try to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "Our deadline is next Friday afternoon.",
+    "jp": "締め切りは来週金曜の午後です。",
+    "core": "deadline is",
+    "pattern": "the deadline is [日時]",
+    "biz": true
+  },
+  {
+    "de": "stay late to finish",
+    "jp": "終わらせるため残る",
+    "core": "stay late",
+    "biz": false
+  },
+  {
+    "de": "feel a bit overwhelmed",
+    "jp": "少し圧倒される",
+    "core": "feel a bit overwhelmed",
+    "biz": false
+  },
+  {
+    "de": "Can you review my draft?",
+    "jp": "私の草稿を確認してもらえますか?",
+    "core": "review my draft",
+    "pattern": "review [人]'s [書類]",
+    "biz": true
+  },
+  {
+    "de": "I walked back to my hotel.",
+    "jp": "ホテルまで歩いて戻った。",
+    "core": "walked back to",
+    "biz": false
+  },
+  {
+    "de": "order from a vending machine",
+    "jp": "自動販売機で買う",
+    "core": "vending machine",
+    "biz": false
+  },
+  {
+    "de": "I fell asleep on the sofa.",
+    "jp": "ソファで寝落ちした。",
+    "core": "fell asleep",
+    "biz": false
+  },
+  {
+    "de": "set an early alarm",
+    "jp": "早めにアラームをセットする",
+    "core": "set an early alarm",
+    "biz": false
+  },
+  {
+    "de": "Tuesday brought a heavy rain.",
+    "jp": "火曜は大雨だった。",
+    "core": "heavy rain",
+    "biz": false
+  },
+  {
+    "de": "I forgot my umbrella at home.",
+    "jp": "家に傘を忘れてきた。",
+    "core": "forgot my umbrella",
+    "hint": "leave ~ at home → ~を家に置いてくる",
+    "biz": false
+  },
+  {
+    "de": "look forward to hearing from them",
+    "jp": "彼らからの連絡を楽しみにしている",
+    "core": "look forward to hearing from",
+    "pattern": "look forward to [-ing]",
+    "hint": "look forward to hearing → 連絡を楽しみに待つ",
+    "biz": true
+  },
+  {
+    "de": "get soaked in the rain",
+    "jp": "雨でずぶ濡れになる",
+    "core": "get soaked",
+    "biz": false
+  },
+  {
+    "de": "A kind stranger shared her umbrella.",
+    "jp": "親切な人が傘に入れてくれた。",
+    "core": "shared her umbrella",
+    "biz": false
+  },
+  {
+    "de": "We reached the client's office early.",
+    "jp": "私たちは早めに取引先に着いた。",
+    "core": "reached the client's office",
+    "biz": true
+  },
+  {
+    "de": "exchange business cards",
+    "jp": "名刺を交換する",
+    "core": "exchange business cards",
+    "biz": true
+  },
+  {
+    "de": "bow slightly and smile",
+    "jp": "軽くお辞儀して微笑む",
+    "core": "bow slightly",
+    "biz": false
+  },
+  {
+    "de": "She gave a short presentation.",
+    "jp": "彼女は短いプレゼンをした。",
+    "core": "gave a short presentation",
+    "pattern": "give a presentation on [話題]",
+    "biz": true
+  },
+  {
+    "de": "answer follow-up questions",
+    "jp": "追加の質問に答える",
+    "core": "follow-up questions",
+    "biz": true
+  },
+  {
+    "de": "I was asked to join them.",
+    "jp": "私は彼らに加わるよう頼まれた。",
+    "core": "asked to join",
+    "pattern": "be asked to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "agree to meet again",
+    "jp": "また会うことに合意する",
+    "core": "agree to meet",
+    "pattern": "agree to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "for the first time in years",
+    "jp": "数年ぶりに",
+    "core": "for the first time in years",
+    "hint": "for the first time in years → 何年かぶりに",
+    "biz": false
+  },
+  {
+    "de": "feel proud of myself",
+    "jp": "自分を誇らしく思う",
+    "core": "proud of myself",
+    "pattern": "feel proud of [名詞]",
+    "biz": false
+  },
+  {
+    "de": "leave the office on time",
+    "jp": "定時に退社する",
+    "core": "on time",
+    "biz": false
+  },
+  {
+    "de": "It was already getting dark.",
+    "jp": "もう暗くなりかけていた。",
+    "core": "getting dark",
+    "biz": false
+  },
+  {
+    "de": "The streets were lit with lanterns.",
+    "jp": "通りは提灯で灯されていた。",
+    "core": "lit with",
+    "biz": false
+  },
+  {
+    "de": "stop by a convenience store",
+    "jp": "コンビニに立ち寄る",
+    "core": "stop by",
+    "pattern": "stop by [場所]",
+    "biz": false
+  },
+  {
+    "de": "buy a rice ball",
+    "jp": "おにぎりを買う",
+    "core": "rice ball",
+    "biz": false
+  },
+  {
+    "de": "cook a simple dinner",
+    "jp": "簡単な夕食を作る",
+    "core": "cook a simple dinner",
+    "biz": false
+  },
+  {
+    "de": "call my family tonight",
+    "jp": "今夜家族に電話する",
+    "core": "call my family",
+    "biz": false
+  },
+  {
+    "de": "They asked how I was.",
+    "jp": "彼らは私の様子を尋ねた。",
+    "core": "asked how",
+    "biz": false
+  },
+  {
+    "de": "miss my old routine",
+    "jp": "以前の日課が恋しい",
+    "core": "miss my old routine",
+    "biz": false
+  },
+  {
+    "de": "take a hot bath",
+    "jp": "熱いお風呂に入る",
+    "core": "take a hot bath",
+    "biz": false
+  },
+  {
+    "de": "sleep like a log",
+    "jp": "ぐっすり眠る",
+    "core": "sleep like a log",
+    "biz": false
+  },
+  {
+    "de": "Wednesday was less stressful.",
+    "jp": "水曜はそれほど大変ではなかった。",
+    "core": "less stressful",
+    "biz": false
+  },
+  {
+    "de": "finish the report early",
+    "jp": "報告書を早めに終える",
+    "core": "finish the report",
+    "biz": true
+  },
+  {
+    "de": "double-check the numbers",
+    "jp": "数字を再確認する",
+    "core": "double-check",
+    "biz": true
+  },
+  {
+    "de": "I noticed a small mistake.",
+    "jp": "小さなミスに気づいた。",
+    "core": "noticed a small mistake",
+    "pattern": "notice [名詞]",
+    "biz": false
+  },
+  {
+    "de": "Let me fix that right away.",
+    "jp": "すぐに直します。",
+    "core": "fix that right away",
+    "pattern": "fix [物] right away",
+    "biz": true
+  },
+  {
+    "de": "point out an error",
+    "jp": "誤りを指摘する",
+    "core": "point out",
+    "pattern": "point out [名詞]",
+    "biz": true
+  },
+  {
+    "de": "We agreed on a new schedule.",
+    "jp": "新しい日程で合意した。",
+    "core": "agreed on",
+    "pattern": "agree on [名詞]",
+    "biz": true
+  },
+  {
+    "de": "push back the deadline",
+    "jp": "締め切りを延期する",
+    "core": "push back",
+    "pattern": "push back [日程]",
+    "biz": true
+  },
+  {
+    "de": "follow up tomorrow",
+    "jp": "明日改めて連絡する",
+    "core": "follow up",
+    "pattern": "follow up on [件]",
+    "biz": true
+  },
+  {
+    "de": "keep everyone in the loop",
+    "jp": "全員に情報共有しておく",
+    "core": "in the loop",
+    "pattern": "keep [人] in the loop",
+    "biz": true
+  },
+  {
+    "de": "Thank you for your patience.",
+    "jp": "お待ちいただきありがとうございます。",
+    "core": "your patience",
+    "biz": true
+  },
+  {
+    "de": "I appreciate your quick reply.",
+    "jp": "早いご返信に感謝します。",
+    "core": "quick reply",
+    "biz": true
+  },
+  {
+    "de": "Please let me know soon.",
+    "jp": "早めにお知らせください。",
+    "core": "let me know",
+    "pattern": "let [人] know [内容]",
+    "biz": true
+  },
+  {
+    "de": "I have a question about this.",
+    "jp": "これについて質問があります。",
+    "core": "a question about",
+    "biz": true
+  },
+  {
+    "de": "schedule a short call",
+    "jp": "短い電話の予定を入れる",
+    "core": "schedule a short call",
+    "biz": true
+  },
+  {
+    "de": "We should discuss this later.",
+    "jp": "これは後で話し合うべきです。",
+    "core": "discuss this later",
+    "biz": true
+  },
+  {
+    "de": "send the file shortly",
+    "jp": "ファイルをすぐ送る",
+    "core": "send the file",
+    "biz": true
+  },
+  {
+    "de": "on behalf of our team",
+    "jp": "チームを代表して",
+    "core": "on behalf of",
+    "pattern": "on behalf of [人]",
+    "biz": true
+  },
+  {
+    "de": "feel relieved at last",
+    "jp": "ようやくほっとする",
+    "core": "feel relieved",
+    "biz": false
+  },
+  {
+    "de": "treat myself to dessert",
+    "jp": "自分にデザートをごほうびする",
+    "core": "treat myself to",
+    "pattern": "treat myself to [物]",
+    "biz": false
+  },
+  {
+    "de": "We walked along the river.",
+    "jp": "私たちは川沿いを歩いた。",
+    "core": "walked along",
+    "biz": false
+  },
+  {
+    "de": "The cherry trees were bare.",
+    "jp": "桜の木は葉がなかった。",
+    "core": "were bare",
+    "biz": false
+  },
+  {
+    "de": "take a long walk",
+    "jp": "長い散歩をする",
+    "core": "take a long walk",
+    "biz": false
+  },
+  {
+    "de": "clear my head",
+    "jp": "頭をすっきりさせる",
+    "core": "clear my head",
+    "biz": false
+  },
+  {
+    "de": "Thursday started with a delay.",
+    "jp": "木曜は遅延で始まった。",
+    "core": "started with a delay",
+    "biz": false
+  },
+  {
+    "de": "the signal broke down",
+    "jp": "信号機が故障した",
+    "core": "broke down",
+    "biz": false
+  },
+  {
+    "de": "wait on the platform",
+    "jp": "ホームで待つ",
+    "core": "on the platform",
+    "biz": false
+  },
+  {
+    "de": "end up being late",
+    "jp": "結局遅れてしまう",
+    "core": "end up being",
+    "pattern": "end up [-ing]",
+    "biz": false
+  },
+  {
+    "de": "I texted my boss quickly.",
+    "jp": "急いで上司にメッセージを送った。",
+    "core": "texted my boss",
+    "biz": false
+  },
+  {
+    "de": "She said it was fine.",
+    "jp": "彼女は大丈夫だと言ってくれた。",
+    "core": "said it was fine",
+    "biz": false
+  },
+  {
+    "de": "slip into my seat",
+    "jp": "こっそり席につく",
+    "core": "slip into",
+    "biz": false
+  },
+  {
+    "de": "I made up for lost time.",
+    "jp": "遅れを取り戻した。",
+    "core": "made up for",
+    "pattern": "make up for [損失]",
+    "hint": "make up for lost time → 遅れを取り戻す",
+    "biz": false
+  },
+  {
+    "de": "order a set lunch",
+    "jp": "定食を注文する",
+    "core": "set lunch",
+    "biz": false
+  },
+  {
+    "de": "My coworkers recommended a cafe.",
+    "jp": "同僚がカフェを勧めてくれた。",
+    "core": "recommended a cafe",
+    "pattern": "recommend [物] to [人]",
+    "biz": false
+  },
+  {
+    "de": "Their coffee smelled amazing.",
+    "jp": "そこのコーヒーは香りが素晴らしかった。",
+    "core": "smelled amazing",
+    "biz": false
+  },
+  {
+    "de": "We chatted about our weekends.",
+    "jp": "週末の予定についておしゃべりした。",
+    "core": "chatted about",
+    "biz": false
+  },
+  {
+    "de": "I mentioned a trip.",
+    "jp": "旅行のことを話題に出した。",
+    "core": "mentioned a trip",
+    "biz": false
+  },
+  {
+    "de": "plan a weekend getaway",
+    "jp": "週末の小旅行を計画する",
+    "core": "weekend getaway",
+    "biz": false
+  },
+  {
+    "de": "lighter than expected",
+    "jp": "思ったより軽い",
+    "core": "lighter than expected",
+    "pattern": "[形容詞]er than expected",
+    "biz": false
+  },
+  {
+    "de": "We wrapped up the project.",
+    "jp": "プロジェクトを締めくくった。",
+    "core": "wrapped up",
+    "pattern": "wrap up [仕事]",
+    "biz": true
+  },
+  {
+    "de": "present the final results",
+    "jp": "最終結果を発表する",
+    "core": "final results",
+    "biz": true
+  },
+  {
+    "de": "The client seemed very pleased.",
+    "jp": "取引先はとても満足そうだった。",
+    "core": "seemed very pleased",
+    "biz": false
+  },
+  {
+    "de": "I breathed a sigh of relief.",
+    "jp": "ほっと一息ついた。",
+    "core": "sigh of relief",
+    "biz": false
+  },
+  {
+    "de": "celebrate with a team dinner",
+    "jp": "チームの夕食で祝う",
+    "core": "team dinner",
+    "biz": false
+  },
+  {
+    "de": "go to an izakaya",
+    "jp": "居酒屋に行く",
+    "core": "go to an izakaya",
+    "biz": false
+  },
+  {
+    "de": "Someone ordered drinks for everyone.",
+    "jp": "誰かが全員分の飲み物を頼んだ。",
+    "core": "ordered drinks",
+    "biz": false
+  },
+  {
+    "de": "clink our glasses together",
+    "jp": "みんなで乾杯する",
+    "core": "clink our glasses",
+    "biz": false
+  },
+  {
+    "de": "Cheers to a great week!",
+    "jp": "素晴らしい一週間に乾杯!",
+    "core": "Cheers to",
+    "pattern": "Cheers to [名詞]!",
+    "biz": false
+  },
+  {
+    "de": "I stayed out later than planned.",
+    "jp": "予定より遅くまで外にいた。",
+    "core": "later than planned",
+    "biz": false
+  },
+  {
+    "de": "I missed the last train.",
+    "jp": "終電を逃した。",
+    "core": "missed the last train",
+    "biz": false
+  },
+  {
+    "de": "take a taxi home",
+    "jp": "タクシーで帰る",
+    "core": "taxi home",
+    "biz": false
+  },
+  {
+    "de": "I woke up at noon.",
+    "jp": "昼に目を覚ました。",
+    "core": "woke up at",
+    "pattern": "wake up at [時刻]",
+    "hint": "wake up at noon → 昼に起きる",
+    "biz": false
+  },
+  {
+    "de": "Saturday was finally my day off.",
+    "jp": "土曜日はついに休みの日だった。",
+    "core": "day off",
+    "biz": false
+  },
+  {
+    "de": "sleep in on weekends",
+    "jp": "週末は朝寝坊する",
+    "core": "sleep in",
+    "biz": false
+  },
+  {
+    "de": "do some laundry first",
+    "jp": "まず洗濯をする",
+    "core": "do some laundry",
+    "biz": false
+  },
+  {
+    "de": "We decided to visit Kamakura.",
+    "jp": "鎌倉に行くことにした。",
+    "core": "decided to visit",
+    "pattern": "decide to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "buy a day pass",
+    "jp": "一日乗車券を買う",
+    "core": "day pass",
+    "biz": false
+  },
+  {
+    "de": "The train ride took an hour.",
+    "jp": "電車で1時間かかった。",
+    "core": "took an hour",
+    "pattern": "It takes [時間] to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "I watched the scenery pass.",
+    "jp": "流れる景色を眺めた。",
+    "core": "watched the scenery",
+    "biz": false
+  },
+  {
+    "de": "We walked up to the temple.",
+    "jp": "お寺まで歩いて登った。",
+    "core": "walked up to",
+    "biz": false
+  },
+  {
+    "de": "take photos of the gate",
+    "jp": "門の写真を撮る",
+    "core": "take photos of",
+    "pattern": "take photos of [物]",
+    "biz": false
+  },
+  {
+    "de": "The air smelled like incense.",
+    "jp": "空気はお香の香りがした。",
+    "core": "smelled like",
+    "pattern": "smell like [名詞]",
+    "biz": false
+  },
+  {
+    "de": "make a quiet wish",
+    "jp": "静かに願い事をする",
+    "core": "make a quiet wish",
+    "biz": false
+  },
+  {
+    "de": "drop a coin in",
+    "jp": "硬貨を入れる",
+    "core": "drop a coin",
+    "biz": false
+  },
+  {
+    "de": "have a light snack",
+    "jp": "軽く軽食をとる",
+    "core": "light snack",
+    "biz": false
+  },
+  {
+    "de": "The sweets were freshly made.",
+    "jp": "お菓子は作りたてだった。",
+    "core": "freshly made",
+    "biz": false
+  },
+  {
+    "de": "find a seat by the window",
+    "jp": "窓際の席を見つける",
+    "core": "by the window",
+    "biz": false
+  },
+  {
+    "de": "We reached the beach by sunset.",
+    "jp": "日没までに海岸に着いた。",
+    "core": "by sunset",
+    "biz": false
+  },
+  {
+    "de": "take off my shoes",
+    "jp": "靴を脱ぐ",
+    "core": "take off",
+    "biz": false
+  },
+  {
+    "de": "feel the cold sand",
+    "jp": "冷たい砂を感じる",
+    "core": "cold sand",
+    "biz": false
+  },
+  {
+    "de": "The waves sounded so calm.",
+    "jp": "波の音はとても穏やかだった。",
+    "core": "sounded so calm",
+    "biz": false
+  },
+  {
+    "de": "I forgot my worries completely.",
+    "jp": "悩みを完全に忘れた。",
+    "core": "forgot my worries",
+    "biz": false
+  },
+  {
+    "de": "stay in a small inn",
+    "jp": "小さな宿に泊まる",
+    "core": "small inn",
+    "biz": false
+  },
+  {
+    "de": "The owner welcomed us warmly.",
+    "jp": "主人が温かく迎えてくれた。",
+    "core": "welcomed us warmly",
+    "biz": false
+  },
+  {
+    "de": "Dinner was served at six.",
+    "jp": "夕食は6時に出された。",
+    "core": "served at six",
+    "pattern": "be served at [時刻]",
+    "biz": false
+  },
+  {
+    "de": "try local seafood",
+    "jp": "地元の海鮮を食べてみる",
+    "core": "try local",
+    "biz": false
+  },
+  {
+    "de": "I tasted something totally new.",
+    "jp": "全く新しいものを味わった。",
+    "core": "totally new",
+    "biz": false
+  },
+  {
+    "de": "We soaked in the hot spring.",
+    "jp": "温泉につかった。",
+    "core": "soaked in",
+    "biz": false
+  },
+  {
+    "de": "My muscles finally relaxed.",
+    "jp": "筋肉がやっとほぐれた。",
+    "core": "finally relaxed",
+    "biz": false
+  },
+  {
+    "de": "Sunday morning was peaceful.",
+    "jp": "日曜の朝は穏やかだった。",
+    "core": "was peaceful",
+    "biz": false
+  },
+  {
+    "de": "We checked out at ten.",
+    "jp": "10時にチェックアウトした。",
+    "core": "checked out at",
+    "pattern": "check out at [時刻]",
+    "biz": false
+  },
+  {
+    "de": "I bought small souvenirs.",
+    "jp": "ちょっとしたお土産を買った。",
+    "core": "bought small souvenirs",
+    "biz": false
+  },
+  {
+    "de": "pick something for my family",
+    "jp": "家族に何か選ぶ",
+    "core": "pick something for",
+    "biz": false
+  },
+  {
+    "de": "head back to Tokyo",
+    "jp": "東京に戻る",
+    "core": "head back to",
+    "biz": false
+  },
+  {
+    "de": "The return train was crowded.",
+    "jp": "帰りの電車は混んでいた。",
+    "core": "was crowded",
+    "biz": false
+  },
+  {
+    "de": "I dozed off for a while.",
+    "jp": "しばらくうたた寝した。",
+    "core": "dozed off",
+    "biz": false
+  },
+  {
+    "de": "Sunday night felt oddly quiet.",
+    "jp": "日曜の夜は妙に静かだった。",
+    "core": "oddly quiet",
+    "biz": false
+  },
+  {
+    "de": "get ready for Monday",
+    "jp": "月曜の準備をする",
+    "core": "get ready for",
+    "pattern": "get ready for [名詞]",
+    "biz": false
+  },
+  {
+    "de": "iron my work shirt",
+    "jp": "仕事用のシャツにアイロンをかける",
+    "core": "iron my",
+    "biz": false
+  },
+  {
+    "de": "pack my bag early",
+    "jp": "早めにカバンを準備する",
+    "core": "pack my bag",
+    "biz": false
+  },
+  {
+    "de": "My second week started smoothly.",
+    "jp": "2週目は順調に始まった。",
+    "core": "started smoothly",
+    "biz": false
+  },
+  {
+    "de": "I recognized several faces.",
+    "jp": "何人かの顔を見覚えていた。",
+    "core": "recognized several faces",
+    "biz": false
+  },
+  {
+    "de": "say good morning to everyone",
+    "jp": "全員におはようと言う",
+    "core": "good morning to",
+    "biz": false
+  },
+  {
+    "de": "I joined the morning briefing.",
+    "jp": "朝のブリーフィングに参加した。",
+    "core": "joined the morning briefing",
+    "biz": false
+  },
+  {
+    "de": "We reviewed last week's results.",
+    "jp": "先週の結果を見直した。",
+    "core": "last week's results",
+    "biz": true
+  },
+  {
+    "de": "set clear priorities",
+    "jp": "明確な優先順位をつける",
+    "core": "set clear priorities",
+    "biz": true
+  },
+  {
+    "de": "I'm in charge of this.",
+    "jp": "これは私が担当です。",
+    "core": "in charge of",
+    "pattern": "be in charge of [業務]",
     "biz": true
   },
   {
     "de": "Please keep me posted.",
-    "jp": "状況を随時お知らせください。",
+    "jp": "状況を教えてください。",
+    "core": "keep me posted",
+    "pattern": "keep [人] posted",
     "biz": true
   },
   {
-    "de": "Let me check with my manager.",
-    "jp": "上司に確認させてください。",
+    "de": "We're a little behind schedule.",
+    "jp": "少し予定より遅れています。",
+    "core": "behind schedule",
     "biz": true
   },
   {
-    "de": "We need to meet the deadline.",
-    "jp": "締め切りに間に合わせる必要があります。",
+    "de": "meet the deadline",
+    "jp": "締め切りに間に合わせる",
+    "core": "meet the deadline",
     "biz": true
   },
   {
-    "de": "The deadline has been extended.",
-    "jp": "締め切りが延長されました。",
+    "de": "I'll take care of it.",
+    "jp": "私が対応します。",
+    "core": "take care of",
+    "pattern": "take care of [件]",
     "biz": true
   },
   {
-    "de": "We are running behind schedule.",
-    "jp": "予定より遅れています。",
+    "de": "Can I get your feedback?",
+    "jp": "フィードバックをいただけますか?",
+    "core": "get your feedback",
     "biz": true
   },
   {
-    "de": "Could you send me a quote?",
-    "jp": "見積書を送っていただけますか。",
+    "de": "We've made good progress.",
+    "jp": "順調に進んでいます。",
+    "core": "made good progress",
+    "pattern": "make progress on [件]",
     "biz": true
   },
   {
-    "de": "We'd like to place an order.",
-    "jp": "注文をしたいのですが。",
-    "biz": true,
-    "core": "place an order"
+    "de": "tidy my small apartment",
+    "jp": "小さなアパートを片付ける",
+    "core": "tidy my",
+    "biz": false
   },
   {
-    "de": "The shipment will arrive next Monday.",
-    "jp": "荷物は来週月曜日に到着します。",
+    "de": "take out the trash",
+    "jp": "ゴミを出す",
+    "core": "take out the trash",
+    "biz": false
+  },
+  {
+    "de": "The garbage rules are strict.",
+    "jp": "ゴミの分別ルールは厳しい。",
+    "core": "rules are strict",
+    "biz": false
+  },
+  {
+    "de": "I sorted everything carefully.",
+    "jp": "すべて丁寧に分別した。",
+    "core": "sorted everything",
+    "biz": false
+  },
+  {
+    "de": "learn the local customs",
+    "jp": "地元の習慣を学ぶ",
+    "core": "local customs",
+    "biz": false
+  },
+  {
+    "de": "My neighbor greeted me politely.",
+    "jp": "隣人が丁寧に挨拶してくれた。",
+    "core": "greeted me",
+    "biz": false
+  },
+  {
+    "de": "say hello more often",
+    "jp": "もっと頻繁に挨拶する",
+    "core": "say hello",
+    "biz": false
+  },
+  {
+    "de": "find a nearby gym",
+    "jp": "近くのジムを見つける",
+    "core": "nearby gym",
+    "biz": false
+  },
+  {
+    "de": "every other day",
+    "jp": "1日おきに",
+    "core": "every other day",
+    "biz": false
+  },
+  {
+    "de": "Running helps me sleep better.",
+    "jp": "走るとよく眠れる。",
+    "core": "helps me sleep",
+    "pattern": "help [人] [動詞]",
+    "biz": false
+  },
+  {
+    "de": "keep a daily routine",
+    "jp": "毎日の習慣を保つ",
+    "core": "daily routine",
+    "biz": false
+  },
+  {
+    "de": "I drink water after waking.",
+    "jp": "起きた後に水を飲む。",
+    "core": "after waking",
+    "biz": false
+  },
+  {
+    "de": "make a quick breakfast",
+    "jp": "簡単な朝食を作る",
+    "core": "quick breakfast",
+    "biz": false
+  },
+  {
+    "de": "I leave home by eight.",
+    "jp": "8時までに家を出る。",
+    "core": "leave home by",
+    "pattern": "leave home by [時刻]",
+    "biz": false
+  },
+  {
+    "de": "The route never changes much.",
+    "jp": "ルートはあまり変わらない。",
+    "core": "never changes",
+    "biz": false
+  },
+  {
+    "de": "listen to a podcast",
+    "jp": "ポッドキャストを聴く",
+    "core": "listen to a podcast",
+    "biz": false
+  },
+  {
+    "de": "read the news on my phone",
+    "jp": "スマホでニュースを読む",
+    "core": "news on my phone",
+    "biz": false
+  },
+  {
+    "de": "I often study English there.",
+    "jp": "そこでよく英語を勉強する。",
+    "core": "study English",
+    "biz": false
+  },
+  {
+    "de": "practice speaking out loud",
+    "jp": "声に出して話す練習をする",
+    "core": "out loud",
+    "biz": false
+  },
+  {
+    "de": "I wrote down new phrases.",
+    "jp": "新しい表現を書き留めた。",
+    "core": "wrote down",
+    "pattern": "write down [名詞]",
+    "biz": false
+  },
+  {
+    "de": "review them before bed",
+    "jp": "寝る前にそれらを復習する",
+    "core": "before bed",
+    "biz": false
+  },
+  {
+    "de": "It really improves my confidence.",
+    "jp": "自信が本当に高まる。",
+    "core": "improves my confidence",
+    "biz": false
+  },
+  {
+    "de": "meet a friend for coffee",
+    "jp": "友達とコーヒーを飲む",
+    "core": "for coffee",
+    "pattern": "meet [人] for [飲食]",
+    "biz": false
+  },
+  {
+    "de": "We caught up for hours.",
+    "jp": "何時間も近況を話した。",
+    "core": "caught up",
+    "pattern": "catch up with [人]",
+    "biz": false
+  },
+  {
+    "de": "She asked about my job.",
+    "jp": "彼女は私の仕事について尋ねた。",
+    "core": "asked about",
+    "biz": false
+  },
+  {
+    "de": "I told her honestly everything.",
+    "jp": "彼女にすべて正直に話した。",
+    "core": "told her honestly",
+    "biz": false
+  },
+  {
+    "de": "share a funny story",
+    "jp": "面白い話を共有する",
+    "core": "funny story",
+    "biz": false
+  },
+  {
+    "de": "We laughed until we cried.",
+    "jp": "涙が出るまで笑った。",
+    "core": "laughed until",
+    "biz": false
+  },
+  {
+    "de": "talk it over",
+    "jp": "じっくり話し合う",
+    "core": "talk it over",
+    "biz": false
+  },
+  {
+    "de": "I'm grateful for her advice.",
+    "jp": "彼女の助言に感謝している。",
+    "core": "grateful for",
+    "pattern": "be grateful for [名詞]",
+    "biz": false
+  },
+  {
+    "de": "book a table for two",
+    "jp": "2人分の席を予約する",
+    "core": "book a table",
+    "biz": false
+  },
+  {
+    "de": "The restaurant was fully booked.",
+    "jp": "そのレストランは満席だった。",
+    "core": "fully booked",
+    "biz": false
+  },
+  {
+    "de": "We waited about twenty minutes.",
+    "jp": "20分ほど待った。",
+    "core": "waited about",
+    "biz": false
+  },
+  {
+    "de": "The staff were incredibly friendly.",
+    "jp": "スタッフはとても親切だった。",
+    "core": "incredibly friendly",
+    "biz": false
+  },
+  {
+    "de": "try a new dish",
+    "jp": "新しい料理に挑戦する",
+    "core": "try a new dish",
+    "biz": false
+  },
+  {
+    "de": "It was worth the wait.",
+    "jp": "待つだけの価値があった。",
+    "core": "worth the wait",
+    "pattern": "be worth [名詞]",
+    "biz": false
+  },
+  {
+    "de": "pay by credit card",
+    "jp": "クレジットカードで払う",
+    "core": "pay by",
+    "biz": false
+  },
+  {
+    "de": "leave a small tip",
+    "jp": "少しチップを置く",
+    "core": "leave a small tip",
+    "biz": false
+  },
+  {
+    "de": "Please give me the receipt.",
+    "jp": "領収書をください。",
+    "core": "give me the receipt",
+    "biz": false
+  },
+  {
+    "de": "I need to submit an expense report.",
+    "jp": "経費報告書を提出する必要がある。",
+    "core": "submit an expense report",
     "biz": true
   },
   {
-    "de": "Please confirm the delivery date.",
-    "jp": "納期をご確認ください。",
+    "de": "ask for approval",
+    "jp": "承認を求める",
+    "core": "ask for approval",
     "biz": true
   },
   {
-    "de": "We have a delay in production.",
-    "jp": "生産に遅れが出ています。",
+    "de": "Could you sign this form?",
+    "jp": "この書類に署名してもらえますか?",
+    "core": "sign this form",
     "biz": true
   },
   {
-    "de": "Let's discuss the budget.",
-    "jp": "予算について話し合いましょう。",
+    "de": "The printer is out of paper.",
+    "jp": "プリンターの紙が切れている。",
+    "core": "out of paper",
+    "pattern": "be out of [物]",
+    "biz": false
+  },
+  {
+    "de": "refill the paper tray",
+    "jp": "用紙トレイに補充する",
+    "core": "refill",
+    "biz": false
+  },
+  {
+    "de": "I spilled coffee on my desk.",
+    "jp": "机にコーヒーをこぼした。",
+    "core": "spilled coffee",
+    "biz": false
+  },
+  {
+    "de": "wipe it up quickly",
+    "jp": "さっと拭き取る",
+    "core": "wipe it up",
+    "biz": false
+  },
+  {
+    "de": "My laptop suddenly stopped working.",
+    "jp": "ノートPCが突然動かなくなった。",
+    "core": "stopped working",
+    "biz": false
+  },
+  {
+    "de": "call the IT desk",
+    "jp": "ITサポートに電話する",
+    "core": "IT desk",
     "biz": true
   },
   {
-    "de": "I'll send you the minutes.",
-    "jp": "議事録をお送りします。",
+    "de": "They fixed it within minutes.",
+    "jp": "数分で直してくれた。",
+    "core": "within minutes",
+    "biz": false
+  },
+  {
+    "de": "I feel much more confident.",
+    "jp": "ずっと自信がついてきた。",
+    "core": "more confident",
+    "biz": false
+  },
+  {
+    "de": "find my own rhythm",
+    "jp": "自分のペースを見つける",
+    "core": "own rhythm",
+    "biz": false
+  },
+  {
+    "de": "I made a few friends.",
+    "jp": "数人の友達ができた。",
+    "core": "made a few friends",
+    "biz": false
+  },
+  {
+    "de": "join a language exchange",
+    "jp": "言語交換に参加する",
+    "core": "language exchange",
+    "biz": false
+  },
+  {
+    "de": "We practiced Japanese and English.",
+    "jp": "日本語と英語を練習した。",
+    "core": "practiced Japanese",
+    "biz": false
+  },
+  {
+    "de": "I corrected her pronunciation gently.",
+    "jp": "彼女の発音をやさしく直した。",
+    "core": "corrected her pronunciation",
+    "biz": false
+  },
+  {
+    "de": "learn from my mistakes",
+    "jp": "失敗から学ぶ",
+    "core": "learn from",
+    "pattern": "learn from [名詞]",
+    "biz": false
+  },
+  {
+    "de": "It takes time to adjust.",
+    "jp": "慣れるには時間がかかる。",
+    "core": "takes time to",
+    "pattern": "It takes time to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "I'm slowly getting the hang of it.",
+    "jp": "少しずつコツをつかんできた。",
+    "core": "getting the hang of",
+    "pattern": "get the hang of [名詞]",
+    "biz": false
+  },
+  {
+    "de": "stay positive and keep going",
+    "jp": "前向きに続ける",
+    "core": "keep going",
+    "biz": false
+  },
+  {
+    "de": "The weather turned colder suddenly.",
+    "jp": "天気が急に寒くなった。",
+    "core": "turned colder",
+    "biz": false
+  },
+  {
+    "de": "wear a warm coat",
+    "jp": "暖かいコートを着る",
+    "core": "warm coat",
+    "biz": false
+  },
+  {
+    "de": "I bought gloves and a scarf.",
+    "jp": "手袋とマフラーを買った。",
+    "core": "gloves and a scarf",
+    "biz": false
+  },
+  {
+    "de": "Winter lights lit up Shibuya.",
+    "jp": "冬のイルミネーションが渋谷を彩った。",
+    "core": "lit up",
+    "pattern": "light up [場所]",
+    "biz": false
+  },
+  {
+    "de": "watch the crowds go by",
+    "jp": "人混みが行き交うのを眺める",
+    "core": "go by",
+    "biz": false
+  },
+  {
+    "de": "take a few pictures",
+    "jp": "写真を何枚か撮る",
+    "core": "take a few pictures",
+    "biz": false
+  },
+  {
+    "de": "Everything felt a bit magical.",
+    "jp": "すべてが少し魔法のようだった。",
+    "core": "a bit magical",
+    "biz": false
+  },
+  {
+    "de": "book a ticket home",
+    "jp": "帰省の切符を予約する",
+    "core": "book a ticket",
+    "biz": false
+  },
+  {
+    "de": "ask for time off",
+    "jp": "休暇を申請する",
+    "core": "time off",
+    "pattern": "ask for [期間] off",
     "biz": true
   },
   {
-    "de": "Let's go over the agenda.",
-    "jp": "議題を確認しましょう。",
+    "de": "My boss approved it gladly.",
+    "jp": "上司は快く承認してくれた。",
+    "core": "approved it",
+    "biz": false
+  },
+  {
+    "de": "hand over my tasks",
+    "jp": "自分の仕事を引き継ぐ",
+    "core": "hand over",
+    "pattern": "hand over [業務] to [人]",
     "biz": true
   },
   {
-    "de": "Could you share your screen?",
-    "jp": "画面を共有していただけますか。",
+    "de": "I wrote a handover note.",
+    "jp": "引き継ぎメモを書いた。",
+    "core": "handover note",
+    "biz": false
+  },
+  {
+    "de": "Please cover for me.",
+    "jp": "私の代わりをお願いします。",
+    "core": "cover for me",
+    "pattern": "cover for [人]",
     "biz": true
   },
   {
-    "de": "Sorry, you're on mute.",
-    "jp": "すみません、ミュートになっています。",
+    "de": "I'll be back next Monday.",
+    "jp": "来週の月曜に戻ります。",
+    "core": "be back",
+    "biz": false
+  },
+  {
+    "de": "Thanks for all your help.",
+    "jp": "いろいろ助けてくれてありがとう。",
+    "core": "all your help",
+    "biz": false
+  },
+  {
+    "de": "I couldn't have done it without you.",
+    "jp": "あなたなしでは無理でした。",
+    "core": "couldn't have done it without",
+    "pattern": "couldn't have done it without [人]",
+    "biz": false
+  },
+  {
+    "de": "reach out anytime",
+    "jp": "いつでも連絡して",
+    "core": "reach out",
+    "pattern": "reach out to [人]",
     "biz": true
   },
   {
-    "de": "I'll forward this email to the team.",
-    "jp": "このメールをチームに転送します。",
+    "de": "I'll be in touch soon.",
+    "jp": "近いうちに連絡します。",
+    "core": "in touch",
+    "pattern": "be in touch with [人]",
     "biz": true
   },
   {
-    "de": "Please cc me on the email.",
-    "jp": "そのメールに私もCCに入れてください。",
+    "de": "My plane took off smoothly.",
+    "jp": "飛行機は順調に離陸した。",
+    "core": "took off",
+    "biz": false
+  },
+  {
+    "de": "I looked down at Tokyo.",
+    "jp": "眼下の東京を見下ろした。",
+    "core": "looked down at",
+    "biz": false
+  },
+  {
+    "de": "The city glowed below me.",
+    "jp": "街は眼下で輝いていた。",
+    "core": "glowed below",
+    "biz": false
+  },
+  {
+    "de": "feel grateful and nostalgic",
+    "jp": "感謝と懐かしさを感じる",
+    "core": "grateful and nostalgic",
+    "biz": false
+  },
+  {
+    "de": "It went by so fast.",
+    "jp": "あっという間だった。",
+    "core": "went by",
+    "biz": false
+  },
+  {
+    "de": "I can't wait to return.",
+    "jp": "また戻るのが待ちきれない。",
+    "core": "can't wait to",
+    "pattern": "can't wait to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "What a memorable first week!",
+    "jp": "なんて思い出深い最初の一週間!",
+    "core": "memorable first week",
+    "biz": false
+  },
+  {
+    "de": "Time to unpack my suitcase.",
+    "jp": "スーツケースを片付ける時間だ。",
+    "core": "unpack my suitcase",
+    "biz": false
+  },
+  {
+    "de": "get back into routine",
+    "jp": "日常のリズムに戻る",
+    "core": "get back into",
+    "biz": false
+  },
+  {
+    "de": "I should drink more water.",
+    "jp": "もっと水を飲むべきだ。",
+    "core": "drink more water",
+    "pattern": "should [動詞]",
+    "biz": false
+  },
+  {
+    "de": "Let's grab dinner tomorrow night.",
+    "jp": "明日の夜に夕食を食べよう。",
+    "core": "grab dinner",
+    "biz": false
+  },
+  {
+    "de": "I'm free after six.",
+    "jp": "6時以降なら空いている。",
+    "core": "free after",
+    "pattern": "be free after [時刻]",
+    "biz": false
+  },
+  {
+    "de": "pick a good place",
+    "jp": "良い店を選ぶ",
+    "core": "pick a good place",
+    "biz": false
+  },
+  {
+    "de": "Let me check my calendar.",
+    "jp": "カレンダーを確認させて。",
+    "core": "check my calendar",
     "biz": true
   },
   {
-    "de": "I'm out of the office until Friday.",
-    "jp": "金曜日まで不在にしております。",
+    "de": "We should lock in a date.",
+    "jp": "日程を確定させよう。",
+    "core": "lock in",
+    "pattern": "lock in [日程]",
     "biz": true
   },
   {
-    "de": "I'd like to schedule a call.",
-    "jp": "電話会議の日程を調整したいです。",
+    "de": "That works perfectly for me.",
+    "jp": "私にはちょうど良いです。",
+    "core": "works perfectly for me",
+    "pattern": "That works for [人]",
+    "biz": false
+  },
+  {
+    "de": "I'm running a few minutes late.",
+    "jp": "数分遅れそうです。",
+    "core": "running a few minutes late",
+    "pattern": "run [時間] late",
+    "biz": false
+  },
+  {
+    "de": "sorry to keep you waiting",
+    "jp": "お待たせしてすみません",
+    "core": "keep you waiting",
+    "biz": false
+  },
+  {
+    "de": "No worries at all.",
+    "jp": "全然気にしないで。",
+    "core": "No worries",
+    "biz": false
+  },
+  {
+    "de": "I'll be there in ten.",
+    "jp": "10分で着きます。",
+    "core": "be there in",
+    "biz": false
+  },
+  {
+    "de": "Shall we head inside?",
+    "jp": "中に入りましょうか?",
+    "core": "head inside",
+    "biz": false
+  },
+  {
+    "de": "I'd like to propose something.",
+    "jp": "ご提案したいことがあります。",
+    "core": "propose something",
+    "pattern": "I'd like to [動詞]",
     "biz": true
   },
   {
-    "de": "Are you available on Thursday afternoon?",
-    "jp": "木曜日の午後はご都合いかがですか。",
+    "de": "consider all the options",
+    "jp": "すべての選択肢を検討する",
+    "core": "consider all the options",
     "biz": true
   },
   {
-    "de": "Let's finalize the contract.",
-    "jp": "契約を確定させましょう。",
+    "de": "We need more time to decide.",
+    "jp": "決めるのにもう少し時間が必要です。",
+    "core": "more time to decide",
     "biz": true
   },
   {
-    "de": "I would appreciate your cooperation.",
-    "jp": "ご協力いただければ幸いです。",
+    "de": "I'll get back to you.",
+    "jp": "後ほどご連絡します。",
+    "core": "get back to you",
+    "pattern": "get back to [人]",
     "biz": true
   },
   {
-    "de": "Please let me know if you have any questions.",
-    "jp": "ご質問があればお知らせください。",
+    "de": "I'm still figuring things out.",
+    "jp": "まだ模索しているところです。",
+    "core": "figuring things out",
+    "biz": false
+  },
+  {
+    "de": "Every day brings something new.",
+    "jp": "毎日何か新しいことがある。",
+    "core": "brings something new",
+    "biz": false
+  },
+  {
+    "de": "push myself a little",
+    "jp": "少し自分を追い込む",
+    "core": "push myself",
+    "biz": false
+  },
+  {
+    "de": "Step by step, I'm improving.",
+    "jp": "一歩ずつ、上達している。",
+    "core": "Step by step",
+    "biz": false
+  },
+  {
+    "de": "I wrote a short journal entry.",
+    "jp": "短い日記を書いた。",
+    "core": "journal entry",
+    "biz": false
+  },
+  {
+    "de": "look back on the week",
+    "jp": "その週を振り返る",
+    "core": "look back on",
+    "pattern": "look back on [名詞]",
+    "biz": false
+  },
+  {
+    "de": "Overall, it went really well.",
+    "jp": "全体的にとても上手くいった。",
+    "core": "went really well",
+    "biz": false
+  },
+  {
+    "de": "I can't thank them enough.",
+    "jp": "彼らにはいくら感謝してもしきれない。",
+    "core": "can't thank them enough",
+    "pattern": "can't thank [人] enough",
+    "biz": false
+  },
+  {
+    "de": "leave a good impression",
+    "jp": "良い印象を残す",
+    "core": "good impression",
+    "pattern": "leave a good impression on [人]",
     "biz": true
   },
   {
-    "de": "We will review the proposal internally.",
-    "jp": "提案書を社内で検討します。",
+    "de": "I'm determined to do better.",
+    "jp": "もっと上手くやると決意している。",
+    "core": "determined to",
+    "pattern": "be determined to [動詞]",
+    "biz": false
+  },
+  {
+    "de": "Next week will be even busier.",
+    "jp": "来週はさらに忙しくなる。",
+    "core": "even busier",
+    "biz": false
+  },
+  {
+    "de": "face the challenge head on",
+    "jp": "課題に正面から立ち向かう",
+    "core": "head on",
+    "biz": false
+  },
+  {
+    "de": "I stayed calm under pressure.",
+    "jp": "プレッシャーの中でも冷静だった。",
+    "core": "under pressure",
+    "biz": false
+  },
+  {
+    "de": "Teamwork made a big difference.",
+    "jp": "チームワークが大きな違いを生んだ。",
+    "core": "made a big difference",
+    "pattern": "make a big difference",
     "biz": true
   },
   {
-    "de": "Thank you for your continued support.",
-    "jp": "引き続きのご支援ありがとうございます。",
+    "de": "give it my best shot",
+    "jp": "全力でやってみる",
+    "core": "best shot",
+    "biz": false
+  },
+  {
+    "de": "I'd love to hear your thoughts.",
+    "jp": "ご意見をお聞かせください。",
+    "core": "hear your thoughts",
+    "pattern": "I'd love to [動詞]",
     "biz": true
   },
   {
-    "de": "Our sales increased by ten percent.",
-    "jp": "売上が10パーセント増加しました。",
+    "de": "Let's touch base next week.",
+    "jp": "来週、打ち合わせましょう。",
+    "core": "touch base",
+    "pattern": "touch base with [人]",
     "biz": true
   },
   {
-    "de": "Let's set up a meeting with the client.",
-    "jp": "顧客との打ち合わせを設定しましょう。",
+    "de": "I'm excited about this opportunity.",
+    "jp": "この機会にワクワクしています。",
+    "core": "excited about",
+    "pattern": "be excited about [名詞]",
+    "biz": false
+  },
+  {
+    "de": "take on new responsibilities",
+    "jp": "新しい責任を引き受ける",
+    "core": "take on",
+    "pattern": "take on [責任]",
     "biz": true
   },
   {
-    "de": "I'll give a presentation tomorrow.",
-    "jp": "明日プレゼンをします。",
-    "biz": true
+    "de": "Time flies when you're busy.",
+    "jp": "忙しいと時間があっという間に過ぎる。",
+    "core": "Time flies",
+    "biz": false
   },
   {
-    "de": "Let me walk you through the plan.",
-    "jp": "計画をご説明します。",
-    "biz": true
+    "de": "I'll see you tomorrow morning.",
+    "jp": "明日の朝にまた会いましょう。",
+    "core": "see you tomorrow",
+    "biz": false
   },
   {
-    "de": "Let's move on to the next item.",
-    "jp": "次の項目に移りましょう。",
-    "biz": true
+    "de": "Good night and sleep well.",
+    "jp": "おやすみ、ぐっすり眠ってね。",
+    "core": "sleep well",
+    "biz": false
   },
   {
-    "de": "I'd like to raise a concern.",
-    "jp": "懸念事項を一つ申し上げたいです。",
-    "biz": true
+    "de": "turn off the lights",
+    "jp": "電気を消す",
+    "core": "turn off",
+    "biz": false
   },
   {
-    "de": "We should prioritize this task.",
-    "jp": "このタスクを優先すべきです。",
-    "biz": true
+    "de": "What a long but rewarding day.",
+    "jp": "長いけれどやりがいのある一日だった。",
+    "core": "long but rewarding",
+    "biz": false
   },
   {
-    "de": "Who is in charge of this project?",
-    "jp": "このプロジェクトの担当者はどなたですか。",
-    "biz": true
+    "de": "Tomorrow is another chance.",
+    "jp": "明日はまたチャンスだ。",
+    "core": "another chance",
+    "biz": false
   },
   {
-    "de": "I'll take responsibility for this issue.",
-    "jp": "この問題は私が責任を持ちます。",
-    "biz": true
+    "de": "Everything will work out fine.",
+    "jp": "きっとうまくいく。",
+    "core": "work out fine",
+    "biz": false
   },
   {
-    "de": "We need to cut costs.",
-    "jp": "コストを削減する必要があります。",
-    "biz": true
+    "de": "I closed my eyes smiling.",
+    "jp": "笑顔で目を閉じた。",
+    "core": "closed my eyes",
+    "biz": false
   },
   {
-    "de": "Could you clarify the requirements?",
-    "jp": "要件を明確にしていただけますか。",
-    "biz": true
+    "de": "pick up my keys",
+    "jp": "鍵を受け取る",
+    "core": "pick up",
+    "biz": false
   },
   {
-    "de": "We're ahead of schedule.",
-    "jp": "予定より進んでいます。",
-    "biz": true
-  },
-  {
-    "de": "Please submit the report by Friday.",
-    "jp": "金曜日までに報告書を提出してください。",
-    "biz": true
-  },
-  {
-    "de": "We'll start the project next quarter.",
-    "jp": "来四半期にプロジェクトを開始します。",
-    "biz": true
-  },
-  {
-    "de": "The invoice is attached.",
-    "jp": "請求書を添付しています。",
-    "biz": true
-  },
-  {
-    "de": "Payment is due within thirty days.",
-    "jp": "お支払いは30日以内です。",
-    "biz": true
-  },
-  {
-    "de": "We have received your payment.",
-    "jp": "お支払いを確認いたしました。",
-    "biz": true
-  },
-  {
-    "de": "I'm calling about my order.",
-    "jp": "注文の件でお電話しています。",
-    "biz": true
-  },
-  {
-    "de": "This product is out of stock.",
-    "jp": "この製品は在庫切れです。",
-    "biz": true
-  },
-  {
-    "de": "Could you expedite the shipment?",
-    "jp": "出荷を急いでいただけますか。",
-    "biz": true
-  },
-  {
-    "de": "I'd like to introduce our new product.",
-    "jp": "新製品をご紹介したいと思います。",
-    "biz": true
-  },
-  {
-    "de": "We will ship it by air.",
-    "jp": "航空便で発送します。",
-    "biz": true
-  },
-  {
-    "de": "Let's keep this confidential.",
-    "jp": "これは内密にしておきましょう。",
-    "biz": true
-  },
-  {
-    "de": "I'm afraid I can't make it.",
-    "jp": "あいにく都合がつきません。",
-    "biz": true
-  },
-  {
-    "de": "We're looking into the issue.",
-    "jp": "その問題を調査中です。",
-    "biz": true
-  },
-  {
-    "de": "Please accept our apologies for the delay.",
-    "jp": "遅延につきましてお詫び申し上げます。",
-    "biz": true
-  },
-  {
-    "de": "I'd like to propose a different approach.",
-    "jp": "別の方法を提案したいです。",
-    "biz": true
+    "de": "a surprisingly warm welcome",
+    "jp": "意外なほど温かい歓迎",
+    "core": "warm welcome",
+    "biz": false
   }
 ]

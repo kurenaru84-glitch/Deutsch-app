@@ -156,6 +156,8 @@ export function buildLevels(allCards, { chunksPerLevel = CHUNKS_PER_LEVEL, daily
   for (const c of allCards) {
     const card = { de: c.de, jp: c.jp };
     if (c.core) card.core = c.core;
+    if (c.pattern) card.pattern = c.pattern;
+    if (c.hint) card.hint = c.hint;
     (c._biz ? business : daily).push(card);
   }
   const dailyN = shuffleStable(daily, 101);

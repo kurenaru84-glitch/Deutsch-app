@@ -13,11 +13,27 @@ const DECK_REVISION = (
   fs.existsSync(BUILD_ID_PATH) ? fs.readFileSync(BUILD_ID_PATH, "utf8") : "chunk-p300"
 ).trim();
 
+function loadPart1DeSet() {
+  const p = path.join(root, "words-daily-business-quiz.js");
+  if (!fs.existsSync(p)) return new Set();
+  const j = fs.readFileSync(p, "utf8");
+  const m = j.match(/DAILY_BUSINESS_QUIZ_WORDS = (\[[\s\S]*?\]);/);
+  if (!m) return new Set();
+  try {
+    const words = Function(`"use strict"; return (${m[1]})`)();
+    return new Set(words.map((w) => String(w.de).toLowerCase()));
+  } catch {
+    return new Set();
+  }
+}
+
 function loadCurated() {
   const p = path.join(root, "data/english-practical-chunks.json");
   const rows = JSON.parse(fs.readFileSync(p, "utf8"));
+  const part1 = loadPart1DeSet();
   const out = [];
   const seen = new Set();
+  let skippedPart1 = 0;
   for (const r of rows) {
     const de = normalizeDe(r.de);
     const jp = String(r.jp).trim();
@@ -28,16 +44,24 @@ function loadCurated() {
     if (jp.length < 2) continue;
     const key = de.toLowerCase();
     if (seen.has(key)) continue;
+    if (part1.has(key)) {
+      skippedPart1++;
+      continue;
+    }
     seen.add(key);
     const core = resolveChunkCore(de, r.core);
-    out.push({ de, jp, core, _biz: biz });
+    const card = { de, jp, core, _biz: biz };
+    if (r.pattern) card.pattern = String(r.pattern).trim();
+    if (r.hint) card.hint = String(r.hint).trim();
+    out.push(card);
   }
+  if (skippedPart1) console.log("Skipped overlap with Part1:", skippedPart1);
   return out;
 }
 
 function main() {
   const cards = loadCurated();
-  if (cards.length < 280) {
+  if (cards.length < 260) {
     console.error("Need ~300 curated chunks, got", cards.length);
     process.exit(1);
   }
@@ -46,19 +70,24 @@ function main() {
   const flat = levels.flat();
 
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  let js = `window.PRACTICAL_CHUNKS_QUIZ_META = { deckRevision: "${DECK_REVISION}", deckLayout: "curated_chunks", cardCount: ${flat.length}, chunksPerLevel: ${CHUNKS_PER_LEVEL} };\n`;
+  const extraFields = (w) => {
+    let x = "";
+    if (w.core) x += `, core: "${esc(w.core)}"`;
+    if (w.pattern) x += `, pattern: "${esc(w.pattern)}"`;
+    if (w.hint) x += `, hint: "${esc(w.hint)}"`;
+    return x;
+  };
+  let js = `window.PRACTICAL_CHUNKS_QUIZ_META = { deckRevision: "${DECK_REVISION}", deckLayout: "story_chunks", cardCount: ${flat.length}, chunksPerLevel: ${CHUNKS_PER_LEVEL} };\n`;
   js += "window.PRACTICAL_CHUNKS_QUIZ_WORDS = [\n";
   for (const w of flat) {
-    const core = w.core ? `, core: "${esc(w.core)}"` : "";
-    js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}"${core} },\n`; // core = 覚える語塊
+    js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}"${extraFields(w)} },\n`;
   }
   js += "];\n";
   js += "window.PRACTICAL_CHUNKS_QUIZ_LEVELS = [\n";
   for (const lvl of levels) {
     js += "  [\n";
     for (const w of lvl) {
-      const core = w.core ? `, core: "${esc(w.core)}"` : "";
-      js += `    { de: "${esc(w.de)}", jp: "${esc(w.jp)}"${core} },\n`;
+      js += `    { de: "${esc(w.de)}", jp: "${esc(w.jp)}"${extraFields(w)} },\n`;
     }
     js += "  ],\n";
   }
