@@ -1882,9 +1882,17 @@
         const words = getPartWords(categoryId, partId);
         masterPool = words.slice();
         stagesData = {};
-        const levelCount = Math.ceil(words.length / WORDS_PER_LEVEL) || 1;
-        for (let i = 0; i < levelCount; i++) {
-            stagesData[i + 1] = words.slice(i * WORDS_PER_LEVEL, (i + 1) * WORDS_PER_LEVEL);
+        let levelCount;
+        const quizLevels = (categoryId === 'daily_business' && partId === 1)
+            ? (window.DAILY_BUSINESS_QUIZ_LEVELS || null) : null;
+        if (quizLevels?.length) {
+            quizLevels.forEach((arr, i) => { stagesData[i + 1] = arr.slice(); });
+            levelCount = quizLevels.length;
+        } else {
+            levelCount = Math.ceil(words.length / WORDS_PER_LEVEL) || 1;
+            for (let i = 0; i < levelCount; i++) {
+                stagesData[i + 1] = words.slice(i * WORDS_PER_LEVEL, (i + 1) * WORDS_PER_LEVEL);
+            }
         }
         return { words, levelCount };
     }
@@ -2392,10 +2400,12 @@
 
             if (i % LEVELS_PER_EXAM === 0) {
                 const rangeStart = i - LEVELS_PER_EXAM + 1;
+                let examWordCount = 0;
+                for (let lv = rangeStart; lv <= i; lv++) examWordCount += stagesData[lv]?.length ?? 0;
                 const examCard = document.createElement('div');
                 examCard.className = 'level-card exam-card';
                 examCard.onclick = () => onExamRangeCardClick(i / LEVELS_PER_EXAM);
-                examCard.innerHTML = `<div class="lvl-num">🏆 試験 Lv ${rangeStart}–${i}</div><div class="lvl-count">${LEVELS_PER_EXAM * WORDS_PER_LEVEL}語 / 1ミス終了</div>`;
+                examCard.innerHTML = `<div class="lvl-num">🏆 試験 Lv ${rangeStart}–${i}</div><div class="lvl-count">${examWordCount}語 / 1ミス終了</div>`;
                 grid.appendChild(examCard);
             }
         }

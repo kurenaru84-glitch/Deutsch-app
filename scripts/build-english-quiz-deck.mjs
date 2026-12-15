@@ -1,5 +1,5 @@
 /**
- * Quiz deck v4: ≤6 words, EN/JP aligned, no broken auto-splits.
+ * Quiz deck v5: primary + optional drill pair (全文・構文・チャンク) per sentence.
  */
 import fs from "fs";
 import path from "path";
@@ -7,6 +7,7 @@ import { fileURLToPath } from "url";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const MAX_WORDS = 6;
+const SENTENCES_PER_LEVEL = 20;
 
 /** @type {{ de: string, jp: string }[]} */
 const STANDALONE_PATTERNS = [
@@ -33,6 +34,7 @@ const OVERRIDES = {
   ...loadJson("english-quiz-paraphrase.json"),
   ...loadJson("english-quiz-multi-jp.json"),
 };
+const DRILLS_BY_JP = loadJson("english-quiz-drills.json");
 
 function splitChunkString(s) {
   s = s.trim();
@@ -74,6 +76,13 @@ function normalizeDe(de) {
     .replace(/\.{3}/g, "…");
 }
 
+function asPattern(de) {
+  const d = normalizeDe(de).replace(/\.$/, "").replace(/\?$/, "");
+  if (d.includes("---")) return normalizeDe(de);
+  const suffix = de.includes("?") ? " ---" + "?" : " ---";
+  return d + suffix;
+}
+
 function isFragmentJp(jp) {
   if (!jp || jp.includes("〜")) return false;
   if (/^(一方で|要するに|例えば|引き続き|下り次第|お願いします)$/.test(jp)) return false;
@@ -90,6 +99,7 @@ function isWeakContinuation(de, jp) {
   if (/^to\s+\w/i.test(de)) return false;
   if (/^speaking\s/i.test(de)) return false;
   if (/^that\s/i.test(de)) return false;
+  if (/^after\s/i.test(de)) return false;
   if (/^(at|in|on|to)\s/i.test(de) && jp.length < 8 && !jp.includes("〜")) return true;
   return false;
 }
@@ -136,30 +146,119 @@ function cardsFromSentence(s) {
   throw new Error(`No override for long sentence: ${s.jp}`);
 }
 
+function jpLexicalHint(jp) {
+  const t = jp.replace(/[。]$/, "");
+  const m = t.match(/^(.+?)(も|は|を|に|で|が)(.+)$/);
+  if (m && m[1].length >= 2 && m[1].length <= 12) return m[1];
+  if (/難しい/.test(t)) return "結論を出す";
+  if (/歓迎/.test(t)) return "反対意見";
+  if (/共有/.test(t)) return "共有した";
+  return t.slice(0, Math.min(10, t.length));
+}
+
+function jpPatternHint(jp) {
+  const t = jp.replace(/[。]$/, "");
+  if (/歓迎/.test(t)) return "〜を歓迎する";
+  if (/難しい/.test(t)) return "〜は難しい";
+  if (/共有/.test(t)) return "チームに〜を共有";
+  if (/確認/.test(t) && /回答|返信/.test(t)) return "〜してから回答する";
+  if (/添付/.test(t)) return "〜を添付する";
+  if (/お待ち/.test(t)) return "〜をお待ちしています";
+  if (/検討/.test(t)) return "ご検討ください";
+  if (/返信/.test(t)) return "ご返信";
+  return "〜";
+}
+
+function startsWithClause(chunk) {
+  return /^(I|We|You|They|He|She|It|Let's|I'd|I'll|I've|Please|Could|Would|Do|Does|Is|Are|Have|Has|Thank|Sorry)\b/i.test(
+    chunk
+  );
+}
+
+function autoDrillsFromChunks(s) {
+  const c = s.chunks.map((x) => normalizeDe(x));
+  if (c.length < 2) return [];
+
+  if (c.length >= 3 && /^(It'?s|It is)\b/i.test(c[0])) {
+    const head = normalizeDe(`${c[0]} ${c[1]}`);
+    const tail = normalizeDe(c.slice(2).join(" ")).replace(/\.$/, "");
+    if (wordCount(head) <= 6 && wordCount(tail) <= 6) {
+      return [
+        { de: asPattern(head), jp: jpPatternHint(s.jp) },
+        { de: tail, jp: jpLexicalHint(s.jp) },
+      ];
+    }
+  }
+
+  if (c.length >= 3 && /^I'?ll\b/i.test(c[0])) {
+    const head = normalizeDe(`${c[0]} ${c[1]}`);
+    const tail = normalizeDe(c.slice(2).join(" ")).replace(/\.$/, "");
+    if (wordCount(head) <= 6 && wordCount(tail) <= 6) {
+      return [
+        { de: asPattern(head), jp: jpPatternHint(s.jp) },
+        { de: tail, jp: jpLexicalHint(s.jp) },
+      ];
+    }
+  }
+
+  if (c.length >= 2 && !startsWithClause(c[0]) && c.length <= 3) {
+    const lex = c[0].replace(/[,.]$/, "");
+    const rest = normalizeDe(c.slice(1).join(" "));
+    const pat = asPattern(rest);
+    if (wordCount(lex) <= 6 && wordCount(rest) <= 6) {
+      return [
+        { de: lex, jp: jpLexicalHint(s.jp) },
+        { de: pat, jp: jpPatternHint(s.jp) },
+      ];
+    }
+  }
+  return [];
+}
+
+function buildSentenceGroup(s) {
+  const primary = cardsFromSentence(s);
+  if (primary.length !== 1) return primary;
+
+  const fullCard = primary[0];
+  if (wordCount(fullCard.de) < 4) return primary;
+
+  let drills = [];
+  if (DRILLS_BY_JP[s.jp]) {
+    drills = validateCards(DRILLS_BY_JP[s.jp], s.jp);
+  } else {
+    try {
+      const auto = autoDrillsFromChunks(s);
+      if (auto.length === 2) drills = validateCards(auto, `${s.jp} (drill)`);
+    } catch {
+      drills = [];
+    }
+  }
+
+  if (drills.length !== 2) return primary;
+
+  const group = [fullCard, drills[0], drills[1]];
+  const keys = new Set();
+  const unique = [];
+  for (const card of group) {
+    const key = `${card.de}|${card.jp}`;
+    if (keys.has(key)) continue;
+    keys.add(key);
+    unique.push(card);
+  }
+  return unique.length >= 3 ? unique : primary;
+}
+
 function main() {
   const sentences = loadSentences();
-  const words = [];
+  const groups = [];
   const unhandled = [];
 
   for (const s of sentences) {
     try {
-      words.push(...cardsFromSentence(s));
+      groups.push(buildSentenceGroup(s));
     } catch (e) {
       unhandled.push({ jp: s.jp, err: e.message, chunks: s.chunks });
     }
-  }
-
-  for (const p of STANDALONE_PATTERNS) {
-    words.push({ de: normalizeDe(p.de), jp: p.jp });
-  }
-
-  const seen = new Set();
-  const deduped = [];
-  for (const c of words) {
-    const key = `${c.de}|${c.jp}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    deduped.push(c);
   }
 
   if (unhandled.length) {
@@ -172,15 +271,37 @@ function main() {
     process.exit(1);
   }
 
-  const csvLines = ["英語フレーズ,日本語", ...deduped.map((w) => `${w.de},${w.jp}`)];
+  const levels = [];
+  for (let i = 0; i < groups.length; i += SENTENCES_PER_LEVEL) {
+    const slice = groups.slice(i, i + SENTENCES_PER_LEVEL).flat();
+    levels.push(slice);
+  }
+  if (levels.length) {
+    for (const p of STANDALONE_PATTERNS) {
+      levels[levels.length - 1].push({ de: normalizeDe(p.de), jp: p.jp });
+    }
+  }
+
+  const flat = levels.flat();
+  const csvLines = ["英語フレーズ,日本語", ...flat.map((w) => `${w.de},${w.jp}`)];
   fs.writeFileSync(path.join(root, "data/english-daily-business-quiz.csv"), csvLines.join("\n") + "\n");
 
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  let js = "window.DAILY_BUSINESS_QUIZ_WORDS = [\n";
-  for (const w of deduped) js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
+  let js = `window.DAILY_BUSINESS_QUIZ_META = { sentencesPerLevel: ${SENTENCES_PER_LEVEL} };\n`;
+  js += "window.DAILY_BUSINESS_QUIZ_WORDS = [\n";
+  for (const w of flat) js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
+  js += "];\n";
+  js += "window.DAILY_BUSINESS_QUIZ_LEVELS = [\n";
+  for (const lvl of levels) {
+    js += "  [\n";
+    for (const w of lvl) js += `    { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
+    js += "  ],\n";
+  }
   js += "];\n";
   fs.writeFileSync(path.join(root, "words-daily-business-quiz.js"), js);
-  console.log("Quiz cards:", deduped.length);
+
+  const triples = groups.filter((g) => g.length >= 3).length;
+  console.log("Quiz cards:", flat.length, "| levels:", levels.length, "| 3-card groups:", triples);
 }
 
 main();

@@ -1,0 +1,50 @@
+{
+  "反対意見も歓迎です。": [
+    { "de": "Dissenting opinions", "jp": "反対意見" },
+    { "de": "--- are welcome ---", "jp": "〜を歓迎する" }
+  ],
+  "結論を出すのは難しい。": [
+    { "de": "It's hard to ---", "jp": "〜は難しい" },
+    { "de": "reach a conclusion", "jp": "結論を出す" }
+  ],
+  "関係部署に共有しました。": [
+    { "de": "share --- with the team", "jp": "チームに〜を共有" },
+    { "de": "I've shared this", "jp": "共有した" }
+  ],
+  "社内で確認してから回答します。": [
+    { "de": "I'll respond ---", "jp": "〜してから回答する" },
+    { "de": "after checking internally", "jp": "社内で確認してから" }
+  ],
+  "ご検討のほどよろしくお願いいたします。": [
+    { "de": "We look forward to ---", "jp": "ご検討ください" },
+    { "de": "your consideration", "jp": "ご検討のほど" }
+  ],
+  "見積書を添付しました。": [
+    { "de": "Please find --- attached", "jp": "〜を添付しました" },
+    { "de": "the quotation", "jp": "見積書" }
+  ],
+  "ご返信をお待ちしております。": [
+    { "de": "We await ---", "jp": "〜をお待ちしています" },
+    { "de": "your reply", "jp": "ご返信" }
+  ],
+  "意見を聞かせてください。": [
+    { "de": "Please let me hear ---", "jp": "〜を聞かせてください" },
+    { "de": "your opinion", "jp": "意見" }
+  ],
+  "時間をかけて考えたい。": [
+    { "de": "I'd like ---", "jp": "〜したい" },
+    { "de": "time to think", "jp": "時間をかけて考える" }
+  ],
+  "下記の通りご連絡します。": [
+    { "de": "Please be advised ---", "jp": "下記の通り" },
+    { "de": "as follows", "jp": "ご連絡します" }
+  ],
+  "件名の案件についてです。": [
+    { "de": "This is regarding ---", "jp": "〜についてです" },
+    { "de": "the subject matter", "jp": "件名の案件" }
+  ],
+  "ご要望を承りました。": [
+    { "de": "We've received ---", "jp": "〜を承りました" },
+    { "de": "your request", "jp": "ご要望" }
+  ]
+}
