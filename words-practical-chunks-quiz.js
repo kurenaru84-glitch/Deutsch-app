@@ -1,4 +1,4 @@
-window.PRACTICAL_CHUNKS_QUIZ_META = { deckRevision: "chunk-story1", deckLayout: "story_chunks", cardCount: 298, chunksPerLevel: 20 };
+window.PRACTICAL_CHUNKS_QUIZ_META = { deckRevision: "chunk-story3", deckLayout: "story_chunks", cardCount: 298, chunksPerLevel: 20 };
 window.PRACTICAL_CHUNKS_QUIZ_WORDS = [
   { de: "That works perfectly for me.", jp: "私にはちょうど良いです。", core: "works perfectly for me", pattern: "That works for [人]" },
   { de: "review them before bed", jp: "寝る前にそれらを復習する", core: "before bed" },

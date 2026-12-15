@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'chunk-story2';
+        var V = 'chunk-story3';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-story2%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-story3%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -1417,14 +1417,14 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
-<script src="words-daily-business-quiz.js?v=chunk-story2"></script>
-<script src="words-practical-chunks-quiz.js?v=chunk-story2"></script>
+<script src="words-daily-business-quiz.js?v=chunk-story3"></script>
+<script src="words-practical-chunks-quiz.js?v=chunk-story3"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'chunk-story2';
+    const HAMARU_ASSET_VERSION = 'chunk-story3';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -1958,19 +1958,12 @@
         return html;
     }
 
-    /** リザルト用: core → 意味（hint の日本語側 or core + jp） */
+    /** リザルト用: 「on time 定時に」— コア＋その部分の意味だけ */
     function formatChunkExplain(word) {
         const core = String(word?.core ?? '').trim();
-        const jp = String(word?.jp ?? '').trim();
-        const hint = String(word?.hint ?? '').trim();
-        if (!core) return '';
-        if (hint.includes('→')) {
-            const meaning = hint.split('→').pop().trim();
-            if (meaning) return `${core} → ${meaning}`;
-        }
-        if (hint) return `${core} → ${hint}`;
-        if (jp) return `${core} → ${core} ${jp}`;
-        return core;
+        const coreJp = String(word?.coreJp ?? '').trim();
+        if (!core || !coreJp) return '';
+        return `${core} ${coreJp}`;
     }
 
     function findPoolWordByChoiceText(text) {

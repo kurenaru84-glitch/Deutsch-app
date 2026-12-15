@@ -53,6 +53,7 @@ function loadCurated() {
     const card = { de, jp, core, _biz: biz };
     if (r.pattern) card.pattern = String(r.pattern).trim();
     if (r.hint) card.hint = String(r.hint).trim();
+    if (r.coreJp) card.coreJp = String(r.coreJp).trim();
     out.push(card);
   }
   if (skippedPart1) console.log("Skipped overlap with Part1:", skippedPart1);
@@ -75,6 +76,7 @@ function main() {
     if (w.core) x += `, core: "${esc(w.core)}"`;
     if (w.pattern) x += `, pattern: "${esc(w.pattern)}"`;
     if (w.hint) x += `, hint: "${esc(w.hint)}"`;
+    if (w.coreJp) x += `, coreJp: "${esc(w.coreJp)}"`;
     return x;
   };
   let js = `window.PRACTICAL_CHUNKS_QUIZ_META = { deckRevision: "${DECK_REVISION}", deckLayout: "story_chunks", cardCount: ${flat.length}, chunksPerLevel: ${CHUNKS_PER_LEVEL} };\n`;

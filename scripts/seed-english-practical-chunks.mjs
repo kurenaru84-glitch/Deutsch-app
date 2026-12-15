@@ -4,11 +4,25 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { resolveCoreJp } from "./core-jp-resolve.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const src = path.join(root, "data/story-chunks.json");
 const out = path.join(root, "data/english-practical-chunks.json");
 
 const chunks = JSON.parse(fs.readFileSync(src, "utf8"));
-fs.writeFileSync(out, JSON.stringify(chunks, null, 2) + "\n");
-console.log("Wrote", chunks.length, "-> data/english-practical-chunks.json (from story-chunks.json)");
+const enriched = chunks.map((row) => {
+  const coreJp = resolveCoreJp(row);
+  const next = { ...row };
+  if (coreJp) next.coreJp = coreJp;
+  else delete next.coreJp;
+  return next;
+});
+fs.writeFileSync(out, JSON.stringify(enriched, null, 2) + "\n");
+const withJp = enriched.filter((r) => r.coreJp).length;
+console.log(
+  "Wrote",
+  enriched.length,
+  "-> data/english-practical-chunks.json (coreJp:",
+  withJp + ")"
+);
