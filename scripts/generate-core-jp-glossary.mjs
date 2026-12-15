@@ -30,13 +30,60 @@ function toDictVerb(s) {
     .replace(/ていません$/u, "ていない")
     .replace(/ています$/u, "ている")
     .replace(/でした$/u, "だった")
+    .replace(/しました$/u, "した")
     .replace(/ました$/u, "した")
     .replace(/ましょう$/u, "する")
     .replace(/ません$/u, "ない")
     .replace(/したい$/u, "する")
     .replace(/して$/u, "する")
-    .replace(/した$/u, "する")
-    .replace(/する$/u, "する");
+    .replace(/した$/u, "した")
+    .replace(/だった$/u, "だ")
+    .replace(/しする$/u, "する");
+}
+
+function coreMentionsTimeOrPlace(core) {
+  const c = core.toLowerCase();
+  return (
+    /\d|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|hour|minute|morning|evening|night|monday|tuesday|wednesday|thursday|friday|saturday|sunday|week/.test(
+      c
+    ) || /tokyo|kamakura|shibuya|osaka|kyoto|japan/.test(c)
+  );
+}
+
+/** 例文の数字・固有名詞をコア辞書用にプレースホルダ化 */
+export function scrubGloss(core, gloss) {
+  let g = String(gloss ?? "").trim();
+  if (!g) return "";
+  g = g.replace(/しする/g, "する");
+
+  if (!coreMentionsTimeOrPlace(core)) {
+    g = g
+      .replace(/[0-9０-９]+時以降なら/g, "〜以降なら")
+      .replace(/[0-9０-９]+時以降/g, "〜以降")
+      .replace(/[0-9０-９]+時までに/g, "〜時までに")
+      .replace(/[0-9０-９]+時に/g, "〜時に")
+      .replace(/[0-9０-９]+分ほど/g, "〜分ほど")
+      .replace(/[0-9０-９]+時間/g, "〜時間")
+      .replace(/7時に/g, "〜時に");
+    g = g
+      .replace(/東京に/g, "〜に")
+      .replace(/鎌倉に/g, "〜に")
+      .replace(/渋谷を/g, "〜を")
+      .replace(/眼下の東京/g, "眼下を")
+      .replace(/東京を/g, "〜を");
+    g = g.replace(/^今朝[、,]?/u, "").replace(/^今夜[、,]?/u, "");
+  }
+
+  g = stripSubjectClause(g);
+  return finalizeGloss(g);
+}
+
+/** 「電車は満員」「駅の近くで…」の主語・前置き節を落とす */
+function stripSubjectClause(g) {
+  let t = String(g ?? "").trim();
+  const m = t.match(/^[^、]{1,14}(?:は|が)(.+)$/u);
+  if (m && m[1].length >= 2) t = m[1].trim();
+  return t;
 }
 
 function stripLeadContext(s) {
@@ -170,6 +217,38 @@ const MANUAL = {
   "fill out": "記入する",
   "double-check the numbers": "数字を再確認",
   "wake me up at": "起こす",
+  "went by": "過ぎる",
+  "free after": "以降空いている",
+  "landed in": "〜に到着する",
+  "decided to visit": "〜に行くと決める",
+  "took an hour": "〜時間かかる",
+  "head back to": "〜に戻る",
+  "leave home by": "〜までに出る",
+  "waited about": "〜ほど待つ",
+  "looked down at": "見下ろす",
+  "served at six": "〜時に出る",
+  "served at": "〜時に出る",
+  "checked out at": "〜にチェックアウト",
+  "team meeting at": "〜時に会議",
+  "got lost": "道に迷う",
+  "showed me to": "案内する",
+  "kicked in": "効く",
+  "is on the wall": "壁に貼る",
+  "was full": "満員",
+  "took notes": "メモを取る",
+  "spoke quickly": "早口で話す",
+  "seems really supportive": "協力的",
+  "skipped breakfast": "朝食を抜く",
+  "went to": "〜に行く",
+  "walked back to": "歩いて戻る",
+  "fell asleep": "寝落ちする",
+  "get soaked": "ずぶ濡れ",
+  "getting dark": "暗くなる",
+  "feel relieved": "ほっとする",
+  "smelled like": "〜の香り",
+  "discuss this later": "後で話し合う",
+  "works perfectly for me": "都合がいい",
+  "behind schedule": "予定より遅れ",
 };
 
 const MAX_GLOSS_LEN = 11;
@@ -182,20 +261,41 @@ function finalizeGloss(s) {
   return t.slice(0, MAX_GLOSS_LEN);
 }
 
+function wordCountDe(row) {
+  return wordCount(String(row.de ?? "").replace(/[.?!]+$/, ""));
+}
+
+function isEmbeddedCore(row, core) {
+  return wordCountDe(row) > wordCount(core) + 1;
+}
+
 export function minimalCoreJp(row) {
   const core = String(row.core ?? "").trim();
   const cL = core.toLowerCase();
-  if (MANUAL[cL]) return MANUAL[cL];
+  if (MANUAL[cL]) return scrubGloss(core, MANUAL[cL]);
 
   const hint = String(row.hint ?? "").trim();
   if (hint.includes("→")) {
     const tail = hint.split("→").pop().trim();
-    if (tail.length <= 12) return tail;
+    const scrubbed = scrubGloss(core, tail);
+    if (scrubbed) return scrubbed;
   }
 
-  let s = stripLeadContext(polishJp(row.jp));
+  const embedded = isEmbeddedCore(row, core);
+  const fullJp = polishJp(row.jp);
+
+  if (!embedded && wordCountDe(row) <= 4) {
+    return scrubGloss(core, extractPredicate(fullJp));
+  }
+
+  let s = stripLeadContext(fullJp);
   s = extractPredicate(s);
   s = toDictVerb(s);
+
+  if (embedded && (s === fullJp || fullJp.includes(s) && s.length >= fullJp.length * 0.6)) {
+    const m = s.match(/([ぁ-んァ-ヶー一-龯]{2,8}(?:する|できる|いる|ある|過ぎる|過ぎた|なる|なった))$/u);
+    if (m) s = m[1];
+  }
 
   if (s.length > 11) {
     s = s.replace(/^の/, "");
@@ -203,12 +303,7 @@ export function minimalCoreJp(row) {
     s = toDictVerb(s);
   }
 
-  if (s.length > 12) {
-    const m = s.match(/([ぁ-んァ-ヶー一-龯]{2,6}(?:する|した|できる|いる|ある|ない))/);
-    if (m) s = m[1];
-  }
-
-  return finalizeGloss(s);
+  return scrubGloss(core, s);
 }
 
 function main() {
@@ -218,7 +313,11 @@ function main() {
     const core = String(r.core ?? "").trim();
     if (!core) continue;
     const key = core.toLowerCase();
-    if (!glossary[key]) glossary[key] = minimalCoreJp(r);
+    const g = minimalCoreJp(r);
+    if (!glossary[key]) glossary[key] = g;
+  }
+  for (const [k, v] of Object.entries(glossary)) {
+    glossary[k] = scrubGloss(k, v);
   }
   const out = path.join(root, "data/core-jp-glossary.json");
   fs.writeFileSync(out, JSON.stringify(glossary, null, 2) + "\n");

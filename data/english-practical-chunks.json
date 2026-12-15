@@ -6,14 +6,14 @@
     "pattern": "wake [人] up at [時刻]",
     "hint": "wake up at 7 → 7時に起こす",
     "biz": false,
-    "coreJp": "7時に起こす"
+    "coreJp": "起こす"
   },
   {
     "de": "I landed in Tokyo this morning.",
     "jp": "今朝、東京に到着しました。",
     "core": "landed in",
     "biz": false,
-    "coreJp": "東京に到着しする"
+    "coreJp": "〜に到着する"
   },
   {
     "de": "take my time",
@@ -29,14 +29,14 @@
     "core": "first day at work",
     "pattern": "my first day at [場所]",
     "biz": false,
-    "coreJp": "職場での初日は長く感じた"
+    "coreJp": "初日"
   },
   {
     "de": "a quick self-introduction",
     "jp": "簡単な自己紹介",
     "core": "self-introduction",
     "biz": true,
-    "coreJp": "簡単な自己紹介"
+    "coreJp": "自己紹介"
   },
   {
     "de": "The train was packed with commuters.",
@@ -51,7 +51,7 @@
     "jp": "駅の近くで道に迷った。",
     "core": "got lost",
     "biz": false,
-    "coreJp": "駅の近くで道に迷った"
+    "coreJp": "道に迷う"
   },
   {
     "de": "get used to it",
@@ -67,14 +67,14 @@
     "core": "showed me to",
     "pattern": "show [人] to [場所]",
     "biz": false,
-    "coreJp": "私を席に案内してくれた"
+    "coreJp": "案内する"
   },
   {
     "de": "jet lag kicked in",
     "jp": "時差ぼけが出てきた",
     "core": "kicked in",
     "biz": false,
-    "coreJp": "時差ぼけが出てきた"
+    "coreJp": "効く"
   },
   {
     "de": "Please send me the agenda today.",
@@ -82,28 +82,28 @@
     "core": "send me the agenda",
     "pattern": "send [人] [物]",
     "biz": true,
-    "coreJp": "中に議題を送って"
+    "coreJp": "議題を送る"
   },
   {
     "de": "I forgot my security badge again.",
     "jp": "またセキュリティバッジを忘れた。",
     "core": "forgot my",
     "biz": false,
-    "coreJp": "セキュリティバッジを忘れ"
+    "coreJp": "〜を忘れる"
   },
   {
     "de": "check my inbox",
     "jp": "受信箱を確認する",
     "core": "check my inbox",
     "biz": false,
-    "coreJp": "受信箱を確認する"
+    "coreJp": "受信箱を確認"
   },
   {
     "de": "The Wi-Fi password is on the wall.",
     "jp": "Wi-Fiのパスワードは壁に貼ってある。",
     "core": "is on the wall",
     "biz": false,
-    "coreJp": "は壁に貼ってある"
+    "coreJp": "壁に貼る"
   },
   {
     "de": "a long commute",
@@ -118,7 +118,7 @@
     "core": "introduce you to",
     "pattern": "introduce [人] to [人]",
     "biz": false,
-    "coreJp": "皆さんにご紹介します"
+    "coreJp": "紹介する"
   },
   {
     "de": "She walked me through the process.",
@@ -127,7 +127,7 @@
     "pattern": "walk [人] through [物事]",
     "hint": "walk me through → 順を追って説明する",
     "biz": true,
-    "coreJp": "順を追って説明する"
+    "coreJp": "順に説明"
   },
   {
     "de": "bow and say hello",
@@ -141,14 +141,14 @@
     "jp": "緊張したがワクワクもした。",
     "core": "nervous but excited",
     "biz": false,
-    "coreJp": "緊張したがワクワクもする"
+    "coreJp": "緊張とワクワク"
   },
   {
     "de": "the elevator was full",
     "jp": "エレベーターは満員だった",
     "core": "was full",
     "biz": false,
-    "coreJp": "エレベーターは満員"
+    "coreJp": "満員"
   },
   {
     "de": "We have a team meeting at ten.",
@@ -156,7 +156,7 @@
     "core": "team meeting at",
     "pattern": "have a meeting at [時刻]",
     "biz": true,
-    "coreJp": "チームミーティングがあり"
+    "coreJp": "〜時に会議"
   },
   {
     "de": "I took notes during the meeting.",
@@ -164,7 +164,7 @@
     "core": "took notes",
     "pattern": "take notes during [場面]",
     "biz": false,
-    "coreJp": "会議中にメモを取った"
+    "coreJp": "メモを取る"
   },
   {
     "de": "share their progress",
@@ -179,7 +179,7 @@
     "jp": "皆さん早口だが丁寧に話した。",
     "core": "spoke quickly",
     "biz": false,
-    "coreJp": "だが丁寧に話する"
+    "coreJp": "早口で話す"
   },
   {
     "de": "ask for help",
@@ -193,7 +193,7 @@
     "jp": "上司はとても協力的に見える。",
     "core": "seems really supportive",
     "biz": false,
-    "coreJp": "とても協力的に見える"
+    "coreJp": "協力的"
   },
   {
     "de": "catch up on emails",
@@ -208,7 +208,7 @@
     "jp": "時間を節約するため朝食を抜いた。",
     "core": "skipped breakfast",
     "biz": false,
-    "coreJp": "時間を節約する"
+    "coreJp": "朝食を抜く"
   },
   {
     "de": "grab a quick lunch",
@@ -222,7 +222,7 @@
     "jp": "私たちはラーメン屋に行った。",
     "core": "went to",
     "biz": false,
-    "coreJp": "ラーメン屋に行った"
+    "coreJp": "〜に行く"
   },
   {
     "de": "surprisingly large portions",
@@ -252,7 +252,7 @@
     "core": "deadline is",
     "pattern": "the deadline is [日時]",
     "biz": true,
-    "coreJp": "締め切りは来週金曜の午後"
+    "coreJp": "締め切り"
   },
   {
     "de": "stay late to finish",
@@ -266,7 +266,7 @@
     "jp": "少し圧倒される",
     "core": "feel a bit overwhelmed",
     "biz": false,
-    "coreJp": "少し圧倒される"
+    "coreJp": "圧倒される"
   },
   {
     "de": "Can you review my draft?",
@@ -274,14 +274,14 @@
     "core": "review my draft",
     "pattern": "review [人]'s [書類]",
     "biz": true,
-    "coreJp": "私の草稿を確認する"
+    "coreJp": "草稿を確認"
   },
   {
     "de": "I walked back to my hotel.",
     "jp": "ホテルまで歩いて戻った。",
     "core": "walked back to",
     "biz": false,
-    "coreJp": "ホテルまで歩いて戻った"
+    "coreJp": "歩いて戻る"
   },
   {
     "de": "order from a vending machine",
@@ -295,14 +295,14 @@
     "jp": "ソファで寝落ちした。",
     "core": "fell asleep",
     "biz": false,
-    "coreJp": "ソファで寝落ちする"
+    "coreJp": "寝落ちする"
   },
   {
     "de": "set an early alarm",
     "jp": "早めにアラームをセットする",
     "core": "set an early alarm",
     "biz": false,
-    "coreJp": "アラームをセットする"
+    "coreJp": "アラームをセット"
   },
   {
     "de": "Tuesday brought a heavy rain.",
@@ -326,35 +326,35 @@
     "pattern": "look forward to [-ing]",
     "hint": "look forward to hearing → 連絡を楽しみに待つ",
     "biz": true,
-    "coreJp": "連絡を楽しみに待つ"
+    "coreJp": "返信を楽しみに"
   },
   {
     "de": "get soaked in the rain",
     "jp": "雨でずぶ濡れになる",
     "core": "get soaked",
     "biz": false,
-    "coreJp": "雨でずぶ濡れになる"
+    "coreJp": "ずぶ濡れ"
   },
   {
     "de": "A kind stranger shared her umbrella.",
     "jp": "親切な人が傘に入れてくれた。",
     "core": "shared her umbrella",
     "biz": false,
-    "coreJp": "親切な人が傘に入れてくれ"
+    "coreJp": "傘を分けてくれる"
   },
   {
     "de": "We reached the client's office early.",
     "jp": "私たちは早めに取引先に着いた。",
     "core": "reached the client's office",
     "biz": true,
-    "coreJp": "取引先に着いた"
+    "coreJp": "取引先に着く"
   },
   {
     "de": "exchange business cards",
     "jp": "名刺を交換する",
     "core": "exchange business cards",
     "biz": true,
-    "coreJp": "名刺を交換する"
+    "coreJp": "名刺交換"
   },
   {
     "de": "bow slightly and smile",
@@ -369,7 +369,7 @@
     "core": "gave a short presentation",
     "pattern": "give a presentation on [話題]",
     "biz": true,
-    "coreJp": "短いプレゼンをする"
+    "coreJp": "プレゼンする"
   },
   {
     "de": "answer follow-up questions",
@@ -384,7 +384,7 @@
     "core": "asked to join",
     "pattern": "be asked to [動詞]",
     "biz": false,
-    "coreJp": "彼らに加わるよう頼まれた"
+    "coreJp": "加わるよう頼まれる"
   },
   {
     "de": "agree to meet again",
@@ -392,7 +392,7 @@
     "core": "agree to meet",
     "pattern": "agree to [動詞]",
     "biz": false,
-    "coreJp": "会うことに合意する"
+    "coreJp": "会うことに合意"
   },
   {
     "de": "for the first time in years",
@@ -422,14 +422,14 @@
     "jp": "もう暗くなりかけていた。",
     "core": "getting dark",
     "biz": false,
-    "coreJp": "もう暗くなりかけていた"
+    "coreJp": "暗くなる"
   },
   {
     "de": "The streets were lit with lanterns.",
     "jp": "通りは提灯で灯されていた。",
     "core": "lit with",
     "biz": false,
-    "coreJp": "通りは提灯で灯されていた"
+    "coreJp": "〜で灯る"
   },
   {
     "de": "stop by a convenience store",
@@ -472,7 +472,7 @@
     "jp": "以前の日課が恋しい",
     "core": "miss my old routine",
     "biz": false,
-    "coreJp": "以前の日課が恋しい"
+    "coreJp": "恋しい"
   },
   {
     "de": "take a hot bath",
@@ -493,14 +493,14 @@
     "jp": "水曜はそれほど大変ではなかった。",
     "core": "less stressful",
     "biz": false,
-    "coreJp": "それほど大変ではなかった"
+    "coreJp": "大変じゃない"
   },
   {
     "de": "finish the report early",
     "jp": "報告書を早めに終える",
     "core": "finish the report",
     "biz": true,
-    "coreJp": "報告書を早めに終える"
+    "coreJp": "報告書を終える"
   },
   {
     "de": "double-check the numbers",
@@ -570,14 +570,14 @@
     "jp": "お待ちいただきありがとうございます。",
     "core": "your patience",
     "biz": true,
-    "coreJp": "お待ちいただき"
+    "coreJp": "お待ちいただく"
   },
   {
     "de": "I appreciate your quick reply.",
     "jp": "早いご返信に感謝します。",
     "core": "quick reply",
     "biz": true,
-    "coreJp": "早いご返信に感謝します"
+    "coreJp": "早い返信"
   },
   {
     "de": "Please let me know soon.",
@@ -606,7 +606,7 @@
     "jp": "これは後で話し合うべきです。",
     "core": "discuss this later",
     "biz": true,
-    "coreJp": "これは後で話し合うべき"
+    "coreJp": "後で話し合う"
   },
   {
     "de": "send the file shortly",
@@ -628,7 +628,7 @@
     "jp": "ようやくほっとする",
     "core": "feel relieved",
     "biz": false,
-    "coreJp": "ようやくほっとする"
+    "coreJp": "ほっとする"
   },
   {
     "de": "treat myself to dessert",
@@ -650,7 +650,7 @@
     "jp": "桜の木は葉がなかった。",
     "core": "were bare",
     "biz": false,
-    "coreJp": "桜の木は葉がなかった"
+    "coreJp": "なかった"
   },
   {
     "de": "take a long walk",
@@ -678,7 +678,7 @@
     "jp": "信号機が故障した",
     "core": "broke down",
     "biz": false,
-    "coreJp": "信号機が故障する"
+    "coreJp": "故障した"
   },
   {
     "de": "wait on the platform",
@@ -766,7 +766,7 @@
     "jp": "週末の小旅行を計画する",
     "core": "weekend getaway",
     "biz": false,
-    "coreJp": "週末の小旅行を計画する"
+    "coreJp": "末の小旅行を計画する"
   },
   {
     "de": "lighter than expected",
@@ -796,7 +796,7 @@
     "jp": "取引先はとても満足そうだった。",
     "core": "seemed very pleased",
     "biz": false,
-    "coreJp": "取引先はとても満足そう"
+    "coreJp": "とても満足そう"
   },
   {
     "de": "I breathed a sigh of relief.",
@@ -846,14 +846,14 @@
     "jp": "予定より遅くまで外にいた。",
     "core": "later than planned",
     "biz": false,
-    "coreJp": "予定より遅くまで外にいた"
+    "coreJp": "予定より遅く"
   },
   {
     "de": "I missed the last train.",
     "jp": "終電を逃した。",
     "core": "missed the last train",
     "biz": false,
-    "coreJp": "終電を逃する"
+    "coreJp": "終電を逃した"
   },
   {
     "de": "take a taxi home",
@@ -876,14 +876,14 @@
     "jp": "土曜日はついに休みの日だった。",
     "core": "day off",
     "biz": false,
-    "coreJp": "土曜日はついに休みの日"
+    "coreJp": "ついに休みの日"
   },
   {
     "de": "sleep in on weekends",
     "jp": "週末は朝寝坊する",
     "core": "sleep in",
     "biz": false,
-    "coreJp": "週末は朝寝坊する"
+    "coreJp": "朝寝坊する"
   },
   {
     "de": "do some laundry first",
@@ -898,7 +898,7 @@
     "core": "decided to visit",
     "pattern": "decide to [動詞]",
     "biz": false,
-    "coreJp": "鎌倉に行くことにする"
+    "coreJp": "〜に行くと決める"
   },
   {
     "de": "buy a day pass",
@@ -913,7 +913,7 @@
     "core": "took an hour",
     "pattern": "It takes [時間] to [動詞]",
     "biz": false,
-    "coreJp": "電車で1時間かかった"
+    "coreJp": "〜時間かかる"
   },
   {
     "de": "I watched the scenery pass.",
@@ -943,7 +943,7 @@
     "core": "smelled like",
     "pattern": "smell like [名詞]",
     "biz": false,
-    "coreJp": "空気はお香の香りがする"
+    "coreJp": "〜の香り"
   },
   {
     "de": "make a quiet wish",
@@ -971,7 +971,7 @@
     "jp": "お菓子は作りたてだった。",
     "core": "freshly made",
     "biz": false,
-    "coreJp": "お菓子は作りたて"
+    "coreJp": "作りたて"
   },
   {
     "de": "find a seat by the window",
@@ -1006,7 +1006,7 @@
     "jp": "波の音はとても穏やかだった。",
     "core": "sounded so calm",
     "biz": false,
-    "coreJp": "波の音はとても穏やか"
+    "coreJp": "とても穏やか"
   },
   {
     "de": "I forgot my worries completely.",
@@ -1027,7 +1027,7 @@
     "jp": "主人が温かく迎えてくれた。",
     "core": "welcomed us warmly",
     "biz": false,
-    "coreJp": "主人が温かく迎えてくれた"
+    "coreJp": "温かく迎える"
   },
   {
     "de": "Dinner was served at six.",
@@ -1035,7 +1035,7 @@
     "core": "served at six",
     "pattern": "be served at [時刻]",
     "biz": false,
-    "coreJp": "夕食は6時に出された"
+    "coreJp": "〜時に出る"
   },
   {
     "de": "try local seafood",
@@ -1049,7 +1049,7 @@
     "jp": "全く新しいものを味わった。",
     "core": "totally new",
     "biz": false,
-    "coreJp": "全く新しいものを味わった"
+    "coreJp": "初めての味"
   },
   {
     "de": "We soaked in the hot spring.",
@@ -1063,14 +1063,14 @@
     "jp": "筋肉がやっとほぐれた。",
     "core": "finally relaxed",
     "biz": false,
-    "coreJp": "筋肉がやっとほぐれた"
+    "coreJp": "やっとほぐれた"
   },
   {
     "de": "Sunday morning was peaceful.",
     "jp": "日曜の朝は穏やかだった。",
     "core": "was peaceful",
     "biz": false,
-    "coreJp": "日曜の朝は穏やか"
+    "coreJp": "穏やか"
   },
   {
     "de": "We checked out at ten.",
@@ -1078,7 +1078,7 @@
     "core": "checked out at",
     "pattern": "check out at [時刻]",
     "biz": false,
-    "coreJp": "チェックアウト"
+    "coreJp": "〜にチェックアウト"
   },
   {
     "de": "I bought small souvenirs.",
@@ -1099,28 +1099,28 @@
     "jp": "東京に戻る",
     "core": "head back to",
     "biz": false,
-    "coreJp": "東京に戻る"
+    "coreJp": "〜に戻る"
   },
   {
     "de": "The return train was crowded.",
     "jp": "帰りの電車は混んでいた。",
     "core": "was crowded",
     "biz": false,
-    "coreJp": "帰りの電車は混んでいた"
+    "coreJp": "混んでいた"
   },
   {
     "de": "I dozed off for a while.",
     "jp": "しばらくうたた寝した。",
     "core": "dozed off",
     "biz": false,
-    "coreJp": "しばらくうたた寝する"
+    "coreJp": "しばらくうたた寝した"
   },
   {
     "de": "Sunday night felt oddly quiet.",
     "jp": "日曜の夜は妙に静かだった。",
     "core": "oddly quiet",
     "biz": false,
-    "coreJp": "日曜の夜は妙に静か"
+    "coreJp": "妙に静か"
   },
   {
     "de": "get ready for Monday",
@@ -1142,28 +1142,28 @@
     "jp": "早めにカバンを準備する",
     "core": "pack my bag",
     "biz": false,
-    "coreJp": "カバンを準備する"
+    "coreJp": "早めにカバンを準備する"
   },
   {
     "de": "My second week started smoothly.",
     "jp": "2週目は順調に始まった。",
     "core": "started smoothly",
     "biz": false,
-    "coreJp": "2週目は順調に始まった"
+    "coreJp": "順調に始まった"
   },
   {
     "de": "I recognized several faces.",
     "jp": "何人かの顔を見覚えていた。",
     "core": "recognized several faces",
     "biz": false,
-    "coreJp": "見覚えがある"
+    "coreJp": "ある"
   },
   {
     "de": "say good morning to everyone",
     "jp": "全員におはようと言う",
     "core": "good morning to",
     "biz": false,
-    "coreJp": "全員におはようと言う"
+    "coreJp": "ようと言う"
   },
   {
     "de": "I joined the morning briefing.",
@@ -1177,7 +1177,7 @@
     "jp": "先週の結果を見直した。",
     "core": "last week's results",
     "biz": true,
-    "coreJp": "先週の結果を見直する"
+    "coreJp": "先週の結果を見直した"
   },
   {
     "de": "set clear priorities",
@@ -1192,7 +1192,7 @@
     "core": "in charge of",
     "pattern": "be in charge of [業務]",
     "biz": true,
-    "coreJp": "これは私が担当"
+    "coreJp": "担当"
   },
   {
     "de": "Please keep me posted.",
@@ -1207,7 +1207,7 @@
     "jp": "少し予定より遅れています。",
     "core": "behind schedule",
     "biz": true,
-    "coreJp": "少し予定より遅れている"
+    "coreJp": "予定より遅れ"
   },
   {
     "de": "meet the deadline",
@@ -1222,7 +1222,7 @@
     "core": "take care of",
     "pattern": "take care of [件]",
     "biz": true,
-    "coreJp": "私が対応します"
+    "coreJp": "対応します"
   },
   {
     "de": "Can I get your feedback?",
@@ -1244,7 +1244,7 @@
     "jp": "小さなアパートを片付ける",
     "core": "tidy my",
     "biz": false,
-    "coreJp": "小さなアパートを片付ける"
+    "coreJp": "片付ける"
   },
   {
     "de": "take out the trash",
@@ -1258,14 +1258,14 @@
     "jp": "ゴミの分別ルールは厳しい。",
     "core": "rules are strict",
     "biz": false,
-    "coreJp": "分別ルールは厳しい"
+    "coreJp": "厳しい"
   },
   {
     "de": "I sorted everything carefully.",
     "jp": "すべて丁寧に分別した。",
     "core": "sorted everything",
     "biz": false,
-    "coreJp": "すべて丁寧に分別する"
+    "coreJp": "すべて丁寧に分別した"
   },
   {
     "de": "learn the local customs",
@@ -1337,7 +1337,7 @@
     "core": "leave home by",
     "pattern": "leave home by [時刻]",
     "biz": false,
-    "coreJp": "8時までに家を出る"
+    "coreJp": "〜までに出る"
   },
   {
     "de": "The route never changes much.",
@@ -1372,7 +1372,7 @@
     "jp": "声に出して話す練習をする",
     "core": "out loud",
     "biz": false,
-    "coreJp": "声に出して話す練習をする"
+    "coreJp": "声に出す"
   },
   {
     "de": "I wrote down new phrases.",
@@ -1387,14 +1387,14 @@
     "jp": "寝る前にそれらを復習する",
     "core": "before bed",
     "biz": false,
-    "coreJp": "寝る前にそれらを復習する"
+    "coreJp": "寝る前に"
   },
   {
     "de": "It really improves my confidence.",
     "jp": "自信が本当に高まる。",
     "core": "improves my confidence",
     "biz": false,
-    "coreJp": "自信が本当に高まる"
+    "coreJp": "本当に高まる"
   },
   {
     "de": "meet a friend for coffee",
@@ -1410,7 +1410,7 @@
     "core": "caught up",
     "pattern": "catch up with [人]",
     "biz": false,
-    "coreJp": "何時間も近況を話する"
+    "coreJp": "何時間も近況を話した"
   },
   {
     "de": "She asked about my job.",
@@ -1424,7 +1424,7 @@
     "jp": "彼女にすべて正直に話した。",
     "core": "told her honestly",
     "biz": false,
-    "coreJp": "彼女にすべて正直に話する"
+    "coreJp": "正直に話す"
   },
   {
     "de": "share a funny story",
@@ -1438,7 +1438,7 @@
     "jp": "涙が出るまで笑った。",
     "core": "laughed until",
     "biz": false,
-    "coreJp": "涙が出るまで笑った"
+    "coreJp": "出るまで笑った"
   },
   {
     "de": "talk it over",
@@ -1453,35 +1453,35 @@
     "core": "grateful for",
     "pattern": "be grateful for [名詞]",
     "biz": false,
-    "coreJp": "彼女の助言に感謝している"
+    "coreJp": "感謝する"
   },
   {
     "de": "book a table for two",
     "jp": "2人分の席を予約する",
     "core": "book a table",
     "biz": false,
-    "coreJp": "2人分の席を予約する"
+    "coreJp": "人分の席を予約する"
   },
   {
     "de": "The restaurant was fully booked.",
     "jp": "そのレストランは満席だった。",
     "core": "fully booked",
     "biz": false,
-    "coreJp": "そのレストランは満席"
+    "coreJp": "満席"
   },
   {
     "de": "We waited about twenty minutes.",
     "jp": "20分ほど待った。",
     "core": "waited about",
     "biz": false,
-    "coreJp": "20分ほど待った"
+    "coreJp": "〜ほど待つ"
   },
   {
     "de": "The staff were incredibly friendly.",
     "jp": "スタッフはとても親切だった。",
     "core": "incredibly friendly",
     "biz": false,
-    "coreJp": "スタッフはとても親切"
+    "coreJp": "とても親切"
   },
   {
     "de": "try a new dish",
@@ -1496,7 +1496,7 @@
     "core": "worth the wait",
     "pattern": "be worth [名詞]",
     "biz": false,
-    "coreJp": "待つだけの価値があった"
+    "coreJp": "あった"
   },
   {
     "de": "pay by credit card",
@@ -1524,7 +1524,7 @@
     "jp": "経費報告書を提出する必要がある。",
     "core": "submit an expense report",
     "biz": true,
-    "coreJp": "報告書を提出する"
+    "coreJp": "ある"
   },
   {
     "de": "ask for approval",
@@ -1560,7 +1560,7 @@
     "jp": "机にコーヒーをこぼした。",
     "core": "spilled coffee",
     "biz": false,
-    "coreJp": "机にコーヒーをこぼする"
+    "coreJp": "机にコーヒーをこぼした"
   },
   {
     "de": "wipe it up quickly",
@@ -1581,7 +1581,7 @@
     "jp": "ITサポートに電話する",
     "core": "IT desk",
     "biz": true,
-    "coreJp": "ITサポートに電話する"
+    "coreJp": "サポートに電話する"
   },
   {
     "de": "They fixed it within minutes.",
@@ -1595,7 +1595,7 @@
     "jp": "ずっと自信がついてきた。",
     "core": "more confident",
     "biz": false,
-    "coreJp": "ずっと自信がついてきた"
+    "coreJp": "ついてきた"
   },
   {
     "de": "find my own rhythm",
@@ -1609,7 +1609,7 @@
     "jp": "数人の友達ができた。",
     "core": "made a few friends",
     "biz": false,
-    "coreJp": "数人の友達ができた"
+    "coreJp": "できた"
   },
   {
     "de": "join a language exchange",
@@ -1623,7 +1623,7 @@
     "jp": "日本語と英語を練習した。",
     "core": "practiced Japanese",
     "biz": false,
-    "coreJp": "日本語と英語を練習する"
+    "coreJp": "日本語と英語を練習した"
   },
   {
     "de": "I corrected her pronunciation gently.",
@@ -1646,7 +1646,7 @@
     "core": "takes time to",
     "pattern": "It takes time to [動詞]",
     "biz": false,
-    "coreJp": "慣れるには時間がかかる"
+    "coreJp": "かかる"
   },
   {
     "de": "I'm slowly getting the hang of it.",
@@ -1668,7 +1668,7 @@
     "jp": "天気が急に寒くなった。",
     "core": "turned colder",
     "biz": false,
-    "coreJp": "天気が急に寒くなった"
+    "coreJp": "急に寒くなった"
   },
   {
     "de": "wear a warm coat",
@@ -1711,7 +1711,7 @@
     "jp": "すべてが少し魔法のようだった。",
     "core": "a bit magical",
     "biz": false,
-    "coreJp": "すべてが少し魔法のよう"
+    "coreJp": "少し魔法のよう"
   },
   {
     "de": "book a ticket home",
@@ -1778,7 +1778,7 @@
     "core": "couldn't have done it without",
     "pattern": "couldn't have done it without [人]",
     "biz": false,
-    "coreJp": "あなたなしでは無理"
+    "coreJp": "無理"
   },
   {
     "de": "reach out anytime",
@@ -1801,21 +1801,21 @@
     "jp": "飛行機は順調に離陸した。",
     "core": "took off",
     "biz": false,
-    "coreJp": "飛行機は順調に離陸する"
+    "coreJp": "順調に離陸した"
   },
   {
     "de": "I looked down at Tokyo.",
     "jp": "眼下の東京を見下ろした。",
     "core": "looked down at",
     "biz": false,
-    "coreJp": "眼下の東京を見下ろする"
+    "coreJp": "見下ろす"
   },
   {
     "de": "The city glowed below me.",
     "jp": "街は眼下で輝いていた。",
     "core": "glowed below",
     "biz": false,
-    "coreJp": "街は眼下で輝いていた"
+    "coreJp": "眼下で輝いていた"
   },
   {
     "de": "feel grateful and nostalgic",
@@ -1829,7 +1829,7 @@
     "jp": "あっという間だった。",
     "core": "went by",
     "biz": false,
-    "coreJp": "あっという間"
+    "coreJp": "過ぎる"
   },
   {
     "de": "I can't wait to return.",
@@ -1837,7 +1837,7 @@
     "core": "can't wait to",
     "pattern": "can't wait to [動詞]",
     "biz": false,
-    "coreJp": "るのが待ちきれない"
+    "coreJp": "待ちきれない"
   },
   {
     "de": "What a memorable first week!",
@@ -1851,7 +1851,7 @@
     "jp": "スーツケースを片付ける時間だ。",
     "core": "unpack my suitcase",
     "biz": false,
-    "coreJp": "スーツケースを片付ける時"
+    "coreJp": "荷物を片付ける"
   },
   {
     "de": "get back into routine",
@@ -1881,7 +1881,7 @@
     "core": "free after",
     "pattern": "be free after [時刻]",
     "biz": false,
-    "coreJp": "6時以降なら空いている"
+    "coreJp": "以降空いている"
   },
   {
     "de": "pick a good place",
@@ -1911,7 +1911,7 @@
     "core": "works perfectly for me",
     "pattern": "That works for [人]",
     "biz": false,
-    "coreJp": "私にはちょうど良い"
+    "coreJp": "いい"
   },
   {
     "de": "I'm running a few minutes late.",
@@ -1962,7 +1962,7 @@
     "jp": "すべての選択肢を検討する",
     "core": "consider all the options",
     "biz": true,
-    "coreJp": "すべての選択肢を検討する"
+    "coreJp": "選択肢を検討"
   },
   {
     "de": "We need more time to decide.",
@@ -1991,7 +1991,7 @@
     "jp": "毎日何か新しいことがある。",
     "core": "brings something new",
     "biz": false,
-    "coreJp": "毎日何か新しいことがある"
+    "coreJp": "ある"
   },
   {
     "de": "push myself a little",
@@ -2065,14 +2065,14 @@
     "jp": "課題に正面から立ち向かう",
     "core": "head on",
     "biz": false,
-    "coreJp": "課題に正面から立ち向かう"
+    "coreJp": "立ち向かう"
   },
   {
     "de": "I stayed calm under pressure.",
     "jp": "プレッシャーの中でも冷静だった。",
     "core": "under pressure",
     "biz": false,
-    "coreJp": "プレッシャーの中でも冷静"
+    "coreJp": "冷静さ"
   },
   {
     "de": "Teamwork made a big difference.",
@@ -2126,7 +2126,7 @@
     "jp": "忙しいと時間があっという間に過ぎる。",
     "core": "Time flies",
     "biz": false,
-    "coreJp": "時間が過ぎる"
+    "coreJp": "過ぎる"
   },
   {
     "de": "I'll see you tomorrow morning.",
@@ -2154,7 +2154,7 @@
     "jp": "長いけれどやりがいのある一日だった。",
     "core": "long but rewarding",
     "biz": false,
-    "coreJp": "やりがいがある"
+    "coreJp": "ある"
   },
   {
     "de": "Tomorrow is another chance.",

@@ -4,7 +4,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { minimalCoreJp } from "./generate-core-jp-glossary.mjs";
+import { minimalCoreJp, scrubGloss } from "./generate-core-jp-glossary.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -64,11 +64,11 @@ function loadGrammarGlossary() {
 
 const GRAMMAR = loadGrammarGlossary();
 
-/** @type {Record<string, string>} */
-let byCore = {};
 const glossPath = path.join(root, "data/core-jp-glossary.json");
-if (fs.existsSync(glossPath)) {
-  byCore = JSON.parse(fs.readFileSync(glossPath, "utf8"));
+
+function loadByCore() {
+  if (!fs.existsSync(glossPath)) return {};
+  return JSON.parse(fs.readFileSync(glossPath, "utf8"));
 }
 
 const CORE_GLOSS = new Map(
@@ -126,30 +126,27 @@ if (fs.existsSync(ovPath)) {
   byDe = JSON.parse(fs.readFileSync(ovPath, "utf8"));
 }
 
+function finish(core, gloss) {
+  const g = scrubGloss(core, gloss);
+  return g || "";
+}
+
 export function resolveCoreJp(row) {
-  if (row.coreJp && String(row.coreJp).trim()) return String(row.coreJp).trim();
-  const hint = String(row.hint ?? "").trim();
-  if (hint.includes("→")) {
-    const m = hint.split("→").pop().trim();
-    if (m) return m;
-  }
   const de = String(row.de ?? "").replace(/[.?!]+$/, "").trim();
   const jp = String(row.jp ?? "").trim();
   const core = String(row.core ?? "").trim();
   if (!core) return "";
 
-  if (byDe[de]) return byDe[de];
-
-  const deL = de.toLowerCase();
   const cL = core.toLowerCase();
-
-  if (byCore[cL]) return byCore[cL];
-  if (CORE_GLOSS.has(cL)) return CORE_GLOSS.get(cL);
-  if (GRAMMAR.has(cL)) return GRAMMAR.get(cL);
+  const byCore = loadByCore();
+  if (byCore[cL]) return finish(core, byCore[cL]);
+  if (byDe[de]) return finish(core, byDe[de]);
+  if (CORE_GLOSS.has(cL)) return finish(core, CORE_GLOSS.get(cL));
+  if (GRAMMAR.has(cL)) return finish(core, GRAMMAR.get(cL));
 
   for (const [en, jpG] of GRAMMAR) {
-    if (en.length >= 4 && cL.includes(en)) return jpG;
+    if (en.length >= 4 && cL.includes(en)) return finish(core, jpG);
   }
 
-  return minimalCoreJp({ ...row, de, jp, core }) || "";
+  return finish(core, minimalCoreJp({ ...row, de, jp, core })) || "";
 }

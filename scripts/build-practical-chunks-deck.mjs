@@ -79,7 +79,12 @@ function main() {
     if (w.coreJp) x += `, coreJp: "${esc(w.coreJp)}"`;
     return x;
   };
+  const glossPath = path.join(root, "data/core-jp-glossary.json");
+  const glossRaw = fs.existsSync(glossPath)
+    ? JSON.stringify(JSON.parse(fs.readFileSync(glossPath, "utf8")))
+    : "{}";
   let js = `window.PRACTICAL_CHUNKS_QUIZ_META = { deckRevision: "${DECK_REVISION}", deckLayout: "story_chunks", cardCount: ${flat.length}, chunksPerLevel: ${CHUNKS_PER_LEVEL} };\n`;
+  js += `window.PRACTICAL_CHUNKS_CORE_JP_GLOSSARY = ${glossRaw};\n`;
   js += "window.PRACTICAL_CHUNKS_QUIZ_WORDS = [\n";
   for (const w of flat) {
     js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}"${extraFields(w)} },\n`;
