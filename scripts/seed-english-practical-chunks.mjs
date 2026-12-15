@@ -4,12 +4,14 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { execSync } from "child_process";
 import { resolveCoreJp } from "./core-jp-resolve.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const src = path.join(root, "data/story-chunks.json");
 const out = path.join(root, "data/english-practical-chunks.json");
 
+execSync("node scripts/generate-core-jp-glossary.mjs", { cwd: root, stdio: "inherit" });
 const chunks = JSON.parse(fs.readFileSync(src, "utf8"));
 const enriched = chunks.map((row) => {
   const coreJp = resolveCoreJp(row);

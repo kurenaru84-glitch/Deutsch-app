@@ -4,6 +4,7 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { minimalCoreJp } from "./generate-core-jp-glossary.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -62,6 +63,13 @@ function loadGrammarGlossary() {
 }
 
 const GRAMMAR = loadGrammarGlossary();
+
+/** @type {Record<string, string>} */
+let byCore = {};
+const glossPath = path.join(root, "data/core-jp-glossary.json");
+if (fs.existsSync(glossPath)) {
+  byCore = JSON.parse(fs.readFileSync(glossPath, "utf8"));
+}
 
 const CORE_GLOSS = new Map(
   Object.entries({
@@ -134,12 +142,8 @@ export function resolveCoreJp(row) {
 
   const deL = de.toLowerCase();
   const cL = core.toLowerCase();
-  const deW = wordCount(de);
-  const cW = wordCount(core);
 
-  if (deL === cL) return jp;
-  if (deW <= 4 && cW >= deW - 1 && deL.includes(cL)) return jp;
-
+  if (byCore[cL]) return byCore[cL];
   if (CORE_GLOSS.has(cL)) return CORE_GLOSS.get(cL);
   if (GRAMMAR.has(cL)) return GRAMMAR.get(cL);
 
@@ -147,10 +151,5 @@ export function resolveCoreJp(row) {
     if (en.length >= 4 && cL.includes(en)) return jpG;
   }
 
-  if (deW <= 6 && jp.length <= 20) return polishJpFragment(jp);
-
-  const extracted = extractChunkJpFromSentence(jp);
-  if (extracted) return extracted;
-
-  return "";
+  return minimalCoreJp({ ...row, de, jp, core }) || "";
 }
