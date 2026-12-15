@@ -6,6 +6,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { suggestDrillsFromSentence } from "./quiz-drill-suggest.mjs";
 import { filterDrillCards, isAcceptableDrillCard, B2_QUIZ_LEVEL } from "./quiz-drill-quality.mjs";
+import { pickB1FullCard, buildB2ChunkGroup, dedupeCards } from "./quiz-build-layout.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const BUILD_ID_PATH = path.join(root, "data/hamaru-build-id.txt");
@@ -44,6 +45,12 @@ const OVERRIDES = {
 const DRILLS_MANUAL = loadJson("english-quiz-drills.json");
 const DRILLS_AUTO = loadJson("english-quiz-drills-auto.json");
 const DRILLS_BY_JP = { ...DRILLS_AUTO, ...DRILLS_MANUAL };
+const BUILD_CFG = {
+  layout: "legacy",
+  b2FirstLevel: B2_QUIZ_LEVEL,
+  b2MaxChunksPerSentence: 2,
+  ...loadJson("english-quiz-build-config.json"),
+};
 
 function splitChunkString(s) {
   s = s.trim();
@@ -193,7 +200,7 @@ function filterPrimaryCards(cards, levelNum) {
   return kept;
 }
 
-function buildSentenceGroup(s, levelNum) {
+function buildSentenceGroupLegacy(s, levelNum) {
   let primary = cardsFromSentence(s);
   if (primary.length > 1) primary = filterPrimaryCards(primary, levelNum);
   if (primary.length !== 1) return primary;
@@ -214,16 +221,33 @@ function buildSentenceGroup(s, levelNum) {
   drills = filterDrillCards(drills, levelNum, 1);
   if (!drills.length) return primary;
 
-  const group = [fullCard, ...drills];
-  const keys = new Set();
-  const unique = [];
-  for (const card of group) {
-    const key = `${card.de}|${card.jp}`;
-    if (keys.has(key)) continue;
-    keys.add(key);
-    unique.push(card);
+  const group = dedupeCards([fullCard, ...drills]);
+  return group.length >= 2 ? group : primary;
+}
+
+function buildSentenceGroupCefr(s, levelNum) {
+  const primary = cardsFromSentence(s);
+  if (levelNum < BUILD_CFG.b2FirstLevel) {
+    return pickB1FullCard(primary, s, wordCount, normalizeDe);
   }
-  return unique.length >= 2 ? unique : primary;
+  return buildB2ChunkGroup({
+    s,
+    levelNum,
+    primary,
+    overrides: OVERRIDES,
+    drillsByJp: DRILLS_BY_JP,
+    validateCards,
+    validateDrillCards,
+    validateOneCard,
+    normalizeDe,
+    wordCount,
+    b2MaxChunks: BUILD_CFG.b2MaxChunksPerSentence ?? 2,
+  });
+}
+
+function buildSentenceGroup(s, levelNum) {
+  if (BUILD_CFG.layout === "cefr_split") return buildSentenceGroupCefr(s, levelNum);
+  return buildSentenceGroupLegacy(s, levelNum);
 }
 
 function main() {
@@ -272,7 +296,8 @@ function main() {
   fs.writeFileSync(path.join(root, "data/english-daily-business-quiz.csv"), csvLines.join("\n") + "\n");
 
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  let js = `window.DAILY_BUSINESS_QUIZ_META = { sentencesPerLevel: ${SENTENCES_PER_LEVEL}, deckRevision: "${DECK_REVISION}" };\n`;
+  const layout = BUILD_CFG.layout || "legacy";
+  let js = `window.DAILY_BUSINESS_QUIZ_META = { sentencesPerLevel: ${SENTENCES_PER_LEVEL}, deckRevision: "${DECK_REVISION}", deckLayout: "${layout}", b2FirstLevel: ${BUILD_CFG.b2FirstLevel ?? B2_QUIZ_LEVEL} };\n`;
   js += "window.DAILY_BUSINESS_QUIZ_WORDS = [\n";
   for (const w of flat) js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
   js += "];\n";
@@ -286,7 +311,16 @@ function main() {
   fs.writeFileSync(path.join(root, "words-daily-business-quiz.js"), js);
 
   const withDrill = groups.filter((g) => g.length >= 2).length;
-  console.log("Quiz cards:", flat.length, "| levels:", levels.length, "| sentences with drill:", withDrill);
+  console.log(
+    "Quiz cards:",
+    flat.length,
+    "| levels:",
+    levels.length,
+    "| layout:",
+    layout,
+    "| multi-card sentences:",
+    withDrill
+  );
 }
 
 main();
