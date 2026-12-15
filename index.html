@@ -7,8 +7,32 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#1a0a2e">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <script>
+    (function () {
+        var V = '05a1ef8';
+        var KEY = 'hamaru_asset_bundle';
+        try {
+            var prev = localStorage.getItem(KEY);
+            if (prev !== V) {
+                localStorage.setItem(KEY, V);
+                if (prev) {
+                    var u = new URL(location.href);
+                    if (u.searchParams.get('hamaru') !== V) {
+                        u.searchParams.set('hamaru', V);
+                        location.replace(u.pathname + '?' + u.searchParams.toString() + u.hash);
+                        return;
+                    }
+                }
+            }
+        } catch (e) { /* ignore */ }
+    })();
+    </script>
+
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3D05a1ef8%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -927,6 +951,11 @@
         </div>
         <div id="app-title" class="title">DEUTSCH HAMARU</div>
         <div id="app-subtitle" class="subtitle">ドイツ語 単語学習</div>
+        <div id="app-version" class="subtitle" style="font-size:0.62rem;opacity:0.75;margin-top:2px;"></div>
+        <div id="stale-deck-banner" class="hidden" style="margin:8px 10px;padding:10px 12px;border-radius:12px;background:rgba(239,68,68,0.2);border:1px solid #f87171;font-size:0.78rem;font-weight:800;line-height:1.45;">
+            単語データが古い可能性があります（<span id="stale-deck-count">?</span>語）。<br>
+            <button type="button" onclick="forceReloadLatestAssets()" style="margin-top:8px;width:100%;padding:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#ec4899,#a855f7);color:#fff;font-weight:900;">最新版を読み込む</button>
+        </div>
 
         <div class="mode-toggle-container">
             <button id="mode-jp-foreign" class="mode-btn active" onclick="setMode('jp-foreign')">日 ➔ 外国語</button>
@@ -1363,12 +1392,14 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
-<script src="words-daily-business-quiz.js?v=123beda"></script>
+<script src="words-daily-business-quiz.js?v=05a1ef8"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
+    const HAMARU_ASSET_VERSION = '05a1ef8';
+    const STALE_QUIZ_DECK_MIN = 600;
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -2251,7 +2282,35 @@
         return `${parts.length}フォルダ / 全${total}語（${breakdown}）`;
     }
 
+    function forceReloadLatestAssets() {
+        try { localStorage.setItem('hamaru_asset_bundle', HAMARU_ASSET_VERSION); } catch (e) { /* ignore */ }
+        const u = new URL(location.href);
+        u.searchParams.set('hamaru', HAMARU_ASSET_VERSION);
+        u.searchParams.set('_', String(Date.now()));
+        location.replace(u.toString());
+    }
+
+    function refreshStaleDeckBanner() {
+        const banner = document.getElementById('stale-deck-banner');
+        if (!banner) return;
+        const n = window.DAILY_BUSINESS_QUIZ_WORDS?.length ?? 0;
+        const isStale = n >= STALE_QUIZ_DECK_MIN;
+        banner.classList.toggle('hidden', !isStale);
+        const countEl = document.getElementById('stale-deck-count');
+        if (countEl) countEl.innerText = String(n);
+    }
+
+    function refreshAppVersionLabel() {
+        const el = document.getElementById('app-version');
+        if (!el) return;
+        const n = window.DAILY_BUSINESS_QUIZ_WORDS?.length;
+        const deck = typeof n === 'number' ? `${n}語` : '—';
+        el.innerText = `v${HAMARU_ASSET_VERSION} · 英語クイズ ${deck}`;
+    }
+
     function updateMenuUI() {
+        refreshStaleDeckBanner();
+        refreshAppVersionLabel();
         const reviewBtn = document.getElementById('review-stage-btn');
         if (reviewPool.length > 0) {
             reviewBtn.classList.remove('hidden');
