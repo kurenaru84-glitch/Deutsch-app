@@ -1,0 +1,2142 @@
+{
+  "コーヒーが欲しいです。": [
+    {
+      "de": "I'd like",
+      "jp": "コーヒー"
+    },
+    {
+      "de": "some coffee ---",
+      "jp": "〜欲しい"
+    }
+  ],
+  "ここに座っていいですか？": [
+    {
+      "de": "Is it okay",
+      "jp": "こちら"
+    },
+    {
+      "de": "if I sit here ---?",
+      "jp": "〜ですか"
+    }
+  ],
+  "すみません、遅れました。": [
+    {
+      "de": "Sorry",
+      "jp": "すみません"
+    },
+    {
+      "de": "I'm late ---",
+      "jp": "〜遅れました"
+    }
+  ],
+  "また後でね。": [
+    {
+      "de": "See you",
+      "jp": "あとで"
+    },
+    {
+      "de": "later ---",
+      "jp": "〜後でね"
+    }
+  ],
+  "お先に失礼します。": [
+    {
+      "de": "I'm heading out ---",
+      "jp": "〜失礼しする"
+    },
+    {
+      "de": "Good night",
+      "jp": "失礼し"
+    }
+  ],
+  "今日は調子がいいです。": [
+    {
+      "de": "I feel good ---",
+      "jp": "〜調子がいい"
+    },
+    {
+      "de": "today",
+      "jp": "調子がいい"
+    }
+  ],
+  "あまり眠れませんでした。": [
+    {
+      "de": "I didn't sleep ---",
+      "jp": "〜ませんでした"
+    },
+    {
+      "de": "very well",
+      "jp": "ませんでした"
+    }
+  ],
+  "わかりました。": [
+    {
+      "de": "Got it ---",
+      "jp": "わかった"
+    },
+    {
+      "de": "I understand",
+      "jp": "理解した"
+    }
+  ],
+  "お元気ですか？": [
+    {
+      "de": "How are",
+      "jp": "お元気"
+    },
+    {
+      "de": "you ---?",
+      "jp": "お元気ですか"
+    }
+  ],
+  "道に迷いました。": [
+    {
+      "de": "I got ---",
+      "jp": "道に迷った"
+    },
+    {
+      "de": "lost",
+      "jp": "迷いました"
+    }
+  ],
+  "トイレはどこですか？": [
+    {
+      "de": "Where is",
+      "jp": "トイレ"
+    },
+    {
+      "de": "the restroom ---?",
+      "jp": "トイレはどこか"
+    }
+  ],
+  "おすすめは何ですか？": [
+    {
+      "de": "What do you",
+      "jp": "おすすめ"
+    },
+    {
+      "de": "recommend ---?",
+      "jp": "おすすめは何か"
+    }
+  ],
+  "ちょっと確認させてください。": [
+    {
+      "de": "Could I double-check ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "something?",
+      "jp": "確認したいこと"
+    }
+  ],
+  "もう一度言っていただけますか？": [
+    {
+      "de": "Could you say that ---",
+      "jp": "〜だけますか"
+    },
+    {
+      "de": "again, please?",
+      "jp": "だけますか"
+    }
+  ],
+  "すみません、聞こえませんでした。": [
+    {
+      "de": "Sorry",
+      "jp": "すみません"
+    },
+    {
+      "de": "I didn't catch that ---",
+      "jp": "聞こえなかった"
+    }
+  ],
+  "後でメールします。": [
+    {
+      "de": "I'll email you ---",
+      "jp": "メールする"
+    },
+    {
+      "de": "later",
+      "jp": "あとで"
+    }
+  ],
+  "午後3時で大丈夫ですか？": [
+    {
+      "de": "Does 3 p.m",
+      "jp": "お元気"
+    },
+    {
+      "de": "work for you ---?",
+      "jp": "大丈夫"
+    }
+  ],
+  "スケジュールを送ります。": [
+    {
+      "de": "I'll send ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "the schedule",
+      "jp": "スケジュール"
+    }
+  ],
+  "リンクを送りました。": [
+    {
+      "de": "I sent ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "the link",
+      "jp": "リンク"
+    }
+  ],
+  "今日中に終わらせます。": [
+    {
+      "de": "I'll finish it ---",
+      "jp": "〜せする"
+    },
+    {
+      "de": "by today",
+      "jp": "今日中に終わら"
+    }
+  ],
+  "明日までに送ります。": [
+    {
+      "de": "I'll send it ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "by tomorrow",
+      "jp": "明日までに"
+    }
+  ],
+  "オンラインで参加します。": [
+    {
+      "de": "I'll join ---",
+      "jp": "〜に参加する"
+    },
+    {
+      "de": "online",
+      "jp": "オンライン"
+    }
+  ],
+  "一つ確認したいことがあります。": [
+    {
+      "de": "I have ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "a quick question",
+      "jp": "いことがあり"
+    }
+  ],
+  "その件は後で話しましょう。": [
+    {
+      "de": "Let's discuss that",
+      "jp": "あとで"
+    },
+    {
+      "de": "later ---",
+      "jp": "〜後で話しましょう"
+    }
+  ],
+  "議題を確認したいです。": [
+    {
+      "de": "I'd like to ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "go over the agenda",
+      "jp": "議題を確認した"
+    }
+  ],
+  "前回の続きから始めましょう。": [
+    {
+      "de": "Let's pick up",
+      "jp": "こちら"
+    },
+    {
+      "de": "where we left off ---",
+      "jp": "〜始めましょう"
+    }
+  ],
+  "結論から言うと…": [
+    {
+      "de": "To cut to the chase",
+      "jp": "結論から"
+    },
+    {
+      "de": "… ---",
+      "jp": "〜言うと…"
+    }
+  ],
+  "念のため確認ですが…": [
+    {
+      "de": "Just to confirm ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "…",
+      "jp": "め確認ですが…"
+    }
+  ],
+  "それは良い案だと思います。": [
+    {
+      "de": "I think ---",
+      "jp": "〜良い案だと思いする"
+    },
+    {
+      "de": "that's a good idea",
+      "jp": "良い案だと思い"
+    }
+  ],
+  "少し遅れています。": [
+    {
+      "de": "We're running",
+      "jp": "少し遅れ"
+    },
+    {
+      "de": "a bit behind ---",
+      "jp": "遅れている"
+    }
+  ],
+  "チームに相談します。": [
+    {
+      "de": "I'll check ---",
+      "jp": "〜相談しする"
+    },
+    {
+      "de": "with the team",
+      "jp": "相談し"
+    }
+  ],
+  "上司に確認します。": [
+    {
+      "de": "I'll confirm ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "with my manager",
+      "jp": "確認し"
+    }
+  ],
+  "フィードバックをいただけますか？": [
+    {
+      "de": "Could you give me ---",
+      "jp": "〜だけますか"
+    },
+    {
+      "de": "some feedback?",
+      "jp": "だけますか"
+    }
+  ],
+  "お疲れ様でした。": [
+    {
+      "de": "Good work today",
+      "jp": "お疲れ"
+    },
+    {
+      "de": "Thanks ---",
+      "jp": "〜様でした"
+    }
+  ],
+  "今日は外出しています。": [
+    {
+      "de": "I'm out of the office ---",
+      "jp": "〜外出していする"
+    },
+    {
+      "de": "today",
+      "jp": "外出してい"
+    }
+  ],
+  "体調が優れません。": [
+    {
+      "de": "I'm not feeling ---",
+      "jp": "〜ません"
+    },
+    {
+      "de": "well",
+      "jp": "ません"
+    }
+  ],
+  "ご確認ありがとうございます。": [
+    {
+      "de": "Thanks for",
+      "jp": "ご確認あり"
+    },
+    {
+      "de": "checking ---",
+      "jp": "〜を確認する"
+    }
+  ],
+  "では、また明日。": [
+    {
+      "de": "See you",
+      "jp": "明日までに"
+    },
+    {
+      "de": "tomorrow ---",
+      "jp": "〜また明日"
+    }
+  ],
+  "付き合ってくれてありがとう。": [
+    {
+      "de": "Thanks for",
+      "jp": "付き合ってくれ"
+    },
+    {
+      "de": "coming along ---",
+      "jp": "〜てありがとう"
+    }
+  ],
+  "今日はこれで失礼します。": [
+    {
+      "de": "I'll sign off ---",
+      "jp": "〜で失礼しする"
+    },
+    {
+      "de": "for today",
+      "jp": "で失礼し"
+    }
+  ],
+  "〇〇について追記しました。": [
+    {
+      "de": "I added a note ---",
+      "jp": "〜ついて追記しました"
+    },
+    {
+      "de": "about …",
+      "jp": "ついて追記しました"
+    }
+  ],
+  "ご都合の良い時間はありますか？": [
+    {
+      "de": "When would be ---",
+      "jp": "〜ありますか"
+    },
+    {
+      "de": "a good time for you?",
+      "jp": "お元気"
+    }
+  ],
+  "承知しました。対応いたします。": [
+    {
+      "de": "Noted",
+      "jp": "承知しました"
+    },
+    {
+      "de": "I'll handle it ---",
+      "jp": "対応する"
+    }
+  ],
+  "私は猫が大好きです。": [
+    {
+      "de": "I love ---",
+      "jp": "〜猫が大好き"
+    },
+    {
+      "de": "cats",
+      "jp": "猫が大好き"
+    }
+  ],
+  "来年、大学を卒業する予定です。": [
+    {
+      "de": "I'm planning to graduate ---",
+      "jp": "〜大学を卒業する予定"
+    },
+    {
+      "de": "from college next year",
+      "jp": "大学を卒業する予定"
+    }
+  ],
+  "この本はとても面白いです。": [
+    {
+      "de": "This book is very",
+      "jp": "この本"
+    },
+    {
+      "de": "interesting ---",
+      "jp": "〜とても面白い"
+    }
+  ],
+  "もっと練習すれば上手になるでしょう。": [
+    {
+      "de": "If you practice more, you'll get ---",
+      "jp": "〜ば上手になるでしょう"
+    },
+    {
+      "de": "better",
+      "jp": "ば上手になるでしょう"
+    }
+  ],
+  "母は毎日料理を作ってくれます。": [
+    {
+      "de": "My mother cooks for us",
+      "jp": "母は毎日料理を作ってくれ"
+    },
+    {
+      "de": "every day ---",
+      "jp": "〜する"
+    }
+  ],
+  "夏休みは海に行きたいです。": [
+    {
+      "de": "I want to go",
+      "jp": "夏休みは海に行きた"
+    },
+    {
+      "de": "to the beach this summer ---",
+      "jp": "〜い"
+    }
+  ],
+  "音楽を聞きながら勉強します。": [
+    {
+      "de": "I study while listening ---",
+      "jp": "〜勉強しする"
+    },
+    {
+      "de": "to music",
+      "jp": "勉強し"
+    }
+  ],
+  "努力すれば夢は叶うと信じています。": [
+    {
+      "de": "I believe dreams come true ---",
+      "jp": "〜ば夢は叶うと信じていする"
+    },
+    {
+      "de": "if you work hard",
+      "jp": "ば夢は叶うと信じてい"
+    }
+  ],
+  "ごみを捨てる場所はどこですか？": [
+    {
+      "de": "Where can I",
+      "jp": "ごみを捨てる場所"
+    },
+    {
+      "de": "throw this away ---?",
+      "jp": "〜ですか"
+    }
+  ],
+  "リサイクルに協力しましょう。": [
+    {
+      "de": "Let's help",
+      "jp": "リサイクル"
+    },
+    {
+      "de": "with recycling ---",
+      "jp": "〜協力しましょう"
+    }
+  ],
+  "昨日の試合は引き分けでした。": [
+    {
+      "de": "Yesterday's game ended in",
+      "jp": "昨日の試合"
+    },
+    {
+      "de": "a tie ---",
+      "jp": "〜引き分けでした"
+    }
+  ],
+  "負けても次は頑張ろう。": [
+    {
+      "de": "Even if we lose",
+      "jp": "負けても次"
+    },
+    {
+      "de": "let's try harder next time ---",
+      "jp": "〜頑張ろう"
+    }
+  ],
+  "急いで！電車が来るよ。": [
+    {
+      "de": "Hurry up! The train",
+      "jp": "急いで！電車"
+    },
+    {
+      "de": "is coming ---",
+      "jp": "〜来るよ"
+    }
+  ],
+  "私がやっておくよ。": [
+    {
+      "de": "I'll take care of ---",
+      "jp": "〜やっておくよ"
+    },
+    {
+      "de": "it",
+      "jp": "やっておくよ"
+    }
+  ],
+  "牛乳が切れている。": [
+    {
+      "de": "We've run",
+      "jp": "牛乳が切れ"
+    },
+    {
+      "de": "out of milk ---",
+      "jp": "〜ている"
+    }
+  ],
+  "荷物を車に積んだ。": [
+    {
+      "de": "I loaded the luggage ---",
+      "jp": "〜積んだ"
+    },
+    {
+      "de": "into the car",
+      "jp": "積んだ"
+    }
+  ],
+  "子供の頃はよくこの公園で遊んだ。": [
+    {
+      "de": "When I was a child ---",
+      "jp": "〜よくこの公園で遊んだ"
+    },
+    {
+      "de": "I often played in this park",
+      "jp": "よくこの公園で遊んだ"
+    }
+  ],
+  "彼に会ったことがありますか？": [
+    {
+      "de": "Have you ever ---",
+      "jp": "〜ことがありますか"
+    },
+    {
+      "de": "met him?",
+      "jp": "ことがありますか"
+    }
+  ],
+  "私は一度も海外に行ったことがありません。": [
+    {
+      "de": "I've never ---",
+      "jp": "〜ことがありません"
+    },
+    {
+      "de": "been abroad",
+      "jp": "ことがありません"
+    }
+  ],
+  "最近、読書にハマっています。": [
+    {
+      "de": "I've been really into reading ---",
+      "jp": "〜読書にハマっていする"
+    },
+    {
+      "de": "lately",
+      "jp": "読書にハマってい"
+    }
+  ],
+  "どちらを選んでもいいですよ。": [
+    {
+      "de": "You can choose ---",
+      "jp": "〜を選んでもいいですよ"
+    },
+    {
+      "de": "either one",
+      "jp": "を選んでもいいですよ"
+    }
+  ],
+  "どちらの案も良いと思います。": [
+    {
+      "de": "I think both ideas ---",
+      "jp": "〜の案も良いと思いする"
+    },
+    {
+      "de": "are good",
+      "jp": "の案も良いと思い"
+    }
+  ],
+  "彼女ほど親切な人はいない。": [
+    {
+      "de": "No one is as kind",
+      "jp": "彼女ほど親切な人"
+    },
+    {
+      "de": "as she is ---",
+      "jp": "〜いない"
+    }
+  ],
+  "日本語を教えてもらえますか？": [
+    {
+      "de": "Could you teach me ---",
+      "jp": "〜えますか"
+    },
+    {
+      "de": "Japanese?",
+      "jp": "えますか"
+    }
+  ],
+  "説明してくれてありがとう。": [
+    {
+      "de": "Thanks for",
+      "jp": "説明してくれ"
+    },
+    {
+      "de": "explaining that ---",
+      "jp": "〜てありがとう"
+    }
+  ],
+  "意味がわかりません。": [
+    {
+      "de": "I don't understand ---",
+      "jp": "わかった"
+    },
+    {
+      "de": "the meaning",
+      "jp": "わかりません"
+    }
+  ],
+  "紙に書いてもらえますか？": [
+    {
+      "de": "Could you write it down ---",
+      "jp": "〜えますか"
+    },
+    {
+      "de": "for me?",
+      "jp": "えますか"
+    }
+  ],
+  "それは聞いたことがある。": [
+    {
+      "de": "I've heard ---",
+      "jp": "〜聞いたことがある"
+    },
+    {
+      "de": "of that",
+      "jp": "聞いたことがある"
+    }
+  ],
+  "それは見たこともない。": [
+    {
+      "de": "I've never seen that ---",
+      "jp": "〜見たこともない"
+    },
+    {
+      "de": "before",
+      "jp": "見たこともない"
+    }
+  ],
+  "部屋をきれいに片付けた。": [
+    {
+      "de": "I cleaned up ---",
+      "jp": "〜いに片付けた"
+    },
+    {
+      "de": "my room",
+      "jp": "いに片付けた"
+    }
+  ],
+  "拾ってくれてありがとう。": [
+    {
+      "de": "Thank you",
+      "jp": "拾ってくれ"
+    },
+    {
+      "de": "for picking it up ---",
+      "jp": "〜てありがとう"
+    }
+  ],
+  "彼女にプレゼントをあげた。": [
+    {
+      "de": "I gave her ---",
+      "jp": "〜プレゼントをあげた"
+    },
+    {
+      "de": "a present",
+      "jp": "プレゼントをあげた"
+    }
+  ],
+  "祖父から時計をもらった。": [
+    {
+      "de": "I got a watch ---",
+      "jp": "〜時計をもらった"
+    },
+    {
+      "de": "from my grandfather",
+      "jp": "時計をもらった"
+    }
+  ],
+  "お腹いっぱいで食べられない。": [
+    {
+      "de": "I'm too full to eat ---",
+      "jp": "〜れない"
+    },
+    {
+      "de": "anything else",
+      "jp": "れない"
+    }
+  ],
+  "アレルギーがあるので控えています。": [
+    {
+      "de": "I avoid it because I have ---",
+      "jp": "〜あるので控えていする"
+    },
+    {
+      "de": "an allergy",
+      "jp": "あるので控えてい"
+    }
+  ],
+  "昨日は風邪をひきました。": [
+    {
+      "de": "I caught a cold ---",
+      "jp": "〜風邪をひきました"
+    },
+    {
+      "de": "yesterday",
+      "jp": "風邪をひきました"
+    }
+  ],
+  "医者に行った方がいいよ。": [
+    {
+      "de": "You should",
+      "jp": "医者に行った"
+    },
+    {
+      "de": "go to a doctor ---",
+      "jp": "〜方がいいよ"
+    }
+  ],
+  "運動すると気分が良くなる。": [
+    {
+      "de": "Exercise makes me",
+      "jp": "運動すると気分"
+    },
+    {
+      "de": "feel better ---",
+      "jp": "〜良くなる"
+    }
+  ],
+  "このシャツは私には大きすぎる。": [
+    {
+      "de": "This shirt is too big",
+      "jp": "このシャツ"
+    },
+    {
+      "de": "for me ---",
+      "jp": "〜私には大きすぎる"
+    }
+  ],
+  "別のサイズはありますか？": [
+    {
+      "de": "Do you have ---",
+      "jp": "〜ありますか"
+    },
+    {
+      "de": "another size?",
+      "jp": "ありますか"
+    }
+  ],
+  "写真を撮ってくれませんか？": [
+    {
+      "de": "Could you take a photo ---",
+      "jp": "〜ませんか"
+    },
+    {
+      "de": "for us?",
+      "jp": "ませんか"
+    }
+  ],
+  "景色がきれいですね。": [
+    {
+      "de": "The view",
+      "jp": "景色がきれ"
+    },
+    {
+      "de": "is beautiful ---",
+      "jp": "〜いですね"
+    }
+  ],
+  "ここは初めてです。": [
+    {
+      "de": "This is my first time",
+      "jp": "こちら"
+    },
+    {
+      "de": "here ---",
+      "jp": "〜初めて"
+    }
+  ],
+  "地元の人におすすめを聞いた。": [
+    {
+      "de": "I asked a local ---",
+      "jp": "おすすめは何か"
+    },
+    {
+      "de": "for a recommendation",
+      "jp": "おすすめを聞いた"
+    }
+  ],
+  "警察に連絡した。": [
+    {
+      "de": "I called ---",
+      "jp": "〜に連絡する"
+    },
+    {
+      "de": "the police",
+      "jp": "連絡した"
+    }
+  ],
+  "道を教えてもらえて助かった。": [
+    {
+      "de": "Thanks for",
+      "jp": "道を教えてもら"
+    },
+    {
+      "de": "giving me directions ---",
+      "jp": "〜えて助かった"
+    }
+  ],
+  "右に曲がって二つ目の角です。": [
+    {
+      "de": "Turn right",
+      "jp": "右に曲"
+    },
+    {
+      "de": "at the second corner ---",
+      "jp": "〜って二つ目の角"
+    }
+  ],
+  "タクシーの方が早いよ。": [
+    {
+      "de": "A taxi",
+      "jp": "タクシーの方"
+    },
+    {
+      "de": "would be faster ---",
+      "jp": "〜早いよ"
+    }
+  ],
+  "渋滞で遅れそうです。": [
+    {
+      "de": "We might be late",
+      "jp": "渋滞で遅れ"
+    },
+    {
+      "de": "because of traffic ---",
+      "jp": "少し遅れそう"
+    }
+  ],
+  "嘘をつくのはよくない。": [
+    {
+      "de": "It's not good ---",
+      "jp": "〜よくない"
+    },
+    {
+      "de": "to tell lies",
+      "jp": "よくない"
+    }
+  ],
+  "正直に言うと、自信がない。": [
+    {
+      "de": "To be honest",
+      "jp": "正直に言うと"
+    },
+    {
+      "de": "I'm not confident ---",
+      "jp": "〜自信がない"
+    }
+  ],
+  "要するに、時間がないということだ。": [
+    {
+      "de": "In short, we don't have",
+      "jp": "要するに"
+    },
+    {
+      "de": "enough time ---",
+      "jp": "〜時間がないということだ"
+    }
+  ],
+  "一方で、メリットもある。": [
+    {
+      "de": "On the other hand ---",
+      "jp": "〜メリットもある"
+    },
+    {
+      "de": "there are benefits too",
+      "jp": "こちら"
+    }
+  ],
+  "例えば、コストを下げられる。": [
+    {
+      "de": "For example, we can lower",
+      "jp": "例えば"
+    },
+    {
+      "de": "the cost ---",
+      "jp": "〜コストを下げられる"
+    }
+  ],
+  "その結果、売上が増えた。": [
+    {
+      "de": "As a result",
+      "jp": "その結果"
+    },
+    {
+      "de": "sales increased ---",
+      "jp": "〜売上が増えた"
+    }
+  ],
+  "だからこそ、準備が大切だ。": [
+    {
+      "de": "That's why preparation",
+      "jp": "だからこそ"
+    },
+    {
+      "de": "matters ---",
+      "jp": "〜準備が大切だ"
+    }
+  ],
+  "彼の意見に賛成できない。": [
+    {
+      "de": "I can't agree ---",
+      "jp": "〜賛成できない"
+    },
+    {
+      "de": "with his opinion",
+      "jp": "賛成できない"
+    }
+  ],
+  "私としては反対です。": [
+    {
+      "de": "As for me",
+      "jp": "私として"
+    },
+    {
+      "de": "I'm against it ---",
+      "jp": "〜反対"
+    }
+  ],
+  "連絡先を交換しよう。": [
+    {
+      "de": "Let's exchange",
+      "jp": "連絡先"
+    },
+    {
+      "de": "contact info ---",
+      "jp": "〜に連絡する"
+    }
+  ],
+  "SNSで繋がっている。": [
+    {
+      "de": "We're connected",
+      "jp": "SNSで繋"
+    },
+    {
+      "de": "on social media ---",
+      "jp": "〜っている"
+    }
+  ],
+  "お互いに学び合える。": [
+    {
+      "de": "We can learn ---",
+      "jp": "〜学び合える"
+    },
+    {
+      "de": "from each other",
+      "jp": "学び合える"
+    }
+  ],
+  "失敗から教訓を得た。": [
+    {
+      "de": "I learned a lesson ---",
+      "jp": "〜教訓を得た"
+    },
+    {
+      "de": "from my failure",
+      "jp": "教訓を得た"
+    }
+  ],
+  "後悔はしていない。": [
+    {
+      "de": "I have ---",
+      "jp": "〜していない"
+    },
+    {
+      "de": "no regrets",
+      "jp": "していない"
+    }
+  ],
+  "一人暮らしを始めた。": [
+    {
+      "de": "I started ---",
+      "jp": "〜しを始めた"
+    },
+    {
+      "de": "living on my own",
+      "jp": "しを始めた"
+    }
+  ],
+  "洗濯物を忘れていた。": [
+    {
+      "de": "I forgot ---",
+      "jp": "〜ていた"
+    },
+    {
+      "de": "about the laundry",
+      "jp": "ていた"
+    }
+  ],
+  "レシピ通りに作ってみた。": [
+    {
+      "de": "I tried cooking ---",
+      "jp": "〜作ってみた"
+    },
+    {
+      "de": "according to the recipe",
+      "jp": "作ってみた"
+    }
+  ],
+  "思ったよりおいしくできた。": [
+    {
+      "de": "It turned out tastier than",
+      "jp": "思った"
+    },
+    {
+      "de": "I expected ---",
+      "jp": "〜よりおいしくできた"
+    }
+  ],
+  "塩加減がちょうどよかった。": [
+    {
+      "de": "The seasoning",
+      "jp": "塩加減"
+    },
+    {
+      "de": "was just right ---",
+      "jp": "〜ちょうどよかった"
+    }
+  ],
+  "明日は早起きする。": [
+    {
+      "de": "I'll wake up early ---",
+      "jp": "〜早起きする"
+    },
+    {
+      "de": "tomorrow",
+      "jp": "明日までに"
+    }
+  ],
+  "夢を見た気がする。": [
+    {
+      "de": "I think ---",
+      "jp": "〜気がする"
+    },
+    {
+      "de": "I had a dream",
+      "jp": "気がする"
+    }
+  ],
+  "早速のご連絡ありがとうございます。": [
+    {
+      "de": "Thank you",
+      "jp": "早速のご連絡あり"
+    },
+    {
+      "de": "for your prompt reply ---",
+      "jp": "〜に連絡する"
+    }
+  ],
+  "上長の承認が必要です。": [
+    {
+      "de": "We need",
+      "jp": "上長の承認"
+    },
+    {
+      "de": "management approval ---",
+      "jp": "〜必要"
+    }
+  ],
+  "承認が下り次第、手配します。": [
+    {
+      "de": "We'll arrange it once approval ---",
+      "jp": "〜手配しする"
+    },
+    {
+      "de": "is granted",
+      "jp": "手配し"
+    }
+  ],
+  "この条件では難しいです。": [
+    {
+      "de": "It's difficult ---",
+      "jp": "〜は難しい"
+    },
+    {
+      "de": "under these conditions",
+      "jp": "この条件で"
+    }
+  ],
+  "代替案を提案します。": [
+    {
+      "de": "I'd like to propose ---",
+      "jp": "〜を提案する"
+    },
+    {
+      "de": "an alternative",
+      "jp": "代替案"
+    }
+  ],
+  "コストを抑える方法を検討します。": [
+    {
+      "de": "We'll look into ---",
+      "jp": "〜を検討する"
+    },
+    {
+      "de": "ways to reduce cost",
+      "jp": "コストを抑える方法"
+    }
+  ],
+  "最小ロットは500個です。": [
+    {
+      "de": "The minimum order quantity",
+      "jp": "最小ロット"
+    },
+    {
+      "de": "is five hundred units ---",
+      "jp": "最小ロットは〜"
+    }
+  ],
+  "在庫切れです。": [
+    {
+      "de": "We're",
+      "jp": "在庫切れ"
+    },
+    {
+      "de": "out of stock ---",
+      "jp": "在庫がない"
+    }
+  ],
+  "バックオーダーになります。": [
+    {
+      "de": "This will be",
+      "jp": "バックオーダー"
+    },
+    {
+      "de": "a back order ---",
+      "jp": "バックオーダーになる"
+    }
+  ],
+  "納期は約3週間です。": [
+    {
+      "de": "The lead time is about",
+      "jp": "約3週間"
+    },
+    {
+      "de": "three weeks ---",
+      "jp": "納期は〜"
+    }
+  ],
+  "生産に2週間かかります。": [
+    {
+      "de": "Production takes",
+      "jp": "約2週間"
+    },
+    {
+      "de": "about two weeks ---",
+      "jp": "生産に〜かかる"
+    }
+  ],
+  "早めることは可能でしょうか。": [
+    {
+      "de": "Would it be possible to expedite ---",
+      "jp": "〜は可能か"
+    },
+    {
+      "de": "this?",
+      "jp": "可能でしょうか"
+    }
+  ],
+  "追跡番号をお知らせします。": [
+    {
+      "de": "I'll send you ---",
+      "jp": "追跡番号を伝える"
+    },
+    {
+      "de": "the tracking number",
+      "jp": "追跡番号"
+    }
+  ],
+  "配送状況はこちらから確認できます。": [
+    {
+      "de": "You can track the shipment ---",
+      "jp": "配送状況を確認できる"
+    },
+    {
+      "de": "here",
+      "jp": "こちら"
+    }
+  ],
+  "到着予定日は金曜日です。": [
+    {
+      "de": "The ETA",
+      "jp": "金曜日"
+    },
+    {
+      "de": "is Friday ---",
+      "jp": "到着予定は〜"
+    }
+  ],
+  "原産地証明が必要です。": [
+    {
+      "de": "A certificate of origin",
+      "jp": "原産地証明"
+    },
+    {
+      "de": "is required ---",
+      "jp": "〜必要"
+    }
+  ],
+  "急ぎなので航空便にします。": [
+    {
+      "de": "Because it's urgent, we'll use",
+      "jp": "急ぎなので航空便"
+    },
+    {
+      "de": "air freight ---",
+      "jp": "〜しする"
+    }
+  ],
+  "FCLとLCLどちらがよいですか。": [
+    {
+      "de": "Would FCL or LCL work better ---",
+      "jp": "〜ですか"
+    },
+    {
+      "de": "for you?",
+      "jp": "お元気"
+    }
+  ],
+  "積み港は横浜です。": [
+    {
+      "de": "The port of loading",
+      "jp": "積み港"
+    },
+    {
+      "de": "is Yokohama ---",
+      "jp": "〜横浜"
+    }
+  ],
+  "揚げ港はロッテルダムです。": [
+    {
+      "de": "The port of discharge",
+      "jp": "揚げ港"
+    },
+    {
+      "de": "is Rotterdam ---",
+      "jp": "〜ロッテルダム"
+    }
+  ],
+  "インコタームズはCIFでお願いします。": [
+    {
+      "de": "We'd like CIF Incoterms",
+      "jp": "インコタームズ"
+    },
+    {
+      "de": "please ---",
+      "jp": "〜CIFでお願いしする"
+    }
+  ],
+  "保険は当社で手配します。": [
+    {
+      "de": "We'll arrange ---",
+      "jp": "〜当社で手配しする"
+    },
+    {
+      "de": "the insurance",
+      "jp": "当社で手配し"
+    }
+  ],
+  "損害があったようです。": [
+    {
+      "de": "There appears to have been",
+      "jp": "損害があった"
+    },
+    {
+      "de": "some damage ---",
+      "jp": "〜よう"
+    }
+  ],
+  "写真を送っていただけますか。": [
+    {
+      "de": "Could you send photos ---",
+      "jp": "〜だけますか"
+    },
+    {
+      "de": "of the damage?",
+      "jp": "だけますか"
+    }
+  ],
+  "クレーム対応いたします。": [
+    {
+      "de": "We'll handle ---",
+      "jp": "対応する"
+    },
+    {
+      "de": "the claim",
+      "jp": "クレーム対応いた"
+    }
+  ],
+  "品質検査の結果を共有します。": [
+    {
+      "de": "We'll share the quality inspection ---",
+      "jp": "〜を共有する"
+    },
+    {
+      "de": "results",
+      "jp": "品質検査の結果"
+    }
+  ],
+  "サンプルを無償で送ります。": [
+    {
+      "de": "We'll send a sample ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "free of charge",
+      "jp": "サンプル"
+    }
+  ],
+  "再見積が必要です。": [
+    {
+      "de": "We need",
+      "jp": "再見積"
+    },
+    {
+      "de": "to requote ---",
+      "jp": "〜必要"
+    }
+  ],
+  "この水準は維持が難しいです。": [
+    {
+      "de": "It's hard to maintain ---",
+      "jp": "〜は難しい"
+    },
+    {
+      "de": "this price level",
+      "jp": "維持が難しい"
+    }
+  ],
+  "長期契約なら割引可能です。": [
+    {
+      "de": "We can offer a discount ---",
+      "jp": "〜割引可能"
+    },
+    {
+      "de": "for a long-term contract",
+      "jp": "割引可能"
+    }
+  ],
+  "支払条件は月末締め翌月末払いです。": [
+    {
+      "de": "Payment terms are net thirty days",
+      "jp": "支払条件"
+    },
+    {
+      "de": "end of month ---",
+      "jp": "〜で払える"
+    }
+  ],
+  "新規取引のため書類が必要です。": [
+    {
+      "de": "We need documents ---",
+      "jp": "〜め書類が必要"
+    },
+    {
+      "de": "for a new account",
+      "jp": "め書類が必要"
+    }
+  ],
+  "契約書のドラフトを送ります。": [
+    {
+      "de": "I'll send ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "a draft contract",
+      "jp": "契約書のドラフト"
+    }
+  ],
+  "条項を修正したいです。": [
+    {
+      "de": "We'd like to revise",
+      "jp": "条項を修正した"
+    },
+    {
+      "de": "some clauses ---",
+      "jp": "〜い"
+    }
+  ],
+  "契約期間は1年間です。": [
+    {
+      "de": "The contract term",
+      "jp": "契約期間"
+    },
+    {
+      "de": "is one year ---",
+      "jp": "〜1年間"
+    }
+  ],
+  "自動更新条項があります。": [
+    {
+      "de": "There's an",
+      "jp": "自動更新条項"
+    },
+    {
+      "de": "auto-renewal clause ---",
+      "jp": "〜ありする"
+    }
+  ],
+  "解約通知は30日前です。": [
+    {
+      "de": "Cancellation requires",
+      "jp": "解約通知"
+    },
+    {
+      "de": "thirty days' notice ---",
+      "jp": "〜30日前"
+    }
+  ],
+  "独占販売は難しいです。": [
+    {
+      "de": "Exclusive distribution",
+      "jp": "独占販売"
+    },
+    {
+      "de": "would be difficult ---",
+      "jp": "〜は難しい"
+    }
+  ],
+  "代理店契約を検討しています。": [
+    {
+      "de": "We're considering",
+      "jp": "代理店契約"
+    },
+    {
+      "de": "a distributor agreement ---",
+      "jp": "〜を検討する"
+    }
+  ],
+  "付加価値で差別化したいです。": [
+    {
+      "de": "We want to differentiate",
+      "jp": "付加価値で差別化した"
+    },
+    {
+      "de": "through added value ---",
+      "jp": "〜い"
+    }
+  ],
+  "スコープが広がっています。": [
+    {
+      "de": "The scope",
+      "jp": "スコープ"
+    },
+    {
+      "de": "is expanding ---",
+      "jp": "〜広がっていする"
+    }
+  ],
+  "スコープ内なら対応可能です。": [
+    {
+      "de": "We can handle it ---",
+      "jp": "対応する"
+    },
+    {
+      "de": "within scope",
+      "jp": "対応可能"
+    }
+  ],
+  "別途費用がかかります。": [
+    {
+      "de": "This will incur",
+      "jp": "別途費用"
+    },
+    {
+      "de": "additional charges ---",
+      "jp": "〜かかりする"
+    }
+  ],
+  "稟議が通り次第連絡します。": [
+    {
+      "de": "I'll contact you ---",
+      "jp": "〜に連絡する"
+    },
+    {
+      "de": "once it's approved",
+      "jp": "通り次第連絡し"
+    }
+  ],
+  "今四半期は予算が厳しいです。": [
+    {
+      "de": "Budget is tight",
+      "jp": "今四半期"
+    },
+    {
+      "de": "this quarter ---",
+      "jp": "〜予算が厳しい"
+    }
+  ],
+  "受注確認書を送ります。": [
+    {
+      "de": "We'll send ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "an order confirmation",
+      "jp": "受注確認書"
+    }
+  ],
+  "納入先住所を確認させてください。": [
+    {
+      "de": "Let me confirm ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "the delivery address",
+      "jp": "納入先住所"
+    }
+  ],
+  "残数は後日出荷します。": [
+    {
+      "de": "We'll ship the balance ---",
+      "jp": "〜後日出荷しする"
+    },
+    {
+      "de": "later",
+      "jp": "あとで"
+    }
+  ],
+  "危険物扱いになります。": [
+    {
+      "de": "This will be treated",
+      "jp": "危険物扱い"
+    },
+    {
+      "de": "as hazardous goods ---",
+      "jp": "〜なりする"
+    }
+  ],
+  "サクションリストに該当しません。": [
+    {
+      "de": "This isn't on",
+      "jp": "サクションリスト"
+    },
+    {
+      "de": "the sanctions list ---",
+      "jp": "〜該当しません"
+    }
+  ],
+  "コンプライアンス上問題があります。": [
+    {
+      "de": "There's a compliance",
+      "jp": "コンプライアンス上問題"
+    },
+    {
+      "de": "issue ---",
+      "jp": "〜ありする"
+    }
+  ],
+  "コンテナのデマレージが発生しています。": [
+    {
+      "de": "Demurrage charges are accruing",
+      "jp": "コンテナのデマレージ"
+    },
+    {
+      "de": "on the container ---",
+      "jp": "〜発生していする"
+    }
+  ],
+  "ドレージ費用を確認してください。": [
+    {
+      "de": "Please check ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "the drayage costs",
+      "jp": "ドレージ費用"
+    }
+  ],
+  "倉庫保管料がかかり始めました。": [
+    {
+      "de": "Storage fees have started",
+      "jp": "倉庫保管料"
+    },
+    {
+      "de": "at the warehouse ---",
+      "jp": "〜かかり始めました"
+    }
+  ],
+  "配達完了の連絡がありました。": [
+    {
+      "de": "We were notified",
+      "jp": "配達完了の連絡"
+    },
+    {
+      "de": "of delivery completion ---",
+      "jp": "〜に連絡する"
+    }
+  ],
+  "顧客に確認電話をします。": [
+    {
+      "de": "I'll call the customer ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "to confirm",
+      "jp": "確認電話をし"
+    }
+  ],
+  "アカウント担当に引き継ぎます。": [
+    {
+      "de": "I'll hand this over ---",
+      "jp": "〜引き継ぎする"
+    },
+    {
+      "de": "to your account manager",
+      "jp": "引き継ぎ"
+    }
+  ],
+  "来年度の予測を共有してください。": [
+    {
+      "de": "Please share your forecast ---",
+      "jp": "〜を共有する"
+    },
+    {
+      "de": "for next year",
+      "jp": "来年度の予測"
+    }
+  ],
+  "キャンペーンを提案します。": [
+    {
+      "de": "We'd like to propose",
+      "jp": "キャンペーン"
+    },
+    {
+      "de": "a campaign ---",
+      "jp": "〜を提案する"
+    }
+  ],
+  "販促費を検討しましょう。": [
+    {
+      "de": "Let's consider",
+      "jp": "販促費"
+    },
+    {
+      "de": "promotional spending ---",
+      "jp": "〜を検討する"
+    }
+  ],
+  "クロージングに向けて動きます。": [
+    {
+      "de": "We're moving toward",
+      "jp": "クロージング"
+    },
+    {
+      "de": "closing the deal ---",
+      "jp": "〜向けて動きする"
+    }
+  ],
+  "相互利益になる案を探しましょう。": [
+    {
+      "de": "Let's find a solution",
+      "jp": "相互利益"
+    },
+    {
+      "de": "that benefits both sides ---",
+      "jp": "〜なる案を探しましょう"
+    }
+  ],
+  "何かあればいつでもご連絡ください。": [
+    {
+      "de": "Please feel free to contact us ---",
+      "jp": "〜に連絡する"
+    },
+    {
+      "de": "anytime",
+      "jp": "ばいつでもご連絡ください"
+    }
+  ],
+  "年末年始の休業日をお知らせします。": [
+    {
+      "de": "We'll share our year-end ---",
+      "jp": "〜せしする"
+    },
+    {
+      "de": "holiday schedule",
+      "jp": "スケジュール"
+    }
+  ],
+  "担当者が変わります。": [
+    {
+      "de": "Your point of contact",
+      "jp": "担当者"
+    },
+    {
+      "de": "will change ---",
+      "jp": "〜変わりする"
+    }
+  ],
+  "カレンダー招待を送りました。": [
+    {
+      "de": "I've sent ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "a calendar invite",
+      "jp": "カレンダー招待"
+    }
+  ],
+  "タイムゾーンの都合で朝枠はいかがですか。": [
+    {
+      "de": "Would a morning slot work given ---",
+      "jp": "〜ですか"
+    },
+    {
+      "de": "the time difference?",
+      "jp": "いかがですか"
+    }
+  ],
+  "アクションアイテムは誰担当ですか。": [
+    {
+      "de": "Who owns",
+      "jp": "アクションアイテム"
+    },
+    {
+      "de": "the action items ---?",
+      "jp": "〜ですか"
+    }
+  ],
+  "次回までに資料を更新します。": [
+    {
+      "de": "I'll update the materials ---",
+      "jp": "〜資料を更新しする"
+    },
+    {
+      "de": "by next time",
+      "jp": "資料を更新し"
+    }
+  ],
+  "KPIを確認しましょう。": [
+    {
+      "de": "Let's review",
+      "jp": "KPI"
+    },
+    {
+      "de": "the KPIs ---",
+      "jp": "〜を確認する"
+    }
+  ],
+  "目標に対して遅れています。": [
+    {
+      "de": "We're behind",
+      "jp": "目標に対して遅れ"
+    },
+    {
+      "de": "on our targets ---",
+      "jp": "遅れている"
+    }
+  ],
+  "為替レートは発注日のレートです。": [
+    {
+      "de": "The FX rate is the rate",
+      "jp": "為替レート"
+    },
+    {
+      "de": "on the order date ---",
+      "jp": "〜発注日のレート"
+    }
+  ],
+  "支払いが未着です。": [
+    {
+      "de": "Payment has not arrived",
+      "jp": "支払い"
+    },
+    {
+      "de": "yet ---",
+      "jp": "〜で払える"
+    }
+  ],
+  "リマインドメールを送ってもよいですか。": [
+    {
+      "de": "May we send",
+      "jp": "リマインドメール"
+    },
+    {
+      "de": "a payment reminder ---?",
+      "jp": "メールする"
+    }
+  ],
+  "消費税の扱いを確認します。": [
+    {
+      "de": "We'll confirm how VAT ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "is handled",
+      "jp": "消費税の扱い"
+    }
+  ],
+  "次回から改善します。": [
+    {
+      "de": "We'll improve ---",
+      "jp": "〜改善しする"
+    },
+    {
+      "de": "next time",
+      "jp": "改善し"
+    }
+  ],
+  "標準化すればミスが減ります。": [
+    {
+      "de": "Standardization will reduce",
+      "jp": "標準化すれ"
+    },
+    {
+      "de": "mistakes ---",
+      "jp": "〜ばミスが減りする"
+    }
+  ],
+  "最終版は添付の通りです。": [
+    {
+      "de": "The final version",
+      "jp": "最終版"
+    },
+    {
+      "de": "is attached ---",
+      "jp": "〜添付の通り"
+    }
+  ],
+  "誤字があったので訂正版を送ります。": [
+    {
+      "de": "I'll send a corrected version ---",
+      "jp": "〜を送る"
+    },
+    {
+      "de": "due to a typo",
+      "jp": "ので訂正版を送り"
+    }
+  ],
+  "旧版は破棄してください。": [
+    {
+      "de": "Please disregard ---",
+      "jp": "〜ください"
+    },
+    {
+      "de": "the previous version",
+      "jp": "破棄してください"
+    }
+  ],
+  "NDA締結後に詳細を開示します。": [
+    {
+      "de": "We'll disclose details after signing ---",
+      "jp": "〜詳細を開示しする"
+    },
+    {
+      "de": "the NDA",
+      "jp": "詳細を開示し"
+    }
+  ],
+  "サプライチェーンに影響が出ています。": [
+    {
+      "de": "There's an impact",
+      "jp": "サプライチェーンに影響"
+    },
+    {
+      "de": "on the supply chain ---",
+      "jp": "〜出ていする"
+    }
+  ],
+  "原材料が高騰しています。": [
+    {
+      "de": "Raw material costs",
+      "jp": "原材料"
+    },
+    {
+      "de": "are surging ---",
+      "jp": "〜高騰していする"
+    }
+  ],
+  "価格転嫁を検討しています。": [
+    {
+      "de": "We're considering passing on",
+      "jp": "価格転嫁"
+    },
+    {
+      "de": "the cost ---",
+      "jp": "〜を検討する"
+    }
+  ],
+  "契約価格は据え置きます。": [
+    {
+      "de": "We'll keep the contract price ---",
+      "jp": "〜据え置きする"
+    },
+    {
+      "de": "unchanged",
+      "jp": "据え置き"
+    }
+  ],
+  "生産キャパに限りがあります。": [
+    {
+      "de": "Production capacity",
+      "jp": "生産キャパに限り"
+    },
+    {
+      "de": "is limited ---",
+      "jp": "〜ありする"
+    }
+  ],
+  "優先客向けに枠を確保します。": [
+    {
+      "de": "We'll reserve capacity ---",
+      "jp": "〜枠を確保しする"
+    },
+    {
+      "de": "for priority customers",
+      "jp": "枠を確保し"
+    }
+  ],
+  "この案件は最優先で進めます。": [
+    {
+      "de": "We'll prioritize ---",
+      "jp": "〜最優先で進めする"
+    },
+    {
+      "de": "this project",
+      "jp": "最優先で進め"
+    }
+  ],
+  "お電話ありがとうございます。ABC商事の田中です。": [
+    {
+      "de": "Thank you for calling",
+      "jp": "お電話あり"
+    },
+    {
+      "de": "This is Tanaka from ABC Trading ---",
+      "jp": "〜とうございます。ABC商事の田中"
+    }
+  ],
+  "田中におつなぎします。": [
+    {
+      "de": "I'll transfer you ---",
+      "jp": "〜おつなぎしする"
+    },
+    {
+      "de": "to Mr. Tanaka",
+      "jp": "おつなぎし"
+    }
+  ],
+  "ただいま電話に出られません。": [
+    {
+      "de": "He isn't available",
+      "jp": "ただいま電話に出ら"
+    },
+    {
+      "de": "to take your call right now ---",
+      "jp": "〜れません"
+    }
+  ],
+  "かしこまりました。伝言しておきます。": [
+    {
+      "de": "Certainly. I'll pass on",
+      "jp": "かしこまりました"
+    },
+    {
+      "de": "your message ---",
+      "jp": "〜。伝言しておきする"
+    }
+  ],
+  "恐れ入りますが、もう一度ゆっくりお願いします。": [
+    {
+      "de": "I'm sorry, could you speak ---",
+      "jp": "〜もう一度ゆっくりお願いしする"
+    },
+    {
+      "de": "a little more slowly?",
+      "jp": "もう一度ゆっくりお願いし"
+    }
+  ],
+  "音声が途切れています。": [
+    {
+      "de": "You're breaking up",
+      "jp": "音声が途切れ"
+    },
+    {
+      "de": "I can't hear you well ---",
+      "jp": "〜ていする"
+    }
+  ],
+  "国際電話のため少し遅延があります。": [
+    {
+      "de": "There's a slight delay because it's",
+      "jp": "国際電話のた"
+    },
+    {
+      "de": "an international call ---",
+      "jp": "遅延がある"
+    }
+  ],
+  "今からスピーカーに切り替えます。": [
+    {
+      "de": "I'll switch ---",
+      "jp": "〜スピーカーに切り替えする"
+    },
+    {
+      "de": "to speakerphone",
+      "jp": "スピーカーに切り替え"
+    }
+  ],
+  "担当の者に代わります。": [
+    {
+      "de": "I'll hand you over ---",
+      "jp": "〜代わりする"
+    },
+    {
+      "de": "to my colleague",
+      "jp": "代わり"
+    }
+  ],
+  "少しお待ちいただけますか。確認します。": [
+    {
+      "de": "Could you hold on a moment ---?",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "I'll check",
+      "jp": "だけますか。確認し"
+    }
+  ],
+  "確認できましたのでお伝えします。": [
+    {
+      "de": "I've confirmed it ---",
+      "jp": "〜を確認する"
+    },
+    {
+      "de": "so let me explain",
+      "jp": "のでお伝えし"
+    }
+  ],
+  "お電話いただきありがとうございました。": [
+    {
+      "de": "Thank you",
+      "jp": "お電話いた"
+    },
+    {
+      "de": "for your call ---",
+      "jp": "〜だきありがとうございました"
+    }
+  ],
+  "失礼いたします。": [
+    {
+      "de": "Thank you",
+      "jp": "失礼いた"
+    },
+    {
+      "de": "Goodbye ---",
+      "jp": "〜しする"
+    }
+  ]
+}

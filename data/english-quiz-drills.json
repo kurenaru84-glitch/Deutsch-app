@@ -42,5 +42,61 @@
   "ご要望を承りました。": [
     { "de": "We've received ---", "jp": "〜を承りました" },
     { "de": "your request", "jp": "ご要望" }
+  ],
+  "在庫があります。": [
+    { "de": "We have ---", "jp": "在庫がある" },
+    { "de": "it in stock", "jp": "在庫あり" }
+  ],
+  "在庫切れです。": [
+    { "de": "We're ---", "jp": "在庫がない" },
+    { "de": "out of stock", "jp": "在庫切れ" }
+  ],
+  "入荷予定は来週です。": [
+    { "de": "We expect ---", "jp": "入荷予定は〜" },
+    { "de": "restocking next week", "jp": "来週入荷予定" }
+  ],
+  "バックオーダーになります。": [
+    { "de": "This will be ---", "jp": "バックオーダーになる" },
+    { "de": "a back order", "jp": "バックオーダー" }
+  ],
+  "最小ロットは500個です。": [
+    { "de": "The minimum order quantity", "jp": "最小ロット" },
+    { "de": "is five hundred units ---", "jp": "〜は500個" }
+  ],
+  "納期は約3週間です。": [
+    { "de": "The lead time ---", "jp": "納期は〜" },
+    { "de": "is about three weeks", "jp": "約3週間" }
+  ],
+  "生産に2週間かかります。": [
+    { "de": "Production takes ---", "jp": "生産に〜かかる" },
+    { "de": "about two weeks", "jp": "約2週間" }
+  ],
+  "早めることは可能でしょうか。": [
+    { "de": "Would it be possible ---", "jp": "〜は可能か" },
+    { "de": "to expedite this", "jp": "早めること" }
+  ],
+  "出荷は来月中旬の予定です。": [
+    { "de": "Shipment is scheduled ---", "jp": "出荷予定は〜" },
+    { "de": "for mid next month", "jp": "来月中旬" }
+  ],
+  "本日発送しました。": [
+    { "de": "We shipped ---", "jp": "〜を発送した" },
+    { "de": "today", "jp": "本日発送" }
+  ],
+  "到着予定日は金曜日です。": [
+    { "de": "The ETA ---", "jp": "到着予定は〜" },
+    { "de": "is Friday", "jp": "金曜日到着" }
+  ],
+  "遅延が発生しています。": [
+    { "de": "There is ---", "jp": "遅延がある" },
+    { "de": "a delay", "jp": "遅延発生" }
+  ],
+  "港で止まっているようです。": [
+    { "de": "It seems to be ---", "jp": "〜ようです" },
+    { "de": "held at the port", "jp": "港で止まっている" }
+  ],
+  "通関手続き中です。": [
+    { "de": "It's going through ---", "jp": "通関手続き中" },
+    { "de": "customs clearance", "jp": "通関手続" }
   ]
 }

@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = '05a1ef8';
+        var V = 'quiz950';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3D05a1ef8%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dquiz950%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -1392,14 +1392,13 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
-<script src="words-daily-business-quiz.js?v=05a1ef8"></script>
+<script src="words-daily-business-quiz.js?v=quiz950"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = '05a1ef8';
-    const STALE_QUIZ_DECK_MIN = 600;
+    const HAMARU_ASSET_VERSION = 'quiz950';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -2290,12 +2289,19 @@
         location.replace(u.toString());
     }
 
+    function isStaleQuizDeck() {
+        const meta = window.DAILY_BUSINESS_QUIZ_META;
+        const n = window.DAILY_BUSINESS_QUIZ_WORDS?.length ?? 0;
+        if (meta?.deckRevision) return meta.deckRevision !== HAMARU_ASSET_VERSION;
+        // 旧ビルド（revision なし）: 膨張した 600〜920 語デッキだけ警告
+        return n >= 600 && n < 920;
+    }
+
     function refreshStaleDeckBanner() {
         const banner = document.getElementById('stale-deck-banner');
         if (!banner) return;
         const n = window.DAILY_BUSINESS_QUIZ_WORDS?.length ?? 0;
-        const isStale = n >= STALE_QUIZ_DECK_MIN;
-        banner.classList.toggle('hidden', !isStale);
+        banner.classList.toggle('hidden', !isStaleQuizDeck());
         const countEl = document.getElementById('stale-deck-count');
         if (countEl) countEl.innerText = String(n);
     }

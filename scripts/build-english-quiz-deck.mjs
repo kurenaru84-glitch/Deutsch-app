@@ -4,8 +4,13 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { suggestDrillsFromSentence } from "./quiz-drill-suggest.mjs";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const BUILD_ID_PATH = path.join(root, "data/hamaru-build-id.txt");
+const DECK_REVISION = (
+  fs.existsSync(BUILD_ID_PATH) ? fs.readFileSync(BUILD_ID_PATH, "utf8") : "quiz950"
+).trim();
 const MAX_WORDS = 6;
 const SENTENCES_PER_LEVEL = 20;
 
@@ -35,7 +40,9 @@ const OVERRIDES = {
   ...loadJson("english-quiz-multi-jp.json"),
   ...loadJson("english-quiz-paraphrase.json"),
 };
-const DRILLS_BY_JP = loadJson("english-quiz-drills.json");
+const DRILLS_MANUAL = loadJson("english-quiz-drills.json");
+const DRILLS_AUTO = loadJson("english-quiz-drills-auto.json");
+const DRILLS_BY_JP = { ...DRILLS_AUTO, ...DRILLS_MANUAL };
 
 function splitChunkString(s) {
   s = s.trim();
@@ -164,11 +171,16 @@ function buildSentenceGroup(s) {
   if (primary.length !== 1) return primary;
 
   const fullCard = primary[0];
-  if (wordCount(fullCard.de) < 4) return primary;
+  if (wordCount(fullCard.de) < 3) return primary;
 
   let drills = [];
-  if (DRILLS_BY_JP[s.jp]) {
-    drills = validateCards(DRILLS_BY_JP[s.jp], s.jp);
+  const drillSource = DRILLS_BY_JP[s.jp] || suggestDrillsFromSentence(s);
+  if (drillSource) {
+    try {
+      drills = validateCards(drillSource, s.jp);
+    } catch {
+      drills = [];
+    }
   }
 
   if (drills.length !== 2) return primary;
@@ -229,7 +241,7 @@ function main() {
   fs.writeFileSync(path.join(root, "data/english-daily-business-quiz.csv"), csvLines.join("\n") + "\n");
 
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-  let js = `window.DAILY_BUSINESS_QUIZ_META = { sentencesPerLevel: ${SENTENCES_PER_LEVEL} };\n`;
+  let js = `window.DAILY_BUSINESS_QUIZ_META = { sentencesPerLevel: ${SENTENCES_PER_LEVEL}, deckRevision: "${DECK_REVISION}" };\n`;
   js += "window.DAILY_BUSINESS_QUIZ_WORDS = [\n";
   for (const w of flat) js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
   js += "];\n";
