@@ -79,7 +79,7 @@ function main() {
 
   const esc = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
   const layout = BUILD_CFG.layout || "chunk_only";
-  let js = `window.DAILY_BUSINESS_QUIZ_META = { deckRevision: "${DECK_REVISION}", deckLayout: "${layout}", chunksPerLevel: ${BUILD_CFG.chunksPerLevel ?? CHUNKS_PER_LEVEL}, minChunkWords: 3 };\n`;
+  let js = `window.DAILY_BUSINESS_QUIZ_META = { deckRevision: "${DECK_REVISION}", deckLayout: "${layout}", chunksPerLevel: ${BUILD_CFG.chunksPerLevel ?? CHUNKS_PER_LEVEL}, minChunkWords: 3, cardCount: ${flat.length} };\n`;
   js += "window.DAILY_BUSINESS_QUIZ_WORDS = [\n";
   for (const w of flat) js += `  { de: "${esc(w.de)}", jp: "${esc(w.jp)}" },\n`;
   js += "];\n";
