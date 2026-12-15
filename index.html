@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'chunk-415';
+        var V = 'chunk-p300';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-415%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-p300%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -1392,13 +1392,14 @@
 <script src="words-english-grammar-part1.js"></script>
 <script src="words-horimiya-grammar.js"></script>
 <script src="words-toeic-phrases.js"></script>
-<script src="words-daily-business-quiz.js?v=chunk-415"></script>
+<script src="words-daily-business-quiz.js?v=chunk-p300"></script>
+<script src="words-practical-chunks-quiz.js?v=chunk-p300"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'chunk-415';
+    const HAMARU_ASSET_VERSION = 'chunk-p300';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -1491,7 +1492,8 @@
         daily_business: {
             id: 'daily_business', title: '日常〜仕事', icon: '💬', langs: ['en'],
             parts: {
-                1: { id: 1, title: 'Part 1', desc: '実用チャンクのみ（3語+・4択）全文は文章モード', defaultWords: () => window.DAILY_BUSINESS_QUIZ_WORDS || [] }
+                1: { id: 1, title: 'Part 1', desc: '自動チャンク（従来）', defaultWords: () => window.DAILY_BUSINESS_QUIZ_WORDS || [] },
+                2: { id: 2, title: 'Part 2 厳選', desc: '実用チャンク300（手選び・おすすめ）', defaultWords: () => window.PRACTICAL_CHUNKS_QUIZ_WORDS || [] }
             }
         }
     };
@@ -1914,7 +1916,9 @@
         stagesData = {};
         let levelCount;
         const quizLevels = (categoryId === 'daily_business' && partId === 1)
-            ? (window.DAILY_BUSINESS_QUIZ_LEVELS || null) : null;
+            ? (window.DAILY_BUSINESS_QUIZ_LEVELS || null)
+            : (categoryId === 'daily_business' && partId === 2)
+            ? (window.PRACTICAL_CHUNKS_QUIZ_LEVELS || null) : null;
         if (quizLevels?.length) {
             quizLevels.forEach((arr, i) => { stagesData[i + 1] = arr.slice(); });
             levelCount = quizLevels.length;
@@ -2313,9 +2317,11 @@
     function refreshAppVersionLabel() {
         const el = document.getElementById('app-version');
         if (!el) return;
-        const n = window.DAILY_BUSINESS_QUIZ_WORDS?.length;
-        const deck = typeof n === 'number' ? `${n}語` : '—';
-        el.innerText = `v${HAMARU_ASSET_VERSION} · 英語クイズ ${deck}`;
+        const n1 = window.DAILY_BUSINESS_QUIZ_WORDS?.length;
+        const n2 = window.PRACTICAL_CHUNKS_QUIZ_WORDS?.length;
+        const deck = (typeof n1 === 'number' && typeof n2 === 'number')
+            ? `P1:${n1} / 厳選:${n2}` : (typeof n1 === 'number' ? `${n1}語` : '—');
+        el.innerText = `v${HAMARU_ASSET_VERSION} · 英語 ${deck}`;
     }
 
     function updateMenuUI() {
