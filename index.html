@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'chunk-story5';
+        var V = 'grammar-drill1';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -1419,12 +1419,13 @@
 <script src="words-toeic-phrases.js"></script>
 <script src="words-daily-business-quiz.js?v=chunk-story5"></script>
 <script src="words-practical-chunks-quiz.js?v=chunk-story5"></script>
+<script src="words-english-grammar-drill.js?v=grammar-drill1"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'chunk-story5';
+    const HAMARU_ASSET_VERSION = 'grammar-drill1';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -1519,6 +1520,15 @@
             parts: {
                 1: { id: 1, title: 'Part 1', desc: '自動チャンク（従来）', defaultWords: () => window.DAILY_BUSINESS_QUIZ_WORDS || [] },
                 2: { id: 2, title: 'Part 2 物語', desc: 'Tokyo週記から厳選300（コア解説付き）', defaultWords: () => window.PRACTICAL_CHUNKS_QUIZ_WORDS || [] }
+            }
+        },
+        grammar_speaking: {
+            id: 'grammar_speaking', title: '文法トレーニング', icon: '⚡', langs: ['en'],
+            parts: {
+                1: { id: 1, title: '基本の文', desc: 'be・一般動詞・否定疑問', defaultWords: () => window.ENGLISH_GRAMMAR_DRILL_PART1_WORDS || [] },
+                2: { id: 2, title: '時制・未来', desc: '進行形・過去・will / going to', defaultWords: () => window.ENGLISH_GRAMMAR_DRILL_PART2_WORDS || [] },
+                3: { id: 3, title: '助動詞・修飾', desc: '助動詞・不定詞・動名詞・比較', defaultWords: () => window.ENGLISH_GRAMMAR_DRILL_PART3_WORDS || [] },
+                4: { id: 4, title: '応用構文', desc: '完了・受動・関係詞・仮定法', defaultWords: () => window.ENGLISH_GRAMMAR_DRILL_PART4_WORDS || [] }
             }
         }
     };
@@ -1988,10 +1998,15 @@
         masterPool = words.slice();
         stagesData = {};
         let levelCount;
+        const grammarDrillLevels =
+            categoryId === 'grammar_speaking' && partId >= 1 && partId <= 4
+                ? window[`ENGLISH_GRAMMAR_DRILL_PART${partId}_LEVELS`]
+                : null;
         const quizLevels = (categoryId === 'daily_business' && partId === 1)
             ? (window.DAILY_BUSINESS_QUIZ_LEVELS || null)
             : (categoryId === 'daily_business' && partId === 2)
-            ? (window.PRACTICAL_CHUNKS_QUIZ_LEVELS || null) : null;
+            ? (window.PRACTICAL_CHUNKS_QUIZ_LEVELS || null)
+            : grammarDrillLevels?.length ? grammarDrillLevels : null;
         if (quizLevels?.length) {
             quizLevels.forEach((arr, i) => { stagesData[i + 1] = arr.slice(); });
             levelCount = quizLevels.length;
@@ -2495,6 +2510,7 @@
     function openLevelModalContent(categoryId, partId) {
         currentCategory = categoryId;
         currentPart = partId;
+        if (categoryId === 'grammar_speaking') setMode('jp-foreign');
         ensureWordDataLoaded().then(() => {
             const { words, levelCount } = rebuildPartData(categoryId, partId);
             const cat = ALL_CATEGORIES[categoryId];
@@ -3401,6 +3417,7 @@
 
     function confirmQuizStart() {
         if (!pendingQuizSession) return;
+        if (currentCategory === 'grammar_speaking') setMode('jp-foreign');
         const { type, id, poolMode, displayWords, clearsRequired } = pendingQuizSession;
         let pool = displayWords.filter(w => !isMastered(w.de));
         if (!pool.length) pool = displayWords.slice();
@@ -3923,7 +3940,10 @@
 
             const textSpan = document.createElement('span');
             textSpan.className = 'word-text tts-tap';
-            if (word.core) {
+            const grammarDrill = currentCategory === 'grammar_speaking';
+            if (grammarDrill) {
+                textSpan.innerHTML = `<strong>${escapeHtml(word.jp || '')}</strong> <span style="color:#c4b5fd;">→ ${escapeHtml(word.de || '')}</span>`;
+            } else if (word.core) {
                 textSpan.innerHTML = `${highlightCoreInPhrase(word.de, word.core)} <span style="font-weight:700;color:#c4b5fd;">(${escapeHtml(word.jp || '')})</span>`;
             } else {
                 textSpan.innerHTML = `<strong>${escapeHtml(word.de)}</strong> (${escapeHtml(word.jp || '')})`;
@@ -3932,7 +3952,7 @@
                 e.stopPropagation();
                 playListItemTTS(word);
             });
-            const explainText = formatChunkExplain(word);
+            const explainText = grammarDrill && word.tag ? word.tag : formatChunkExplain(word);
             if (explainText) {
                 const explain = document.createElement('span');
                 explain.className = 'chunk-explain';
