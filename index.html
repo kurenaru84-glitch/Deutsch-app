@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'grammar-drill2';
+        var V = 'grammar-drill3';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dgrammar-drill2%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dgrammar-drill3%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -1426,7 +1426,7 @@
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'grammar-drill2';
+    const HAMARU_ASSET_VERSION = 'grammar-drill4';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -2695,7 +2695,7 @@
 
     function getRandomSessionSize(totalWords) {
         if (!totalWords) return 0;
-        if (currentCategory === 'grammar_speaking') return totalWords;
+        // Level と同じ 20語 × 2回 = 40ポイントでクリア
         return Math.min(WORDS_PER_LEVEL, totalWords);
     }
 
