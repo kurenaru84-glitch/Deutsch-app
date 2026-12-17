@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'grammar-drill1';
+        var V = 'grammar-drill2';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dchunk-story5%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dgrammar-drill2%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -587,6 +587,7 @@
         .level-card.cleared { background: rgba(16, 185, 129, 0.15); border-color: #10b981; }
         .level-card.exam-card { grid-column: span 2; background: rgba(88, 28, 135, 0.4); border-color: #c084fc; color: #f3e8ff; }
         .level-card.exam-all-card { grid-column: span 2; background: rgba(127, 29, 29, 0.35); border-color: #f87171; color: #fecaca; }
+        .level-card.random-card { grid-column: span 2; background: rgba(30, 58, 95, 0.45); border-color: #38bdf8; color: #e0f2fe; }
         .level-card .lvl-num { font-size: 0.95rem; font-weight: 900; }
         .level-card .lvl-stars { color: #fbbf24; font-size: 0.78rem; }
         .level-card .lvl-count { font-size: 0.68rem; color: #a78bfa; }
@@ -1425,7 +1426,7 @@
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'grammar-drill1';
+    const HAMARU_ASSET_VERSION = 'grammar-drill2';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -2551,6 +2552,16 @@
             </div>`;
             return;
         }
+        const randomN = getRandomSessionSize(totalWords);
+        const randomCard = document.createElement('div');
+        randomCard.className = 'level-card random-card';
+        randomCard.onclick = () => onRandomCardClick();
+        const randomDesc = randomN >= totalWords
+            ? `Part全${totalWords}語をシャッフル`
+            : `全${totalWords}語からランダム${randomN}語`;
+        randomCard.innerHTML = `<div class="lvl-num">🎲 ランダム</div><div class="lvl-count">${randomDesc}</div>`;
+        grid.appendChild(randomCard);
+
         for (let i = 1; i <= levelCount; i++) {
             const key = levelKey(currentCategory, currentPart, i);
             const stat = levelStats[key] || { cleared: false, stars: 0 };
@@ -2660,6 +2671,30 @@
         const mastered = getMasteredDes();
         const filtered = list.filter(w => !mastered.includes(w.de));
         return filtered.length > 0 ? filtered : list;
+    }
+
+    function getRandomSessionSize(totalWords) {
+        if (!totalWords) return 0;
+        if (currentCategory === 'grammar_speaking') return totalWords;
+        return Math.min(WORDS_PER_LEVEL, totalWords);
+    }
+
+    function buildRandomQuizPool() {
+        rebuildPartData(currentCategory, currentPart);
+        const size = getRandomSessionSize(masterPool.length);
+        if (!size) return [];
+        let pool = shuffleArray(masterPool.slice()).slice(0, size);
+        pool = filterNonMastered(pool);
+        if (!pool.length) pool = shuffleArray(masterPool.slice()).slice(0, size);
+        return pool;
+    }
+
+    function onRandomCardClick() {
+        if (levelPickerMode === 'supermemory') {
+            openSuperMemorySettings({ type: 'random', id: 'random' });
+            return;
+        }
+        openQuizPreview({ type: 'random', id: 'random' });
     }
 
     function onLevelCardClick(levelNum) {
@@ -2865,6 +2900,9 @@
         if (pick.type === 'level') {
             return filterNonMastered(stagesData[pick.id] || []);
         }
+        if (pick.type === 'random') {
+            return buildRandomQuizPool();
+        }
         if (pick.type === 'exam_range') {
             let rawList = [];
             const startLvl = (pick.id - 1) * LEVELS_PER_EXAM + 1;
@@ -2892,6 +2930,12 @@
             return `${meta.icon} ${meta.title} · 全${getSentenceDeckPool(pick.deckId).length}文`;
         }
         if (pick.type === 'level') return `Level ${pick.id}（${(stagesData[pick.id] || []).length}語）`;
+        if (pick.type === 'random') {
+            const n = getRandomSessionSize(masterPool.length);
+            return n >= masterPool.length
+                ? `🎲 ランダム（Part全${masterPool.length}語）`
+                : `🎲 ランダム（${n}語）`;
+        }
         if (pick.type === 'exam_range') {
             const startLvl = (pick.id - 1) * LEVELS_PER_EXAM + 1;
             return `試験 Lv ${startLvl}–${startLvl + LEVELS_PER_EXAM - 1}（${LEVELS_PER_EXAM * WORDS_PER_LEVEL}語）`;
@@ -3353,6 +3397,7 @@
     function getQuizPreviewTitle(config) {
         const { type, id, poolMode } = config;
         if (type === 'level') return `📋 Level ${id} · 出題プレビュー`;
+        if (type === 'random') return '🎲 ランダム · 出題プレビュー';
         if (type === 'review') return '📋 復習ステージ · 出題プレビュー';
         if (type === 'exam_all') return '📋 総合試験 · 出題プレビュー';
         if (type === 'exam_range') return `📋 ${getExamStartTitle(type, id).replace('🏆 ', '')} · プレビュー`;
@@ -3365,6 +3410,9 @@
         if (type === 'level') {
             const stageWords = stagesData[id] || [];
             return { words: stageWords.slice(), clearsRequired: LEVEL_CLEARS_PER_WORD };
+        }
+        if (type === 'random') {
+            return { words: buildRandomQuizPool(), clearsRequired: LEVEL_CLEARS_PER_WORD };
         }
         if (type === 'review') {
             let pool = reviewPool.filter(w => !isMastered(w.de));
@@ -3435,6 +3483,12 @@
             isExamSession = false;
             suddenDeath = false;
             maxDamageAllowed = 100;
+        } else if (type === 'random') {
+            currentSessionType = 'random';
+            currentSessionId = 'random';
+            isExamSession = false;
+            suddenDeath = false;
+            maxDamageAllowed = 100;
         } else if (type === 'exam_range') {
             currentSessionType = 'exam_range';
             currentSessionId = id;
@@ -3451,6 +3505,22 @@
             maxDamageAllowed = 3;
         }
         initSessionWords(pool, clearsRequired);
+        initGame();
+    }
+
+    function startRandomStage() {
+        currentSessionType = 'random';
+        currentSessionId = 'random';
+        isExamSession = false;
+        suddenDeath = false;
+        maxDamageAllowed = 100;
+        if (currentCategory === 'grammar_speaking') setMode('jp-foreign');
+        const pool = buildRandomQuizPool();
+        if (!pool.length) {
+            alert('単語データが読み込めていません。');
+            return;
+        }
+        initSessionWords(pool, LEVEL_CLEARS_PER_WORD);
         initGame();
     }
 
@@ -3522,6 +3592,7 @@
 
     function repeatCurrentSession() {
         if (currentSessionType === 'level') startLevelStage(currentSessionId);
+        else if (currentSessionType === 'random') startRandomStage();
         else if (currentSessionType === 'exam_range') startExamRangeStage(currentSessionId, currentExamPoolMode);
         else if (currentSessionType === 'exam_all') startExamAllStage(currentExamPoolMode);
         else if (currentSessionType === 'review') startReviewStage();
