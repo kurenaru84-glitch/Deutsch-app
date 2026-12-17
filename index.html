@@ -13,7 +13,7 @@
 
     <script>
     (function () {
-        var V = 'grammar-drill3';
+        var V = 'grammar-drill5';
         var KEY = 'hamaru_asset_bundle';
         try {
             var prev = localStorage.getItem(KEY);
@@ -32,7 +32,7 @@
     })();
     </script>
 
-    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dgrammar-drill3%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
+    <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%20HAMARU%22%2C%22short_name%22%3A%22%E3%83%89%E3%82%A4%E3%83%84%E8%AA%9E%22%2C%22start_url%22%3A%22.%3Fhamaru%3Dgrammar-drill5%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a0a2e%22%2C%22theme_color%22%3A%22%231a0a2e%22%7D">
 
     <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800;900&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
 
@@ -770,6 +770,7 @@
             -webkit-box-decoration-break: clone;
         }
         .chunk-explain { display: block; margin-top: 5px; font-size: 0.66rem; color: #e9d5ff; font-weight: 700; line-height: 1.45; opacity: 0.95; }
+        .grammar-drill-explain { color: #fde68a; font-weight: 800; }
         .falling-word .chunk-core {
             color: #9d174d;
             background: linear-gradient(180deg, rgba(253, 224, 71, 0.55), rgba(251, 191, 36, 0.4));
@@ -1420,13 +1421,13 @@
 <script src="words-toeic-phrases.js"></script>
 <script src="words-daily-business-quiz.js?v=chunk-story5"></script>
 <script src="words-practical-chunks-quiz.js?v=chunk-story5"></script>
-<script src="words-english-grammar-drill.js?v=grammar-drill1"></script>
+<script src="words-english-grammar-drill.js?v=grammar-drill5"></script>
 <script src="sentences-english-demo.js"></script>
 <script src="sentences-duo-select.js"></script>
 <script src="sentences-daily-business.js"></script>
 <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
 <script>
-    const HAMARU_ASSET_VERSION = 'grammar-drill4';
+    const HAMARU_ASSET_VERSION = 'grammar-drill5';
     const WORDS_PER_LEVEL = 20;
     const LEVELS_PER_EXAM = 5;
     const LEVEL_CLEARS_PER_WORD = 2;
@@ -1984,6 +1985,14 @@
             + '</span>';
         if (plain.length > 52) return escapeHtml(formatPromptText(plain));
         return html;
+    }
+
+    function formatGrammarDrillExplain(word) {
+        if (word.grammarJp) return String(word.grammarJp).trim();
+        const map = window.GRAMMAR_DRILL_TAG_JP;
+        const tag = String(word.tag ?? '').trim();
+        if (tag && map && map[tag]) return map[tag];
+        return tag;
     }
 
     /** リザルト用: 「on time 定時に」— コア＋その部分の意味だけ */
@@ -4045,11 +4054,11 @@
                 e.stopPropagation();
                 playListItemTTS(word);
             });
-            const explainText = grammarDrill && word.tag ? word.tag : formatChunkExplain(word);
+            const explainText = grammarDrill ? formatGrammarDrillExplain(word) : formatChunkExplain(word);
             if (explainText) {
                 const explain = document.createElement('span');
-                explain.className = 'chunk-explain';
-                explain.textContent = explainText;
+                explain.className = grammarDrill ? 'chunk-explain grammar-drill-explain' : 'chunk-explain';
+                explain.textContent = grammarDrill ? `📎 ${explainText}` : explainText;
                 textSpan.appendChild(explain);
             }
 
